@@ -1,4 +1,4 @@
-# Belépési triggerek a watch.py-hoz (frissítve: 2026-11-28 12:00 HU, STATE.md 4. pont).
+# Belépési triggerek a watch.py-hoz (frissítve: 2026-11-30 09:30 HU, STATE.md 4. pont).
 # Minden szint OKX BTC-USDT-SWAP árakon. A watch.py csak LEZÁRT 1H gyertyákat néz.
 crowd:
   ls_short_min: 2.6      # short csak ha L/S > ennél (validált kontrár jel)
@@ -16,36 +16,29 @@ lookback_bars: 6         # ennyi lezárt 1H gyertyán belül kell a zónaérint�
 setups:
   S1:
     side: short
-    desc: "söprés 61 500–62 300, 1H záró vissza 61 500 alá"
+    desc: "söprés a 62,5k-s short-csomóba (62 300+), 1H záró vissza 62 000 alá"
     type: reject_down     # érintés (high >= touch), majd első záró < close_below
-    touch: 61500
-    close_below: 61500
-    stop: 62900
-    targets: [58700, 57350]
-  S2:
-    side: short
-    desc: "letörés: 1H záró 60 100 alatt"
-    type: break_down
-    level: 60100
-    stop: 61100
-    targets: [58700, 57350]
+    touch: 62300
+    close_below: 62000    # >12%-kal a 60n mély fölött → a regime-szűrő engedi (alatta a shortok 85%-a stopot kapott)
+    stop: 63300           # a 62,5k-s csomó (31M$) fölött
+    targets: [59000, 57500]
   S3:
     side: short
-    desc: "nagy short-zóna 64 500–67 700, elutasítás"
+    desc: "nagy short-zóna 65 500–66 800 (OI 65,5–66,5k ~113M$, motor 66 696, 5 tőzsde 66 836), elutasítás"
     type: reject_down
-    touch: 64500
-    close_below: 64500
-    stop: 68700
-    targets: [61000, 57350]
+    touch: 65500
+    close_below: 65500
+    stop: 67700           # a motor short-zónájának teteje (67 613) fölött
+    targets: [62000, 59000]
   L1:
     side: long
-    desc: "fő long-zóna 56 300 (5 tőzsde 56 362 x106, TV 56 208 x88, motor 56 221 x22)"
+    desc: "fő long-zóna 56 550 (5 tőzsde 56 592 x115, TV 56 435 x95, motor 56 476 x24)"
     type: reclaim_up      # érintés (low <= touch), majd záró vissza fölé VAGY 1H WT zöld kereszt -53 alatt
-    touch: 56300
-    close_above: 56300
-    entries: [56300]
-    stop: 54900           # az 55,0–56,1k zseb és az éves mély (55 134) alatt
-    targets: [58800, 60350]
+    touch: 56600
+    close_above: 56600
+    entries: [56550]
+    stop: 54900           # az 55,0–56,5k zseb és az éves mély (55 134) alatt
+    targets: [58800, 60650]
   L2:
     side: long
     desc: "kitörés 61 700 fölé + visszateszt (NEM validált, fél méret)"

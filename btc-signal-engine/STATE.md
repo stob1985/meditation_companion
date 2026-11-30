@@ -110,6 +110,11 @@ Coinbase −15 bp. OI-térkép: fent ±5%-on belül ~0; lent 58,0k 18M, 55,0–5
 **2026-11-28 12:00 HU (szombat):** ár 59 194, alacsonyabb 4H csúcsok (60 525 → 59 832), a napi VWAP (59 731) alatt. L/S 18 órája 2,84–3,03 (tartós tömeg-long → validált medvés).
 Coinbase −10,6 bp. OI lapos. OI-térkép: lent ±5%-on belül 79M vs fent 13M; 57,0k 21M, 54–55,5k ~102M. Regime +7,4% → short NEM ideális.
 L1 → 56 300 (5 tőzsde 56 362 x106, TV 56 208, motor 56 221), stop 54 900, T1 58 800, T2 60 350.
+**2026-11-30 09:30 HU:** 3 napos sáv: 58 188–60 987, most 59 500. L/S ~65 órája 2,9–3,2 (a >2,6 jel 72 órás átlaga −3,7% lenne → eddig nem teljesült, az ár lapos).
+Coinbase −12…−13 bp, taker 4h −73M$. OI-térkép: lent 57,0–57,5k 55M (új), 54–55k ~91M; fent 62,5k 31M, 64,5–66,5k ~147M. Bányászat: hashrate 989 EH/s ↓, következő nehézség −12,1%.
+**Watch újraszintezve:** S1 → söprés 62 300+, záró < 62 000 (belépő > +12% → a regime engedi), stop 63 300.
+S2 törölve (60 100-nál a regime mindig tiltott volna). S3 → 65 500–66 800, stop 67 700. L1 → 56 550, stop 54 900.
+Javítva: a regime-ellenőrzés a BELÉPÉSI árat nézi. Jelenlegi adatokkal az S1 és az S3 „TÖKÉLETES” lenne, ha az ár triggerel.
 **Nyitott taktikai short kezelése:** stop 60 750-re (a zóna és a tegnapi csúcs 60 666 fölé), T1 58 600-nál 50% + BE.
 
 ## 5. Naptár / események (ami eddig kimaradt)

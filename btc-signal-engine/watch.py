@@ -162,12 +162,13 @@ def main():
         against = "ELNYELÉS" if side == "short" else "ELOSZTÁS"
         M.append((state != against, f"elnyelés-detektor: {state} (nem ellene)" if state != against
                   else f"elnyelés-detektor: {state} – ELLENE"))
-        mr = bear and 5 <= above_low <= 12
+        dist = (entry / low60 - 1) * 100   # a belépési ár távolsága a 60 napos mélytől
+        mr = bear and 5 <= dist <= 12
         if side == "short":
-            M.append((not mr, f"regime: az ár {above_low:.1f}%-kal a 60n mély fölött"
+            M.append((not mr, f"regime: a belépő {dist:.1f}%-kal a 60n mély fölött"
                       + (" – medvében itt 77% előbb +5% (ELLENE)" if mr else "")))
         else:
-            M.append((True, f"regime: {'medve' if bear else 'nem medve'}, {above_low:.1f}% a 60n mély fölött"))
+            M.append((True, f"regime: {'medve' if bear else 'nem medve'}, a belépő {dist:.1f}%-kal a 60n mély fölött"))
         perfect = all(o for o, _ in K) and all(o for o, _ in M)
         failed = [l for o, l in K + M if not o]
         size = "fél méret" if (side == "long" and ls > cr["ls_long_full"]) else "terv szerinti méret"
