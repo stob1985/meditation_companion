@@ -9,7 +9,7 @@
 | Eszköz / jel | Eredmény | Következmény |
 |---|---|---|
 | **Tömeg L/S (OKX számlaarány), kontrár** | OKX 1H, okt. 25–nov. 24 (720 óra, átfedő): **L/S > 2,6 → +72h −3,7%, 10% emelkedés**; 2,3–2,6 → semleges (+24h +0,6%, 55%); 2,0–2,3 → semleges. A 1,5–2,0 sáv is rossz volt (1 epizód). Félidők ellentmondanak, 1 hónap minta. | **CROWD GATE beépítve:** LONG tiltva L/S > 2,6; 2,3–2,6 között FÉL méret |
-| **Tömeg L/S – ÚJRAVALIDÁLÁS (dec. 2., OKX 1H, nov. 2. – dec. 2., 720 óra)** | +72h: <2,0 −4,9% (n=31) · 2,0–2,3 −0,9% · 2,3–2,6 −1,4% · **2,6–3,0 −3,2%** · **>3,0 −3,3%**. Minden sáv negatív (lejtmenet). Félidők: 1. fele >2,6 −4,4% vs ≤2,6 −2,9%; **2. fele >2,6 −1,4% (41% fel) vs ≤2,6 −1,2% (24% fel)** | **Az él gyenge és instabil**, nagyrészt a trendet tükrözi. Az átfedő ablakok miatt valójában csak néhány független epizód. Javaslat: kötelező kapu → megerősítő (a felhasználó döntésére vár) |
+| **Tömeg L/S – ÚJRAVALIDÁLÁS (dec. 2., OKX 1H, nov. 2. – dec. 2., 720 óra)** | +72h: <2,0 −4,9% (n=31) · 2,0–2,3 −0,9% · 2,3–2,6 −1,4% · **2,6–3,0 −3,2%** · **>3,0 −3,3%**. Minden sáv negatív (lejtmenet). Félidők: 1. fele >2,6 −4,4% vs ≤2,6 −2,9%; **2. fele >2,6 −1,4% (41% fel) vs ≤2,6 −1,2% (24% fel)** | **Az él gyenge és instabil**, nagyrészt a trendet tükrözi. Az átfedő ablakok miatt valójában csak néhány független epizód. **Dec. 2-án a felhasználó jóváhagyta: a watcherben már NEM kötelező, csak info; ha ellene szól → FÉL méret** |
 | Kompozit irány (engine/signal.py) | OOS irány-pontosság **45,7%**, PF 1,02 | NEM irányjelző; csak kontextus |
 | Szint-belépő + részleges TP | +27% → **+12,1%** (36 trade, 36% nyerő) | Szerény, fogyó él; az R:R hozza |
 | SWING réteg | −5,2%, 1/6 nyerő (2026) | jelenleg nem működik |
@@ -147,8 +147,8 @@ Javítva: a regime-ellenőrzés a BELÉPÉSI árat nézi. Jelenlegi adatokkal az
 
 - ✅ **Óránkénti figyelő:** `watch.py` + `watch_levels.yaml`. Ütemezett feladat „BTC belépő-figyelő (óránként)”, trigger `trig_01V1CZ4p1Z8BTX73CNbhpA1y`, cron `3 * * * *` UTC, minden futás friss session, push + e-mail értesítés.
   **Tökéletes-szűrő:** Telegram/ntfy belépő-üzenet CSAK akkor megy, ha minden pont teljesül.
-  KÖTELEZŐ: tömegkapu (validált), R:R ≥ 2, nincs ellentétes pozíció (5. szabály), nincs esemény-ablak, validált setup-típus (az L2 nem az).
-  MEGERŐSÍTŐ: Coinbase-prémium (short < −10 bp / long ≥ −10 bp), elnyelés-detektor nem ellene, regime (shortnál: medvében 5–12%-kal a 60n mély fölött = ELLENE).
+  KÖTELEZŐ (dec. 2-tól): R:R ≥ 2, nincs ellentétes pozíció (5. szabály), nincs esemény-ablak, validált setup-típus (az L2 nem az).
+  INFO: tömeg L/S (ha ellene → fél méret). MEGERŐSÍTŐ: Coinbase-prémium (short < −10 bp / long ≥ −10 bp), elnyelés-detektor nem ellene, regime (shortnál: medvében 5–12%-kal a 60n mély fölött = ELLENE).
   **Nov. 27-től a felhasználó kérésére CSAK ideális („tökéletes”) belépőre megy üzenet;** a pozíciókezelési üzenetek ki vannak kapcsolva (`position: null`). MINTA: `WATCH_SAMPLE=S1 python3 watch.py [--send]`.
   Telegram: @Btcriasztasbot, chat id 1710773583. A tokent a felhasználó teszi be a környezet változói közé (TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID). SOHA ne commitold.
   **A szintek változásakor a `watch_levels.yaml`-t frissíteni + pusholni kell**, a figyelő mindig a branch legfrissebb állapotát olvassa. A nyitott pozíciót a `position:` blokk írja le (null, ha nincs).

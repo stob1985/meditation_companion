@@ -140,10 +140,11 @@ def main():
         risk = abs(entry - stop)
         rrs = [abs(t - entry) / risk if risk else 0 for t in tg]
         K, M = [], []  # (ok, label)
-        if side == "short":
-            K.append((ls > cr["ls_short_min"], f"tömeg L/S {ls:.2f} > {cr['ls_short_min']} (validált kontrár jel)"))
-        else:
-            K.append((ls <= cr["ls_long_max"], f"tömeg L/S {ls:.2f} ≤ {cr['ls_long_max']} (validált kapu)"))
+        # Tömeg L/S: dec. 2-i újravalidálás szerint gyenge, trend-függő él → NEM blokkol, csak a méretet felezi.
+        crowd_ok = ls > cr["ls_short_min"] if side == "short" else ls <= cr["ls_long_max"]
+        crowd_txt = (f"tömeg L/S {ls:.2f} " + ((f"> {cr['ls_short_min']}" if side == "short" else f"≤ {cr['ls_long_max']}")
+                     if crowd_ok else (f"≤ {cr['ls_short_min']}" if side == "short" else f"> {cr['ls_long_max']}"))
+                     + (" – mellette" if crowd_ok else " – ellene → FÉL méret") + " (info, gyenge él)")
         K.append((max(rrs) >= 2.0, f"R:R ≥ 2 (most {' / '.join(f'{r:.1f}' for r in rrs)})"))
         opp = pos.get("side") and pos.get("side") != side
         K.append((not opp, "nincs ellentétes nyitott pozíció (5. szabály)" if not opp
@@ -171,7 +172,7 @@ def main():
             M.append((True, f"regime: {'medve' if bear else 'nem medve'}, a belépő {dist:.1f}%-kal a 60n mély fölött"))
         perfect = all(o for o, _ in K) and all(o for o, _ in M)
         failed = [l for o, l in K + M if not o]
-        size = "fél méret" if (side == "long" and ls > cr["ls_long_full"]) else "terv szerinti méret"
+        size = "FÉL méret (a tömeg ellene)" if not crowd_ok else "terv szerinti méret"
         tag = "MINTA – NEM VALÓS JEL · " if sample == name else ""
         lines = [f"{'✅ TÖKÉLETES' if perfect else '⚠ NEM tökéletes'} · {tag}{name} {side.upper()} — {st['desc']}",
                  f"   trigger: {why}",
@@ -179,6 +180,7 @@ def main():
                  + " / ".join(fmt(t) for t in tg) + f" · {size}, 5x (20x esetén fél pozíció)",
                  "   KÖTELEZŐ:"] + [f"     {'✓' if o else '✗'} {l}" for o, l in K] + \
                 ["   MEGERŐSÍTŐ:"] + [f"     {'✓' if o else '✗'} {l}" for o, l in M] + \
+                ["   INFO:", f"     {'✓' if crowd_ok else '•'} {crowd_txt}"] + \
                 ["   SZABÁLYOK: stop a csomó MÖGÖTT, nem mozdítjuk · T1-nél 50% zárás + stop break-evenre · "
                  "csak lezárt 1H gyertya számít"]
         return dict(perfect=perfect, failed=failed, text="\n".join(lines))
