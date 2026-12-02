@@ -9,6 +9,7 @@
 | Eszköz / jel | Eredmény | Következmény |
 |---|---|---|
 | **Tömeg L/S (OKX számlaarány), kontrár** | OKX 1H, okt. 25–nov. 24 (720 óra, átfedő): **L/S > 2,6 → +72h −3,7%, 10% emelkedés**; 2,3–2,6 → semleges (+24h +0,6%, 55%); 2,0–2,3 → semleges. A 1,5–2,0 sáv is rossz volt (1 epizód). Félidők ellentmondanak, 1 hónap minta. | **CROWD GATE beépítve:** LONG tiltva L/S > 2,6; 2,3–2,6 között FÉL méret |
+| **Tömeg L/S – ÚJRAVALIDÁLÁS (dec. 2., OKX 1H, nov. 2. – dec. 2., 720 óra)** | +72h: <2,0 −4,9% (n=31) · 2,0–2,3 −0,9% · 2,3–2,6 −1,4% · **2,6–3,0 −3,2%** · **>3,0 −3,3%**. Minden sáv negatív (lejtmenet). Félidők: 1. fele >2,6 −4,4% vs ≤2,6 −2,9%; **2. fele >2,6 −1,4% (41% fel) vs ≤2,6 −1,2% (24% fel)** | **Az él gyenge és instabil**, nagyrészt a trendet tükrözi. Az átfedő ablakok miatt valójában csak néhány független epizód. Javaslat: kötelező kapu → megerősítő (a felhasználó döntésére vár) |
 | Kompozit irány (engine/signal.py) | OOS irány-pontosság **45,7%**, PF 1,02 | NEM irányjelző; csak kontextus |
 | Szint-belépő + részleges TP | +27% → **+12,1%** (36 trade, 36% nyerő) | Szerény, fogyó él; az R:R hozza |
 | SWING réteg | −5,2%, 1/6 nyerő (2026) | jelenleg nem működik |
