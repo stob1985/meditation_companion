@@ -67,7 +67,7 @@ def main():
     wt1, wt2 = wavetrend(spot_c)
     wt_green = wt1.iloc[-1] > wt2.iloc[-1] and wt1.iloc[-2] <= wt2.iloc[-2]
     wt_green_low = wt_green and wt1.iloc[-1] < -53
-    p4 = candles("BTC-USDT-SWAP", "4H", 10)
+    p4 = candles("BTC-USDT-SWAP", "4H", 60)
     p4 = p4[p4.confirm == 1].reset_index(drop=True)
     w4 = candles("BTC-USDT", "4H", 300)
     w4 = w4[w4.confirm == 1].reset_index(drop=True)
@@ -136,6 +136,7 @@ def main():
             entry = {"reject_down": st.get("close_below", 0) - 100, "break_down": st.get("level", 0),
                      "reclaim_up": sum(st.get("entries", [0])) / max(len(st.get("entries", [1])), 1),
                      "breakout_retest": st.get("level", 0),
+                     "break_lo7_4h": (p4.l.iloc[-43:-1].min() if len(p4) > 43 else 0) - 100,
                      "break_low_4h": low60 * (1 + st.get("above_low_pct", 0.85) / 100) - 100}[st["type"]]
         else:
             entry = float(last.c)
@@ -211,6 +212,13 @@ def main():
                 if fresh and a.c < lvl <= b.c:
                     fired, why = True, (f"4H záró {fmt(a.c)} < {fmt(lvl)} (60n mély {fmt(low60)} +{s.get('above_low_pct', 0.85)}%), "
                                         f"előző 4H {fmt(b.c)}")
+        elif typ == "break_lo7_4h":
+            if len(p4) >= 44:
+                a, b = p4.iloc[-1], p4.iloc[-2]
+                lo7 = p4.l.iloc[-43:-1].min()          # az utolsó lezárt 4H előtti 7 nap (42 gyertya) mélye
+                fresh = (now.replace(tzinfo=None) - (a.t + pd.Timedelta(hours=4))) < pd.Timedelta(minutes=65)
+                if fresh and a.c < lo7 <= b.c:
+                    fired, why = True, f"4H záró {fmt(a.c)} < 7 napos mély {fmt(lo7)} (előző 4H {fmt(b.c)})"
         elif typ == "reclaim_up":
             ev, seg = first_close_after_touch(touch_lo=s["touch"], close_above=s["close_above"])
             touched = (win.l <= s["touch"]).any()

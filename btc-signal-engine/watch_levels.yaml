@@ -22,6 +22,12 @@ setups:
     close_below: 62000    # >12%-kal a 60n mély fölött → a regime-szűrő engedi (alatta a shortok 85%-a stopot kapott)
     stop: 63300           # a 62,5k-s csomó (31M$) fölött
     targets: [59000, 57500]
+  S5:
+    side: short
+    desc: "sáv-letörés: 4H záró a 7 napos mély alatt (medve; a regime-szűrő az 5–12%-os sávot tiltja)"
+    type: break_lo7_4h
+    stop_pct: 3           # backtest (OKX 4H 2021-11–2026-12, medve): <5% a 60n mély fölött n=30 → 53% 2R, +0,60R;
+    target_pcts: [3, 6]   #   >12%: n=21, +0,52R;  5–12%: n=19, −0,47R (ezt a checklist regime-pontja kiszűri)
   S4:
     side: short
     desc: "letörés a 60 napos mélynél: 4H záró a mély +0,85% alatt (medve-regime)"
