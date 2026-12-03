@@ -31,6 +31,7 @@
 | SWING (újrafuttatva) | −7,8%, 1/7 nyerő | nem működik |
 | **B-terv: lesöprés-long a 60n/éves mélynél** (OKX 4H 2021-11–2026-11; trigger: 4H záró < mély+0,85%) | Odajutás (medve, 5–9%-kal a mély fölött, 15 epizód): 10 nap 30%, 20 nap 40%. Trigger után medvében **10/10** a mély alá megy; **mélység medián −9,7%**, 75%: −13,4%, 90%: −15,5%. Visszavétel-long, stop −2,24%: medve 4 T1 / 3 stop, **+0,08R**; mély alatti stop / mélyebb söprés / −10%-os limit sem jobb | **NINCS él** — a 53 900-as stop a tipikus söprés-mélységen belül van. B-terv lefokozva figyelésre |
 | **Söprés-elutasítás short** (OKX 1H 2024-11–2026-11, medve-regime, a 2 napos csúcs fölé söpör, majd 1H záró vissza alá; stop a söprés fölött; cél 2R, 72 óra) | összes n=42: 29% 2R, −0,12R · **5–12%-kal a 60n mély fölött n=13: 8% 2R, 85% stop, −0,69R** · >12%: n=28, 39% 2R, +0,18R | **A regime-szűrő adattal alátámasztott.** Nov. 27-én az S1 (61 432, 11,4%) ezért nem volt ideális, bár ez az egy eset bejött. |
+| **Letörés-SHORT a 60n mélynél** (OKX 4H 2021-11–2026-12, medve; belépő az első 4H zárón a mély +0,85% alatt) | n=11: stop +4% / cél −8% → **8 cél, 3 stop (+1,2R átlag)**; +3/−6% 7/4; +5/−10% 8/3. A legutóbbi: 2026-11-19 62 365 → +11,6% MFE | **Validált (kis n)** → watcher S4 |
 | Hálaadás (8 év) | 3/8 év ≥2× range, mind esés (−6…−9%); 2022–25: mindkét nap a szokásosnál nyugodtabb | nem konzisztens |
 
 ## 2. Szabályok (a hibákból)
@@ -116,6 +117,9 @@ Coinbase −12…−13 bp, taker 4h −73M$. OI-térkép: lent 57,0–57,5k 55M 
 **Watch újraszintezve:** S1 → söprés 62 300+, záró < 62 000 (belépő > +12% → a regime engedi), stop 63 300.
 S2 törölve (60 100-nál a regime mindig tiltott volna). S3 → 65 500–66 800, stop 67 700. L1 → 56 550, stop 54 900.
 Javítva: a regime-ellenőrzés a BELÉPÉSI árat nézi. Jelenlegi adatokkal az S1 és az S3 „TÖKÉLETES” lenne, ha az ár triggerel.
+**2026-12-03 06:30 HU:** ár 57 450, 4 óra alatt −2,9%, L/S 3,45–3,6 (szélsőséges), Coinbase −14…−17 bp. OI-térkép: lent ±2%-on belül 85M (57,0k 41M).
+A proxy long-csomók megint lejjebb vándoroltak (motor 55 359, 5 tőzsde 55 487, TV 55 341) → az éves mélyhez (55 134) értek.
+**ÚJ S4 (validált):** 4H záró < 55 603 (mély +0,85%) → short, stop +4%, T1 −4%, T2 −8%. Az L1 long (56 550) marad, de a mély közelében a long-belépőknek nincs mért élük.
 **Nyitott taktikai short kezelése:** stop 60 750-re (a zóna és a tegnapi csúcs 60 666 fölé), T1 58 600-nál 50% + BE.
 
 ## 5. Naptár / események (ami eddig kimaradt)

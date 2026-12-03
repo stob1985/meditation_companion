@@ -67,6 +67,8 @@ def main():
     wt1, wt2 = wavetrend(spot_c)
     wt_green = wt1.iloc[-1] > wt2.iloc[-1] and wt1.iloc[-2] <= wt2.iloc[-2]
     wt_green_low = wt_green and wt1.iloc[-1] < -53
+    p4 = candles("BTC-USDT-SWAP", "4H", 10)
+    p4 = p4[p4.confirm == 1].reset_index(drop=True)
     w4 = candles("BTC-USDT", "4H", 300)
     w4 = w4[w4.confirm == 1].reset_index(drop=True)
     w41, w42 = wavetrend(w4)
@@ -133,10 +135,16 @@ def main():
         if sample == name:
             entry = {"reject_down": st.get("close_below", 0) - 100, "break_down": st.get("level", 0),
                      "reclaim_up": sum(st.get("entries", [0])) / max(len(st.get("entries", [1])), 1),
-                     "breakout_retest": st.get("level", 0)}[st["type"]]
+                     "breakout_retest": st.get("level", 0),
+                     "break_low_4h": low60 * (1 + st.get("above_low_pct", 0.85) / 100) - 100}[st["type"]]
         else:
             entry = float(last.c)
-        stop, tg = st["stop"], st["targets"]
+        if "stop_pct" in st:   # entry-relatív stop/cél (a backtest így mérte)
+            sgn = 1 if side == "short" else -1
+            stop = entry * (1 + sgn * st["stop_pct"] / 100)
+            tg = [entry * (1 - sgn * p / 100) for p in st["target_pcts"]]
+        else:
+            stop, tg = st["stop"], st["targets"]
         risk = abs(entry - stop)
         rrs = [abs(t - entry) / risk if risk else 0 for t in tg]
         K, M = [], []  # (ok, label)
@@ -145,7 +153,7 @@ def main():
         crowd_txt = (f"tömeg L/S {ls:.2f} " + ((f"> {cr['ls_short_min']}" if side == "short" else f"≤ {cr['ls_long_max']}")
                      if crowd_ok else (f"≤ {cr['ls_short_min']}" if side == "short" else f"> {cr['ls_long_max']}"))
                      + (" – mellette" if crowd_ok else " – ellene → FÉL méret") + " (info, gyenge él)")
-        K.append((max(rrs) >= 2.0, f"R:R ≥ 2 (most {' / '.join(f'{r:.1f}' for r in rrs)})"))
+        K.append((round(max(rrs), 2) >= 2.0, f"R:R ≥ 2 (most {' / '.join(f'{r:.1f}' for r in rrs)})"))
         opp = pos.get("side") and pos.get("side") != side
         K.append((not opp, "nincs ellentétes nyitott pozíció (5. szabály)" if not opp
                   else f"NYITOTT {pos['side'].upper()} – előbb azt kell zárni (5. szabály)"))
@@ -196,6 +204,14 @@ def main():
             prev = closed.iloc[-2]
             if last.c < s["level"] <= prev.c:
                 fired, why = True, f"1H záró {fmt(last.c)} < {fmt(s['level'])} (előző {fmt(prev.c)})"
+        elif typ == "break_low_4h":
+            lvl = low60 * (1 + s.get("above_low_pct", 0.85) / 100)
+            if len(p4) >= 2:
+                a, b = p4.iloc[-1], p4.iloc[-2]
+                fresh = (now.replace(tzinfo=None) - (a.t + pd.Timedelta(hours=4))) < pd.Timedelta(minutes=65)
+                if fresh and a.c < lvl <= b.c:
+                    fired, why = True, (f"4H záró {fmt(a.c)} < {fmt(lvl)} (60n mély {fmt(low60)} +{s.get('above_low_pct', 0.85)}%), "
+                                        f"előző 4H {fmt(b.c)}")
         elif typ == "reclaim_up":
             ev, seg = first_close_after_touch(touch_lo=s["touch"], close_above=s["close_above"])
             touched = (win.l <= s["touch"]).any()

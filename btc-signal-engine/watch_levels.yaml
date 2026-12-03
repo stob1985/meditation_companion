@@ -22,6 +22,13 @@ setups:
     close_below: 62000    # >12%-kal a 60n mély fölött → a regime-szűrő engedi (alatta a shortok 85%-a stopot kapott)
     stop: 63300           # a 62,5k-s csomó (31M$) fölött
     targets: [59000, 57500]
+  S4:
+    side: short
+    desc: "letörés a 60 napos mélynél: 4H záró a mély +0,85% alatt (medve-regime)"
+    type: break_low_4h
+    above_low_pct: 0.85
+    stop_pct: 4           # backtest (OKX 4H 2021-11–2026-12, medve, n=11): stop +4% / cél −8% → 8 cél, 3 stop
+    target_pcts: [4, 8]   # T1 −4% (50% zárás + BE), T2 −8%
   S3:
     side: short
     desc: "nagy short-zóna 65 500–66 800 (OI 65,5–66,5k ~113M$, motor 66 696, 5 tőzsde 66 836), elutasítás"
