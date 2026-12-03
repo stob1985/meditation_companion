@@ -55,16 +55,17 @@ setups:
     close_below: 65500
     stop: 67700           # a motor short-zónájának teteje (67 613) fölött
     targets: [62000, 59000]
-  L1:
-    stats: "külön nem validált (szint-belépő)"
-    side: long
-    desc: "fő long-zóna 56 550 (5 tőzsde 56 592 x115, TV 56 435 x95, motor 56 476 x24)"
-    type: reclaim_up      # érintés (low <= touch), majd záró vissza fölé VAGY 1H WT zöld kereszt -53 alatt
-    touch: 56600
-    close_above: 56600
-    entries: [56550]
-    stop: 54900           # az 55,0–56,5k zseb és az éves mély (55 134) alatt
-    targets: [58800, 60650]
+  # L1:
+  #   stats: "külön nem validált (szint-belépő)"
+  #   side: long
+  #   desc: "fő long-zóna 56 550 (5 tőzsde 56 592 x115, TV 56 435 x95, motor 56 476 x24)"
+  #   type: reclaim_up      # érintés (low <= touch), majd záró vissza fölé VAGY 1H WT zöld kereszt -53 alatt
+  #   touch: 56600
+  #   close_above: 56600
+  #   entries: [56550]
+  #   stop: 54900           # az 55,0–56,5k zseb és az éves mély (55 134) alatt
+  #   targets: [58800, 60650]
+  # ↑ L1 KIKAPCSOLVA (dec. 3.): az ár a zóna ALÁ esett; egy felfelé áttörés hamis long-jelet adna
   L2:
     stats: "NEM validált"
     side: long
