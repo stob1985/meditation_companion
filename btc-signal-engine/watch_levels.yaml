@@ -15,6 +15,7 @@ lookback_bars: 6         # ennyi lezárt 1H gyertyán belül kell a zónaérint�
 
 setups:
   S1:
+    stats: "söprés-short >12%-kal a 60n mély fölött: 28 eset, +0,18R (gyenge)"
     side: short
     desc: "söprés a 62,5k-s short-csomóba (62 300+), 1H záró vissza 62 000 alá"
     type: reject_down     # érintés (high >= touch), majd első záró < close_below
@@ -23,12 +24,14 @@ setups:
     stop: 63300           # a 62,5k-s csomó (31M$) fölött
     targets: [59000, 57500]
   S5:
+    stats: "30 eset, 53% érte el a 2R-t (+0,60R átlag), medve 2021–2026"
     side: short
     desc: "sáv-letörés: 4H záró a 7 napos mély alatt (medve; a regime-szűrő az 5–12%-os sávot tiltja)"
     type: break_lo7_4h
     stop_pct: 3           # backtest (OKX 4H 2021-11–2026-12, medve): <5% a 60n mély fölött n=30 → 53% 2R, +0,60R;
     target_pcts: [3, 6]   #   >12%: n=21, +0,52R;  5–12%: n=19, −0,47R (ezt a checklist regime-pontja kiszűri)
   S6:
+    stats: "18 eset, +0,44R átlag, medve 2021–2026"
     side: short
     desc: "visszateszt-short: a letört 7 napos mélyig visszamegy, majd 4H záró ismét alatta (3 napon belül)"
     type: retest_lo7_4h
@@ -36,6 +39,7 @@ setups:
     targets: [54000, 52500]   # csak a MINTA-hoz; élesben 1R / 2R
     # backtest (OKX 4H 2021-11–2026-12, medve): <5% n=18 +0,44R · 5–12% −0,31R (regime-szűrő tiltja) · >12% +0,19R
   S4:
+    stats: "11 esetből 8 cél, 3 stop (+1,2R átlag), medve 2021–2026"
     side: short
     desc: "letörés a 60 napos mélynél: 4H záró a mély +0,85% alatt (medve-regime)"
     type: break_low_4h
@@ -43,6 +47,7 @@ setups:
     stop_pct: 4           # backtest (OKX 4H 2021-11–2026-12, medve, n=11): stop +4% / cél −8% → 8 cél, 3 stop
     target_pcts: [4, 8]   # T1 −4% (50% zárás + BE), T2 −8%
   S3:
+    stats: "söprés-short >12%-kal a 60n mély fölött: 28 eset, +0,18R (gyenge)"
     side: short
     desc: "nagy short-zóna 65 500–66 800 (OI 65,5–66,5k ~113M$, motor 66 696, 5 tőzsde 66 836), elutasítás"
     type: reject_down
@@ -51,6 +56,7 @@ setups:
     stop: 67700           # a motor short-zónájának teteje (67 613) fölött
     targets: [62000, 59000]
   L1:
+    stats: "külön nem validált (szint-belépő)"
     side: long
     desc: "fő long-zóna 56 550 (5 tőzsde 56 592 x115, TV 56 435 x95, motor 56 476 x24)"
     type: reclaim_up      # érintés (low <= touch), majd záró vissza fölé VAGY 1H WT zöld kereszt -53 alatt
@@ -60,6 +66,7 @@ setups:
     stop: 54900           # az 55,0–56,5k zseb és az éves mély (55 134) alatt
     targets: [58800, 60650]
   L2:
+    stats: "NEM validált"
     side: long
     desc: "kitörés 61 700 fölé + visszateszt (NEM validált, fél méret)"
     type: breakout_retest

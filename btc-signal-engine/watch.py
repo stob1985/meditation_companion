@@ -14,6 +14,7 @@ import requests
 import yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+PUSH, DATA = [], []   # a Telegramra menő rövid, akció-első üzenetek
 sys.path.insert(0, HERE)
 OKX = "https://www.okx.com"
 
@@ -192,6 +193,36 @@ def main():
                 ["   INFO:", f"     {'✓' if crowd_ok else '•'} {crowd_txt}", f"     • {cb_txt}"] + \
                 ["   SZABÁLYOK: stop a csomó MÖGÖTT, nem mozdítjuk · T1-nél 50% zárás + stop break-evenre · "
                  "csak lezárt 1H gyertya számít"]
+        # ---- egyértelmű Telegram-üzenet (akció elöl) ----
+        is4h = st["type"] in ("break_low_4h", "break_lo7_4h", "retest_lo7_4h")
+        bar_close = (p4.iloc[-1].t + pd.Timedelta(hours=4)) if (is4h and len(p4)) else (last.t + pd.Timedelta(hours=1))
+        valid_until = bar_close + pd.Timedelta(hours=4 if is4h else 1) + pd.Timedelta(hours=1)   # HU = UTC+1
+        e_lim = (2 * stop + tg[-1]) / 3            # ezen túl a T2-ig számolt R:R < 2
+        if side == "short":
+            e_lim = min(e_lim, entry * 0.997)       # legalább 0,3% csúszás engedett
+            entry_txt = f"{fmt(entry)} vagy MAGASABB   (ne lépj be {fmt(e_lim)} ALATT)"
+            act = "🔴 SHORT NYITÁS MOST"
+        else:
+            e_lim = max(e_lim, entry * 1.003)
+            entry_txt = f"{fmt(entry)} vagy ALACSONYABB   (ne lépj be {fmt(e_lim)} FÖLÖTT)"
+            act = "🟢 LONG NYITÁS MOST"
+        pct = lambda x: f"{(x / entry - 1) * 100:+.1f}%"
+        msg = "\n".join([
+            ("🧪 MINTA – NEM VALÓS JEL\n" if sample == name else "") + f"{act}  ({name})",
+            "",
+            f"Belépő:  {entry_txt}",
+            f"Stop:    {fmt(stop)}  ({pct(stop)})  – fix, NEM mozdítjuk",
+            f"T1:      {fmt(tg[0])}  ({pct(tg[0])})  → zárd a pozíció FELÉT, a stopot húzd a belépőre",
+            f"T2:      {fmt(tg[-1])}  ({pct(tg[-1])})  → zárd a maradékot",
+            f"Méret:   5x · {size}",
+            f"Érvényes: {valid_until:%H:%M}-ig (magyar idő). Ha addig nem léptél be, vagy az ár előbb a stopot éri el → KIHAGYJUK.",
+            "",
+            f"Miért: {why}",
+            f"Mért eredmény: {st.get('stats', 'n/a')}",
+            "Ellenőrizve: " + " · ".join(("✓ " if o else "✗ ") + l.split(" (")[0] for o, l in K + M),
+        ])
+        if perfect or sample == name:
+            PUSH.append(msg)
         return dict(perfect=perfect, failed=failed, text="\n".join(lines))
 
     for name, s in cfg["setups"].items():
@@ -272,6 +303,7 @@ def main():
     if pos.get("side") == "short":
         if last.c > pos["exit_close_above"]:
             alerts.append(f"■ KISZÁLLÁS a {fmt(pos['entry'])}-es SHORTBÓL — 1H záró {fmt(last.c)} > {fmt(pos['exit_close_above'])}")
+            PUSH.append(f"⛔ ZÁRD A SHORTOT MOST\n\n1H záró {fmt(last.c)} a {fmt(pos['exit_close_above'])} kiszállási szint fölött.")
         if closed.iloc[-1].h >= pos["hard_stop"]:
             alerts.append(f"■ A SHORT hard stopja ({fmt(pos['hard_stop'])}) elérve — csúcs {fmt(closed.iloc[-1].h)}")
         if closed.iloc[-1].l <= pos["targets"][0]:
@@ -285,6 +317,8 @@ def main():
         print(a)
     for n in notes:
         print("• " + n)
+    DATA.append(f"Adatok: ár {fmt(price)} · L/S {ls:.2f} · OI 6h {oi_chg:+.1f}% · funding {funding:+.4f}% · "
+                f"WT 1H {wt1.iloc[-1]:.0f} · regime {'medve' if bear else 'nem medve'}, {above_low:+.1f}% a 60n mélytől")
     print(f"\nÁr {fmt(price)} · 1H O/H/L/C {fmt(last.o)}/{fmt(last.h)}/{fmt(last.l)}/{fmt(last.c)}")
     print(f"Regime: {'MEDVE' if bear else 'nem medve'} · 60n mély {fmt(low60)} (+{above_low:.1f}%) · napi ATR {fmt(atr_d)}")
     print(f"L/S {ls:.2f} (1H: {ls_1h}) · OI 6h {oi_chg:+.1f}% ({oi_v[0]:.0f}M$) · funding {funding:+.4f}%")
@@ -333,7 +367,7 @@ def telegram_chat_ids():
 
 def notify(text, title="BTC RIASZTAS", priority="high"):
     """Push the report to Telegram (if configured) and to the ntfy topic from watch_levels.yaml."""
-    out = [telegram(f"🚨 {title}\n\n{text}")]
+    out = [telegram(text)]
     try:
         cfg = yaml.safe_load(open(os.environ.get("WATCH_LEVELS") or os.path.join(HERE, "watch_levels.yaml")))
         topic = (cfg.get("notify") or {}).get("ntfy_topic")
@@ -359,9 +393,9 @@ if __name__ == "__main__":
     text = buf.getvalue()
     print(text, end="")
     if os.environ.get("WATCH_SAMPLE") and "--send" in sys.argv:
-        print(notify("MINTA uzenet (nem valos jel)\n\n" + text, title="BTC MINTA", priority="default"))
+        print(notify("\n\n".join(PUSH + DATA), title="BTC MINTA", priority="default"))
     elif "--test-notify" in sys.argv:
         print(notify("TESZT ertesites (nem valos jel)\n\n" + text, title="BTC TESZT", priority="default"))
-    elif code == 10 and "--no-notify" not in sys.argv and not os.environ.get("WATCH_NO_NOTIFY"):
-        print(notify(text))
+    elif code == 10 and "--no-notify" not in sys.argv and not os.environ.get("WATCH_NO_NOTIFY") and PUSH:
+        print(notify("\n\n━━━━━━━━━━\n\n".join(PUSH) + "\n\n" + "\n".join(DATA)))
     sys.exit(code)
