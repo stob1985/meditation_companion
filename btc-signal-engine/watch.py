@@ -342,6 +342,6 @@ if __name__ == "__main__":
         print(notify("MINTA uzenet (nem valos jel)\n\n" + text, title="BTC MINTA", priority="default"))
     elif "--test-notify" in sys.argv:
         print(notify("TESZT ertesites (nem valos jel)\n\n" + text, title="BTC TESZT", priority="default"))
-    elif code == 10:
+    elif code == 10 and "--no-notify" not in sys.argv and not os.environ.get("WATCH_NO_NOTIFY"):
         print(notify(text))
     sys.exit(code)

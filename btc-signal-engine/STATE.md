@@ -124,6 +124,10 @@ Javítva: a regime-ellenőrzés a BELÉPÉSI árat nézi. Jelenlegi adatokkal az
 **2026-12-03 06:30 HU:** ár 57 450, 4 óra alatt −2,9%, L/S 3,45–3,6 (szélsőséges), Coinbase −14…−17 bp. OI-térkép: lent ±2%-on belül 85M (57,0k 41M).
 A proxy long-csomók megint lejjebb vándoroltak (motor 55 359, 5 tőzsde 55 487, TV 55 341) → az éves mélyhez (55 134) értek.
 **ÚJ S4 (validált):** 4H záró < 55 603 (mély +0,85%) → short, stop +4%, T1 −4%, T2 −8%. Az L1 long (56 550) marad, de a mély közelében a long-belépőknek nincs mért élük.
+**2026-12-03 – NAGY ESÉS (validált setupok működtek):** S5 trigger 09:00 HU (4H záró 56 136 < 7 napos mély 57 831). T1 54 452 és T2 52 768 is teljesült 13:00 előtt (+6%, 2R).
+S4 + második S5 trigger 13:00 HU (4H záró 52 493). Mély 50 943, napi RSI 16,2. A felhasználó nem lépett be (nem volt ideje).
+A 59,4k-s short az 5–12%-os sávból indult volna (−0,47R átlag) → a szabály szerint helyesen maradt ki, bár ez az eset nyert volna.
+Kézi futtatáshoz: `python3 watch.py --no-notify` (14:37-kor egy kézi futás véletlenül Telegram-üzenetet küldött).
 **Nyitott taktikai short kezelése:** stop 60 750-re (a zóna és a tegnapi csúcs 60 666 fölé), T1 58 600-nál 50% + BE.
 
 ## 5. Naptár / események (ami eddig kimaradt)
