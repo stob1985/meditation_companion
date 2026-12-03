@@ -104,4 +104,8 @@ def build(cfg: dict) -> dict | None:
     return dict(venue="okx", price=round(px, 1), oi_usd=round(float(oi.iloc[-1]) / 1e9, 2),
                 tracked_usd=round(float(D.n.sum()) / 1e9, 2), bands=bands, bin=bw,
                 top_above=top(up, 5), top_below=top(dn, 5)[::-1],
-                swept_24h=(round(swept["S"] / 1e6, 1), round(swept["L"] / 1e6, 1)))
+                swept_24h=(round(swept["S"] / 1e6, 1), round(swept["L"] / 1e6, 1)),
+                hist_above=[(float(b), round(v / 1e6, 1)) for b, v in
+                            D[(D.s == "S") & (D.p > px) & (D.p <= px * 1.35)].groupby("bin").n.sum().items()],
+                hist_below=[(float(b), round(v / 1e6, 1)) for b, v in
+                            D[(D.s == "L") & (D.p < px) & (D.p >= px * 0.75)].groupby("bin").n.sum().items()])
