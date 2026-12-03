@@ -137,6 +137,7 @@ def main():
                      "reclaim_up": sum(st.get("entries", [0])) / max(len(st.get("entries", [1])), 1),
                      "breakout_retest": st.get("level", 0),
                      "break_lo7_4h": (p4.l.iloc[-43:-1].min() if len(p4) > 43 else 0) - 100,
+                     "retest_lo7_4h": st.get("stop", 0) / 1.01 - 100,
                      "break_low_4h": low60 * (1 + st.get("above_low_pct", 0.85) / 100) - 100}[st["type"]]
         else:
             entry = float(last.c)
@@ -219,6 +220,25 @@ def main():
                 fresh = (now.replace(tzinfo=None) - (a.t + pd.Timedelta(hours=4))) < pd.Timedelta(minutes=65)
                 if fresh and a.c < lo7 <= b.c:
                     fired, why = True, f"4H záró {fmt(a.c)} < 7 napos mély {fmt(lo7)} (előző 4H {fmt(b.c)})"
+        elif typ == "retest_lo7_4h":
+            # az utolsó 18 lezárt 4H-n belül volt 7 napos mély letörés; most az ár visszament a letört szintig,
+            # és a 4H záró ismét alatta van (az első ilyen). Stop: max(csúcs, szint) +1%, célok 1R / 2R.
+            fresh = len(p4) > 0 and (now.replace(tzinfo=None) - (p4.iloc[-1].t + pd.Timedelta(hours=4))) < pd.Timedelta(minutes=65)
+            if fresh and len(p4) >= 62:
+                n = len(p4)
+                for k in range(n - 2, max(n - 20, 43), -1):           # a letörés-gyertya indexe
+                    lo7k = p4.l.iloc[k - 42:k].min()
+                    if p4.c.iloc[k] < lo7k <= p4.c.iloc[k - 1]:
+                        seg = p4.iloc[k + 1:]
+                        hits = [j for j in range(len(seg)) if seg.h.iloc[j] >= lo7k * 0.998 and seg.c.iloc[j] < lo7k]
+                        if hits and hits[0] == len(seg) - 1:
+                            a = seg.iloc[-1]
+                            stp = max(a.h, lo7k) * 1.01
+                            rk = stp - a.c
+                            s = dict(s, stop=stp, targets=[a.c - rk, a.c - 2 * rk])
+                            fired, why = True, (f"visszateszt: letört 7n mély {fmt(lo7k)} ({p4.t.iloc[k] + pd.Timedelta(hours=5):%m-%d %H}h HU), "
+                                                f"4H csúcs {fmt(a.h)}, záró vissza alá {fmt(a.c)}")
+                        break
         elif typ == "reclaim_up":
             ev, seg = first_close_after_touch(touch_lo=s["touch"], close_above=s["close_above"])
             touched = (win.l <= s["touch"]).any()

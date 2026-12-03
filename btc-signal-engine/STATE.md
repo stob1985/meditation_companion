@@ -35,7 +35,7 @@
 | S4 × napi RSI a belépéskor (11 eset) | belépéskori RSI 20,8–39,2; a két legalacsonyabb (21,8 és 20,8) **mindkettő CÉL** | Az alacsony RSI nem rontotta az S4-et. Ha most triggerel, az RSI kb. 17 lenne (a mintán kívül) |
 | **Coinbase-prémium – ÚJRAVALIDÁLÁS (dec. 3., 100 nap 1H)** | +72h: ≤−15 bp −0,6% (35% fel) · −15…−10 −2,0% (27%) · −10…−3 +0,8% (59%) · >−3 −0,8% (26%). Nem monoton. Félidők: 2. fele <−10 −1,8% vs ≥−10 **−2,8%** (fordított) | **NINCS stabil él** → a watcherben csak INFO (dec. 3.) |
 | **7 napos mély letörése, SHORT** (OKX 4H 2021-11–2026-12, medve; 4H záró a 7 napos mély alatt; stop +3%, cél −6%) | összes n=70 +0,29R · **<5%-kal a 60n mély fölött n=30: 53% 2R, +0,60R** · 5–12%: n=19, 11% 2R, **−0,47R** · >12%: n=21, +0,52R | **Validált → watcher S5.** A dec. 3-i 59,4k → 56k esés az 5–12%-os (vesztes) sávból indult |
-| Visszateszt-short a letört szintre (ugyanaz) | <5%: n=18 +0,44R · 5–12%: −0,31R · >12%: +0,19R | gyengébb; még nincs beépítve |
+| Visszateszt-short a letört szintre (ugyanaz) | <5%: n=18 +0,44R · 5–12%: −0,31R · >12%: +0,19R | **dec. 3-tól a watcherben: S6** (stop max(csúcs, szint) +1%, célok 1R / 2R) |
 | Hálaadás (8 év) | 3/8 év ≥2× range, mind esés (−6…−9%); 2022–25: mindkét nap a szokásosnál nyugodtabb | nem konzisztens |
 
 ## 2. Szabályok (a hibákból)
