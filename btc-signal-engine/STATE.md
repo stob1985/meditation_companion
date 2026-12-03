@@ -20,7 +20,7 @@
 | Nagy lenti pool elérése | 60 nap: 23% · 120 nap: 51% · **180 nap: 73%** (medián 81 nap); szinte soha nem ELSŐ (14–17%) | 3–6 hónapos célpont, nem rövid távú irány. **A 57–58k tézis (felhasználó) bejött ~5 hónap után.** |
 | Cipher B / WaveTrend pontok | napi és 4H: nincs él (zöld pont 4H-n −2,1% / 38%) | csak kontextus |
 | Cipher B pénzáramlás („follow the money”) | egyik állapot sem tér el az alaprátától | csak kontextus |
-| RSI ≤ 18 (napi) | 3/3 rövid távú visszapattanó (+2…+11% 5–10 napon) | kevés minta |
+| RSI ≤ 18 (napi) | ~~3/3~~ → **bővítve (OKX 2018–2026): 5 epizód.** 2018-11: tovább esett, 10 napon belül −10…−25%. 2020-03: előbb −21%, aztán +21%. 2026-02, 2026-06, 2026-11: visszapattanó | **NEM megbízható long-trigger** (a 2018-as medvében végig zuhant) |
 | Medve-regime, ár 5–12%-kal a 60n mély fölött | új 60n mély 10n: 16%, 20n: 23%; +5% előbb, mint −5%: 77% (~9 epizód) | mean-reversion hajlam |
 | Elnyelés (negatív CVD + stagnáló ár) | nov. 23 délelőtt → +5% kilövés (1 eset) | **bikás**; detektor beépítve (realflow.absorption, OF-Suite) — nem validált |
 | **Kisöpört-szűrő a kereskedési szintekre** | szint-belépő: szűrés nélkül **+17,9% (34 trade, 41%)**, szűrve **−1,4% (6 trade, 0%)** | A fantom szintek S/R-ként MŰKÖDNEK → kereskedés: MINDEN szint; ÉLŐ lista csak a likviditás-térképre |
@@ -32,6 +32,7 @@
 | **B-terv: lesöprés-long a 60n/éves mélynél** (OKX 4H 2021-11–2026-11; trigger: 4H záró < mély+0,85%) | Odajutás (medve, 5–9%-kal a mély fölött, 15 epizód): 10 nap 30%, 20 nap 40%. Trigger után medvében **10/10** a mély alá megy; **mélység medián −9,7%**, 75%: −13,4%, 90%: −15,5%. Visszavétel-long, stop −2,24%: medve 4 T1 / 3 stop, **+0,08R**; mély alatti stop / mélyebb söprés / −10%-os limit sem jobb | **NINCS él** — a 53 900-as stop a tipikus söprés-mélységen belül van. B-terv lefokozva figyelésre |
 | **Söprés-elutasítás short** (OKX 1H 2024-11–2026-11, medve-regime, a 2 napos csúcs fölé söpör, majd 1H záró vissza alá; stop a söprés fölött; cél 2R, 72 óra) | összes n=42: 29% 2R, −0,12R · **5–12%-kal a 60n mély fölött n=13: 8% 2R, 85% stop, −0,69R** · >12%: n=28, 39% 2R, +0,18R | **A regime-szűrő adattal alátámasztott.** Nov. 27-én az S1 (61 432, 11,4%) ezért nem volt ideális, bár ez az egy eset bejött. |
 | **Letörés-SHORT a 60n mélynél** (OKX 4H 2021-11–2026-12, medve; belépő az első 4H zárón a mély +0,85% alatt) | n=11: stop +4% / cél −8% → **8 cél, 3 stop (+1,2R átlag)**; +3/−6% 7/4; +5/−10% 8/3. A legutóbbi: 2026-11-19 62 365 → +11,6% MFE | **Validált (kis n)** → watcher S4 |
+| S4 × napi RSI a belépéskor (11 eset) | belépéskori RSI 20,8–39,2; a két legalacsonyabb (21,8 és 20,8) **mindkettő CÉL** | Az alacsony RSI nem rontotta az S4-et. Ha most triggerel, az RSI kb. 17 lenne (a mintán kívül) |
 | Hálaadás (8 év) | 3/8 év ≥2× range, mind esés (−6…−9%); 2022–25: mindkét nap a szokásosnál nyugodtabb | nem konzisztens |
 
 ## 2. Szabályok (a hibákból)
