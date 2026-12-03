@@ -33,6 +33,7 @@
 | **Söprés-elutasítás short** (OKX 1H 2024-11–2026-11, medve-regime, a 2 napos csúcs fölé söpör, majd 1H záró vissza alá; stop a söprés fölött; cél 2R, 72 óra) | összes n=42: 29% 2R, −0,12R · **5–12%-kal a 60n mély fölött n=13: 8% 2R, 85% stop, −0,69R** · >12%: n=28, 39% 2R, +0,18R | **A regime-szűrő adattal alátámasztott.** Nov. 27-én az S1 (61 432, 11,4%) ezért nem volt ideális, bár ez az egy eset bejött. |
 | **Letörés-SHORT a 60n mélynél** (OKX 4H 2021-11–2026-12, medve; belépő az első 4H zárón a mély +0,85% alatt) | n=11: stop +4% / cél −8% → **8 cél, 3 stop (+1,2R átlag)**; +3/−6% 7/4; +5/−10% 8/3. A legutóbbi: 2026-11-19 62 365 → +11,6% MFE | **Validált (kis n)** → watcher S4 |
 | S4 × napi RSI a belépéskor (11 eset) | belépéskori RSI 20,8–39,2; a két legalacsonyabb (21,8 és 20,8) **mindkettő CÉL** | Az alacsony RSI nem rontotta az S4-et. Ha most triggerel, az RSI kb. 17 lenne (a mintán kívül) |
+| **Coinbase-prémium – ÚJRAVALIDÁLÁS (dec. 3., 100 nap 1H)** | +72h: ≤−15 bp −0,6% (35% fel) · −15…−10 −2,0% (27%) · −10…−3 +0,8% (59%) · >−3 −0,8% (26%). Nem monoton. Félidők: 2. fele <−10 −1,8% vs ≥−10 **−2,8%** (fordított) | **NINCS stabil él** → a watcherben csak INFO (dec. 3.) |
 | Hálaadás (8 év) | 3/8 év ≥2× range, mind esés (−6…−9%); 2022–25: mindkét nap a szokásosnál nyugodtabb | nem konzisztens |
 
 ## 2. Szabályok (a hibákból)
@@ -153,7 +154,7 @@ A proxy long-csomók megint lejjebb vándoroltak (motor 55 359, 5 tőzsde 55 487
 - ✅ **Óránkénti figyelő:** `watch.py` + `watch_levels.yaml`. Ütemezett feladat „BTC belépő-figyelő (óránként)”, trigger `trig_01V1CZ4p1Z8BTX73CNbhpA1y`, cron `3 * * * *` UTC, minden futás friss session, push + e-mail értesítés.
   **Tökéletes-szűrő:** Telegram/ntfy belépő-üzenet CSAK akkor megy, ha minden pont teljesül.
   KÖTELEZŐ (dec. 2-tól): R:R ≥ 2, nincs ellentétes pozíció (5. szabály), nincs esemény-ablak, validált setup-típus (az L2 nem az).
-  INFO: tömeg L/S (ha ellene → fél méret). MEGERŐSÍTŐ: Coinbase-prémium (short < −10 bp / long ≥ −10 bp), elnyelés-detektor nem ellene, regime (shortnál: medvében 5–12%-kal a 60n mély fölött = ELLENE).
+  INFO: tömeg L/S (ha ellene → fél méret) + Coinbase-prémium (dec. 3-tól). MEGERŐSÍTŐ (régi lista, a CB már nem): Coinbase-prémium (short < −10 bp / long ≥ −10 bp), elnyelés-detektor nem ellene, regime (shortnál: medvében 5–12%-kal a 60n mély fölött = ELLENE).
   **Nov. 27-től a felhasználó kérésére CSAK ideális („tökéletes”) belépőre megy üzenet;** a pozíciókezelési üzenetek ki vannak kapcsolva (`position: null`). MINTA: `WATCH_SAMPLE=S1 python3 watch.py [--send]`.
   Telegram: @Btcriasztasbot, chat id 1710773583. A tokent a felhasználó teszi be a környezet változói közé (TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID). SOHA ne commitold.
   **A szintek változásakor a `watch_levels.yaml`-t frissíteni + pusholni kell**, a figyelő mindig a branch legfrissebb állapotát olvassa. A nyitott pozíciót a `position:` blokk írja le (null, ha nincs).

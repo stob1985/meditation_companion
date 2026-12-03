@@ -161,12 +161,11 @@ def main():
         K.append((not ev, "nincs esemény-ablak" if not ev else f"esemény-ablak: {', '.join(ev)}"))
         K.append((st.get("validated", True), "validált setup-típus" if st.get("validated", True)
                   else "NEM validált setup-típus"))
+        # Coinbase-prémium: dec. 3-i újravalidálás (100 nap) szerint nincs stabil éle → csak INFO, nem blokkol.
         if cbp is None:
-            M.append((False, "Coinbase-prémium nem elérhető"))
-        elif side == "short":
-            M.append((cbp < -10, f"Coinbase-prémium {cbp:+.1f} bp < −10 (gyenge validált jel)"))
+            cb_txt = "Coinbase-prémium nem elérhető"
         else:
-            M.append((cbp >= -10, f"Coinbase-prémium {cbp:+.1f} bp ≥ −10"))
+            cb_txt = f"Coinbase-prémium {cbp:+.1f} bp (info, nincs stabil éle)"
         state = absd.get("state", "?")
         against = "ELNYELÉS" if side == "short" else "ELOSZTÁS"
         M.append((state != against, f"elnyelés-detektor: {state} (nem ellene)" if state != against
@@ -188,7 +187,7 @@ def main():
                  + " / ".join(fmt(t) for t in tg) + f" · {size}, 5x (20x esetén fél pozíció)",
                  "   KÖTELEZŐ:"] + [f"     {'✓' if o else '✗'} {l}" for o, l in K] + \
                 ["   MEGERŐSÍTŐ:"] + [f"     {'✓' if o else '✗'} {l}" for o, l in M] + \
-                ["   INFO:", f"     {'✓' if crowd_ok else '•'} {crowd_txt}"] + \
+                ["   INFO:", f"     {'✓' if crowd_ok else '•'} {crowd_txt}", f"     • {cb_txt}"] + \
                 ["   SZABÁLYOK: stop a csomó MÖGÖTT, nem mozdítjuk · T1-nél 50% zárás + stop break-evenre · "
                  "csak lezárt 1H gyertya számít"]
         return dict(perfect=perfect, failed=failed, text="\n".join(lines))
