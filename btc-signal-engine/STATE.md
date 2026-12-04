@@ -128,6 +128,9 @@ A proxy long-csomók megint lejjebb vándoroltak (motor 55 359, 5 tőzsde 55 487
 S4 + második S5 trigger 13:00 HU (4H záró 52 493). Mély 50 943, napi RSI 16,2. A felhasználó nem lépett be (nem volt ideje).
 A 59,4k-s short az 5–12%-os sávból indult volna (−0,47R átlag) → a szabály szerint helyesen maradt ki, bár ez az eset nyert volna.
 Kézi futtatáshoz: `python3 watch.py --no-notify` (14:37-kor egy kézi futás véletlenül Telegram-üzenetet küldött).
+**2026-12-03/04 – a jelek kimenetele (a felhasználó nem lépett be):** S5 #1 (56 136): +2R ✓. S5 #2 (52 493): T1 ✓, utána BE → +0,5R. **S4 (52 493): STOP 54 593 (−1R)**, a dec. 3-i 20 HU-s 4H csúcs 55 030 volt.
+A 14:55-ös tanácsom („short most 52,5k-n”) ezzel stopot kapott volna. Az S6 visszateszt (55 710) nem triggerelt: csúcs 55 030.
+**Dec. 4. 09:00 HU:** S4/S5 árfeltétel (4H záró 50 586), de (1) esemény-ablak (Deribit-lejárat), és (2) **a backtest 10 napos (S4) / 24 órás (S5) szünetet tartott két esemény között → a watcherbe beépítve.** Ez a jel a tesztelt definíción kívül esik.
 **Nyitott taktikai short kezelése:** stop 60 750-re (a zóna és a tegnapi csúcs 60 666 fölé), T1 58 600-nál 50% + BE.
 
 ## 5. Naptár / események (ami eddig kimaradt)

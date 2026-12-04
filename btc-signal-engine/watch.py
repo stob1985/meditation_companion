@@ -238,10 +238,17 @@ def main():
                 fired, why = True, f"1H záró {fmt(last.c)} < {fmt(s['level'])} (előző {fmt(prev.c)})"
         elif typ == "break_low_4h":
             lvl = low60 * (1 + s.get("above_low_pct", 0.85) / 100)
+            def lvl_at(t):   # az adott 4H gyertya napján érvényes (előző 60 nap) mély-szint
+                dd = day[day.t < t.normalize()]
+                return dd.l.iloc[-60:].min() * (1 + s.get("above_low_pct", 0.85) / 100)
             if len(p4) >= 2:
                 a, b = p4.iloc[-1], p4.iloc[-2]
                 fresh = (now.replace(tzinfo=None) - (a.t + pd.Timedelta(hours=4))) < pd.Timedelta(minutes=65)
-                if fresh and a.c < lvl <= b.c:
+                prior = [k for k in range(1, len(p4) - 1) if p4.c.iloc[k] < lvl_at(p4.t.iloc[k]) <= p4.c.iloc[k - 1]]
+                if fresh and a.c < lvl <= b.c and prior:
+                    notes.append(f"{name}: árfeltétel teljesült, de az előző S4-letörés óta nem telt el 10 nap "
+                                 f"({p4.t.iloc[prior[-1]] + pd.Timedelta(hours=5):%m-%d %H}h HU) → a tesztelt definíción kívül")
+                elif fresh and a.c < lvl <= b.c:
                     fired, why = True, (f"4H záró {fmt(a.c)} < {fmt(lvl)} (60n mély {fmt(low60)} +{s.get('above_low_pct', 0.85)}%), "
                                         f"előző 4H {fmt(b.c)}")
         elif typ == "break_lo7_4h":
@@ -249,7 +256,13 @@ def main():
                 a, b = p4.iloc[-1], p4.iloc[-2]
                 lo7 = p4.l.iloc[-43:-1].min()          # az utolsó lezárt 4H előtti 7 nap (42 gyertya) mélye
                 fresh = (now.replace(tzinfo=None) - (a.t + pd.Timedelta(hours=4))) < pd.Timedelta(minutes=65)
-                if fresh and a.c < lo7 <= b.c:
+                n4 = len(p4)
+                prior = [k for k in range(max(43, n4 - 7), n4 - 1)
+                         if p4.c.iloc[k] < p4.l.iloc[k - 42:k].min() <= p4.c.iloc[k - 1]]
+                if fresh and a.c < lo7 <= b.c and prior:
+                    notes.append(f"{name}: árfeltétel teljesült, de 24 órán belül volt már S5-letörés "
+                                 f"({p4.t.iloc[prior[-1]] + pd.Timedelta(hours=5):%m-%d %H}h HU) → a tesztelt definíción kívül")
+                elif fresh and a.c < lo7 <= b.c:
                     fired, why = True, f"4H záró {fmt(a.c)} < 7 napos mély {fmt(lo7)} (előző 4H {fmt(b.c)})"
         elif typ == "retest_lo7_4h":
             # az utolsó 18 lezárt 4H-n belül volt 7 napos mély letörés; most az ár visszament a letört szintig,
