@@ -37,6 +37,7 @@
 | **7 napos mély letörése, SHORT** (OKX 4H 2021-11–2026-12, medve; 4H záró a 7 napos mély alatt; stop +3%, cél −6%) | összes n=70 +0,29R · **<5%-kal a 60n mély fölött n=30: 53% 2R, +0,60R** · 5–12%: n=19, 11% 2R, **−0,47R** · >12%: n=21, +0,52R | **Validált → watcher S5.** A dec. 3-i 59,4k → 56k esés az 5–12%-os (vesztes) sávból indult |
 | Visszateszt-short a letört szintre (ugyanaz) | <5%: n=18 +0,44R · 5–12%: −0,31R · >12%: +0,19R | **dec. 3-tól a watcherben: S6** (stop max(csúcs, szint) +1%, célok 1R / 2R) |
 | **Hash ribbon VÉTEL** (a kapituláció vége: hashrate SMA30 > SMA60, és ár SMA10 > SMA20; 2015–2026, n=20) | +90n átl. **+18,7%** (65% fel) vs alapráta **+22,7%** (59%). 2025–26-ban 6-ból 4 negatív (−21%, −10%, −21%…). 90 napon belüli max visszaesés medián −9,6% | **NINCS él az alaprátához képest**; medvében rossz. Dec. 5-én: kapituláció folyik, vételi jel nincs |
+| **Trendforduló-LONG** (OKX 4H 2021-11–2026-12, medve; cél 2R, 10 nap) | véletlen long (alapráta) n=659 +0,00R · 7 napos csúcs kitörése n=59 **−0,04R** · + új 60n mély az utolsó 10 napban n=9 **−0,39R** · ugyanez struktúra-stoppal (−11,7%) n=9 −0,21R, 0 cél | **NINCS long-él medvében.** Nem-medve regime-ben a 7 napos csúcs kitörése n=124 +0,12R (gyenge) |
 | Hálaadás (8 év) | 3/8 év ≥2× range, mind esés (−6…−9%); 2022–25: mindkét nap a szokásosnál nyugodtabb | nem konzisztens |
 
 ## 2. Szabályok (a hibákból)
