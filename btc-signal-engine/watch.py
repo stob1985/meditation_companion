@@ -108,6 +108,17 @@ def main():
     except Exception as e:  # best effort: alerts still work without these
         extra["err"] = str(e)
 
+    # ---- önellenőrzés: ha egy setupnak nincs elég adata, HANGOS hiba (nem csendes kimaradás) ----
+    need = {"break_lo7_4h": ("4H", len(p4), 44), "retest_lo7_4h": ("4H", len(p4), 62),
+            "break_low_4h": ("4H", len(p4), 2), "reclaim_up": ("1H", len(closed), 7),
+            "reject_down": ("1H", len(closed), 7)}
+    errs = [f"{n}: {need[st['type']][0]} adat {need[st['type']][1]} < {need[st['type']][2]}"
+            for n, st in cfg["setups"].items() if st["type"] in need and need[st["type"]][1] < need[st["type"]][2]]
+    if len(day) < 61:
+        errs.append(f"napi adat {len(day)} < 61")
+    if errs:
+        PUSH.append("⚠ FIGYELŐ HIBA – egyes setupok NEM tudnak jelezni:\n" + "\n".join(errs))
+
     cr = cfg["crowd"]
     lb = int(cfg.get("lookback_bars", 6))
     win = closed.iloc[-lb:]
@@ -356,7 +367,7 @@ def main():
     if "err" in extra:
         print("(extra adatok hiba: " + extra["err"] + ")")
     print("\nFigyelem: a riasztás azt jelenti, hogy a terv MINDEN feltétele teljesült — nem garancia.")
-    return 0 if sample else (10 if alerts else 0)
+    return 0 if sample else (10 if (alerts or errs) else 0)
 
 
 def telegram(text):

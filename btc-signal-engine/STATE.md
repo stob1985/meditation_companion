@@ -134,6 +134,8 @@ A 14:55-ös tanácsom („short most 52,5k-n”) ezzel stopot kapott volna. Az S
 **2026-12-04/05 ÖSSZEOMLÁS (50,6k → 41,2k):** a visszajátszás (WATCH_NOW) szerint az **S6 dec. 4. 21:03 HU-kor TÖKÉLETES volt**: belépő 48 761, stop 51 949, T1 45 574 és T2 42 386 is teljesült (+2R).
 Az S5-letörések 21h és 01h HU-kor a 24 órás szünet miatt kimaradtak (a −15%-os 4H gyertya is!). A dec. 4. 09h S4/S5-jelet a szünet + a lejárat-ablak blokkolta.
 A visszajátszásban az L/S, a Coinbase és az elnyelés ÉLŐ érték (nem korabeli) → a 21:03-as tényleges ellenőrzés eltérhetett.
+**HIBA (az én hibám):** az S6 élesben SOHA nem jelezhetett (dec. 3–5.): a watcher 60 db 4H gyertyát kért le, az S6 ≥62-t igényelt. Dec. 5-én javítva (100 gyertya).
+Ezen felül: adat-önellenőrzés (kevés adat → „⚠ FIGYELŐ HIBA” Telegram), és `watch_selftest.py` regressziós teszt (dec. 3. S5/S4, dec. 4. S6 → mind OK).
 **Rendszerhiány:** nincs trendkövető „runner” (minden setup fix 2R). A SWING-réteg −7,8% volt. Javaslat: trailing-stopos runner tesztje az S4/S5/S6-ra.
 **Nyitott taktikai short kezelése:** stop 60 750-re (a zóna és a tegnapi csúcs 60 666 fölé), T1 58 600-nál 50% + BE.
 
