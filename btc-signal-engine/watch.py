@@ -54,6 +54,8 @@ def main():
     until = os.environ.get("WATCH_UNTIL")  # replay/test: e.g. "2026-11-26 00:00" (UTC open time of last closed 1H)
     ecfg = yaml.safe_load(open(os.path.join(HERE, "config.yaml")))
     now = dt.datetime.now(dt.timezone.utc)
+    if os.environ.get("WATCH_NOW"):   # visszajátszás: "2026-12-04 20:03" (UTC)
+        now = pd.Timestamp(os.environ["WATCH_NOW"]).tz_localize("UTC").to_pydatetime()
 
     perp = candles("BTC-USDT-SWAP", "1H", 100)
     closed = perp[perp.confirm == 1].reset_index(drop=True)
@@ -68,14 +70,18 @@ def main():
     wt1, wt2 = wavetrend(spot_c)
     wt_green = wt1.iloc[-1] > wt2.iloc[-1] and wt1.iloc[-2] <= wt2.iloc[-2]
     wt_green_low = wt_green and wt1.iloc[-1] < -53
-    p4 = candles("BTC-USDT-SWAP", "4H", 60)
+    p4 = candles("BTC-USDT-SWAP", "4H", 100)
     p4 = p4[p4.confirm == 1].reset_index(drop=True)
+    if os.environ.get("WATCH_NOW"):
+        p4 = p4[p4.t + pd.Timedelta(hours=4) <= pd.Timestamp(os.environ["WATCH_NOW"])].reset_index(drop=True)
     w4 = candles("BTC-USDT", "4H", 300)
     w4 = w4[w4.confirm == 1].reset_index(drop=True)
     w41, w42 = wavetrend(w4)
 
     day = candles("BTC-USDT", "1Dutc", 300)
     day = day[day.confirm == 1].reset_index(drop=True)
+    if os.environ.get("WATCH_NOW"):
+        day = day[day.t + pd.Timedelta(days=1) <= pd.Timestamp(os.environ["WATCH_NOW"])].reset_index(drop=True)
     sma200 = day.c.rolling(200).mean().iloc[-1]
     e50, e200 = day.c.ewm(span=50).mean().iloc[-1], day.c.ewm(span=200).mean().iloc[-1]
     bear = day.c.iloc[-1] < sma200 and e50 < e200
