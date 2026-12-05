@@ -3,7 +3,8 @@
 (Az L/S, Coinbase, elnyelés élő érték, ezért 'tökéletes' helyett az árfeltételt ellenőrizzük.)
 Futtatás: python3 watch_selftest.py   → 0 = OK, 1 = HIBA"""
 import os, subprocess, sys
-CASES = [("2026-12-03 08:03", "S5"), ("2026-12-03 12:03", "S4"), ("2026-12-03 12:03", "S5"), ("2026-12-04 20:03", "S6")]
+CASES = [("2026-12-03 08:03", "S5"), ("2026-12-03 12:03", "S4"), ("2026-12-03 12:03", "S5"), ("2026-12-04 20:03", "S6"),
+         ("2026-04-06 00:03", "L3"), ("2026-07-04 00:03", "L3")]
 bad = 0
 for t, setup in CASES:
     env = dict(os.environ, WATCH_NOW=t, WATCH_NO_NOTIFY="1")

@@ -66,6 +66,12 @@ setups:
   #   stop: 54900           # az 55,0–56,5k zseb és az éves mély (55 134) alatt
   #   targets: [58800, 60650]
   # ↑ L1 KIKAPCSOLVA (dec. 3.): az ár a zóna ALÁ esett; egy felfelé áttörés hamis long-jelet adna
+  L3:
+    side: long
+    desc: "felpattanás-long medvében: első napi záró az EMA20 fölött (előtte ≥8/10 nap alatta)"
+    type: ema20_reclaim_1d
+    leverage: "1–2x (a stop ~12%-ra van!)"
+    stats: "OKX napi 2018–2026, medve: fix 2R n=13, 46% nyerő, +0,38R; EMA10-trail n=26, +0,34R (sok kis veszteség, néhány nagy nyerő: +39%, +29%, +15%)"
   L2:
     stats: "NEM validált"
     side: long

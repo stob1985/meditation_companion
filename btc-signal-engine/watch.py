@@ -37,6 +37,22 @@ def candles(inst, bar, limit=300):
     return df.sort_values("t").reset_index(drop=True)
 
 
+def candles_before(inst, bar, end, n_req=4):
+    """Visszajátszáshoz: lezárt gyertyák az `end` (UTC) időpont ELŐTT, history-candles-ből."""
+    rows, after = [], str(int(pd.Timestamp(end).timestamp() * 1000))
+    for _ in range(n_req):
+        d = _get("/api/v5/market/history-candles", instId=inst, bar=bar, limit=100, after=after)
+        if not d:
+            break
+        rows += d
+        after = d[-1][0]
+    df = pd.DataFrame([r[:9] for r in rows], columns=["t", "o", "h", "l", "c", "v", "vc", "vq", "confirm"])
+    df[["o", "h", "l", "c", "vq"]] = df[["o", "h", "l", "c", "vq"]].astype(float)
+    df["t"] = pd.to_datetime(df.t.astype("int64"), unit="ms")
+    df["confirm"] = df.confirm.astype(int)
+    return df.sort_values("t").drop_duplicates("t").reset_index(drop=True)
+
+
 def wavetrend(df):
     ap = (df.h + df.l + df.c) / 3
     esa = ap.ewm(span=10, adjust=False).mean()
@@ -81,7 +97,10 @@ def main():
     day = candles("BTC-USDT", "1Dutc", 300)
     day = day[day.confirm == 1].reset_index(drop=True)
     if os.environ.get("WATCH_NOW"):
-        day = day[day.t + pd.Timedelta(days=1) <= pd.Timestamp(os.environ["WATCH_NOW"])].reset_index(drop=True)
+        wn = pd.Timestamp(os.environ["WATCH_NOW"])
+        if day.t.iloc[0] > wn - pd.Timedelta(days=260):      # régi időpont → mélyebb történet kell
+            day = candles_before("BTC-USDT", "1Dutc", wn, 4)
+        day = day[day.t + pd.Timedelta(days=1) <= wn].reset_index(drop=True)
     sma200 = day.c.rolling(200).mean().iloc[-1]
     e50, e200 = day.c.ewm(span=50).mean().iloc[-1], day.c.ewm(span=200).mean().iloc[-1]
     bear = day.c.iloc[-1] < sma200 and e50 < e200
@@ -154,11 +173,18 @@ def main():
             entry = {"reject_down": st.get("close_below", 0) - 100, "break_down": st.get("level", 0),
                      "reclaim_up": sum(st.get("entries", [0])) / max(len(st.get("entries", [1])), 1),
                      "breakout_retest": st.get("level", 0),
+                     "ema20_reclaim_1d": float(day.c.ewm(span=20).mean().iloc[-1]),
                      "break_lo7_4h": (p4.l.iloc[-43:-1].min() if len(p4) > 43 else 0) - 100,
                      "retest_lo7_4h": st.get("stop", 0) / 1.01 - 100,
                      "break_low_4h": low60 * (1 + st.get("above_low_pct", 0.85) / 100) - 100}[st["type"]]
+        elif st["type"] in ("break_low_4h", "break_lo7_4h", "retest_lo7_4h") and len(p4):
+            entry = float(p4.c.iloc[-1])          # a setup saját 4H záró ára
+        elif st["type"] == "ema20_reclaim_1d" and len(day):
+            entry = float(day.c.iloc[-1])         # a napi záró ár
         else:
             entry = float(last.c)
+        if sample == name and st["type"] == "ema20_reclaim_1d":
+            st = dict(st, stop=entry * 0.88, targets=[entry * 1.12, entry * 1.24])
         if "stop_pct" in st:   # entry-relatív stop/cél (a backtest így mérte)
             sgn = 1 if side == "short" else -1
             stop = entry * (1 + sgn * st["stop_pct"] / 100)
@@ -204,7 +230,7 @@ def main():
         lines = [f"{'✅ TÖKÉLETES' if perfect else '⚠ NEM tökéletes'} · {tag}{name} {side.upper()} — {st['desc']}",
                  f"   trigger: {why}",
                  f"   belépő ~{fmt(entry)} · stop {fmt(stop)} ({risk / entry * 100:.1f}%) · célok "
-                 + " / ".join(fmt(t) for t in tg) + f" · {size}, 5x (20x esetén fél pozíció)",
+                 + " / ".join(fmt(t) for t in tg) + f" · {size}, {st.get('leverage', '5x (20x esetén fél pozíció)')}",
                  "   KÖTELEZŐ:"] + [f"     {'✓' if o else '✗'} {l}" for o, l in K] + \
                 ["   MEGERŐSÍTŐ:"] + [f"     {'✓' if o else '✗'} {l}" for o, l in M] + \
                 ["   INFO:", f"     {'✓' if crowd_ok else '•'} {crowd_txt}", f"     • {cb_txt}"] + \
@@ -212,8 +238,14 @@ def main():
                  "csak lezárt 1H gyertya számít"]
         # ---- egyértelmű Telegram-üzenet (akció elöl) ----
         is4h = st["type"] in ("break_low_4h", "break_lo7_4h", "retest_lo7_4h")
-        bar_close = (p4.iloc[-1].t + pd.Timedelta(hours=4)) if (is4h and len(p4)) else (last.t + pd.Timedelta(hours=1))
-        valid_until = bar_close + pd.Timedelta(hours=4 if is4h else 1) + pd.Timedelta(hours=1)   # HU = UTC+1
+        is1d = st["type"] == "ema20_reclaim_1d"
+        if is1d and len(day):
+            bar_close = day.iloc[-1].t + pd.Timedelta(days=1)
+        elif is4h and len(p4):
+            bar_close = p4.iloc[-1].t + pd.Timedelta(hours=4)
+        else:
+            bar_close = last.t + pd.Timedelta(hours=1)
+        valid_until = bar_close + pd.Timedelta(hours=12 if is1d else (4 if is4h else 1)) + pd.Timedelta(hours=1)   # HU = UTC+1
         e_lim = (2 * stop + tg[-1]) / 3            # ezen túl a T2-ig számolt R:R < 2
         if side == "short":
             e_lim = min(e_lim, entry * 0.997)       # legalább 0,3% csúszás engedett
@@ -231,7 +263,7 @@ def main():
             f"Stop:    {fmt(stop)}  ({pct(stop)})  – fix, NEM mozdítjuk",
             f"T1:      {fmt(tg[0])}  ({pct(tg[0])})  → zárd a pozíció FELÉT, a stopot húzd a belépőre",
             f"T2:      {fmt(tg[-1])}  ({pct(tg[-1])})  → zárd a maradékot",
-            f"Méret:   5x · {size}",
+            f"Méret:   {st.get('leverage', '5x')} · {size}",
             f"Érvényes: {valid_until:%H:%M}-ig (magyar idő). Ha addig nem léptél be, vagy az ár előbb a stopot éri el → KIHAGYJUK.",
             "",
             f"Miért: {why}",
@@ -300,6 +332,19 @@ def main():
                             fired, why = True, (f"visszateszt: letört 7n mély {fmt(lo7k)} ({p4.t.iloc[k] + pd.Timedelta(hours=5):%m-%d %H}h HU), "
                                                 f"4H csúcs {fmt(a.h)}, záró vissza alá {fmt(a.c)}")
                         break
+        elif typ == "ema20_reclaim_1d":
+            # medvében az első NAPI záró az EMA20 fölött, miután az előző 10 napból ≥8 alatta zárt
+            if len(day) >= 40:
+                e20 = day.c.ewm(span=20).mean()
+                below = (day.c < e20).iloc[-11:-1].sum()
+                a = day.iloc[-1]
+                fresh = (now.replace(tzinfo=None) - (a.t + pd.Timedelta(days=1))) < pd.Timedelta(minutes=65)
+                if fresh and bear and a.c > e20.iloc[-1] and day.c.iloc[-2] <= e20.iloc[-2] and below >= 8:
+                    stp = day.l.iloc[-11:].min() * 0.99
+                    rk = a.c - stp
+                    s = dict(s, stop=stp, targets=[a.c + rk, a.c + 2 * rk])
+                    fired, why = True, (f"napi záró {fmt(a.c)} az EMA20 ({fmt(e20.iloc[-1])}) fölött, előtte {int(below)}/10 nap alatta "
+                                        f"(medve). Alternatív kiszállás: napi záró az EMA10 alatt")
         elif typ == "reclaim_up":
             ev, seg = first_close_after_touch(touch_lo=s["touch"], close_above=s["close_above"])
             touched = (win.l <= s["touch"]).any()
