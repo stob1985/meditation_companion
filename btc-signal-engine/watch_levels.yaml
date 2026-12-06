@@ -38,6 +38,11 @@ setups:
     stop: 56400           # csak a MINTA-hoz (55 821 ×1,01); élesben a figyelő számolja: max(csúcs, szint) +1%
     targets: [54000, 52500]   # csak a MINTA-hoz; élesben 1R / 2R
     # backtest (OKX 4H 2021-11–2026-12, medve): <5% n=18 +0,44R · 5–12% −0,31R (regime-szűrő tiltja) · >12% +0,19R
+  S7:
+    side: short
+    desc: "csúcs-söprés short: 4H a 7 napos csúcs fölé szúr, majd alatta zár (csak >12%-kal a 60n mély fölött)"
+    type: sweep_hi7_4h
+    stats: "OKX 4H 2021–2026, medve, >12%-kal a 60n mély fölött: 25 eset, +0,32R (2R-cél); 5–12%-nál −0,62R → kiszűrve"
   S4:
     stats: "11 esetből 8 cél, 3 stop (+1,2R átlag), medve 2021–2026"
     side: short

@@ -89,7 +89,10 @@ def main():
     p4 = candles("BTC-USDT-SWAP", "4H", 100)
     p4 = p4[p4.confirm == 1].reset_index(drop=True)
     if os.environ.get("WATCH_NOW"):
-        p4 = p4[p4.t + pd.Timedelta(hours=4) <= pd.Timestamp(os.environ["WATCH_NOW"])].reset_index(drop=True)
+        wn4 = pd.Timestamp(os.environ["WATCH_NOW"])
+        if p4.t.iloc[0] > wn4 - pd.Timedelta(days=17):        # régi időpont → mélyebb 4H történet
+            p4 = candles_before("BTC-USDT-SWAP", "4H", wn4, 2)
+        p4 = p4[p4.t + pd.Timedelta(hours=4) <= wn4].reset_index(drop=True)
     w4 = candles("BTC-USDT", "4H", 300)
     w4 = w4[w4.confirm == 1].reset_index(drop=True)
     w41, w42 = wavetrend(w4)
@@ -128,7 +131,7 @@ def main():
         extra["err"] = str(e)
 
     # ---- önellenőrzés: ha egy setupnak nincs elég adata, HANGOS hiba (nem csendes kimaradás) ----
-    need = {"break_lo7_4h": ("4H", len(p4), 44), "retest_lo7_4h": ("4H", len(p4), 62),
+    need = {"break_lo7_4h": ("4H", len(p4), 44), "sweep_hi7_4h": ("4H", len(p4), 50), "retest_lo7_4h": ("4H", len(p4), 62),
             "break_low_4h": ("4H", len(p4), 2), "reclaim_up": ("1H", len(closed), 7),
             "reject_down": ("1H", len(closed), 7)}
     errs = [f"{n}: {need[st['type']][0]} adat {need[st['type']][1]} < {need[st['type']][2]}"
@@ -174,15 +177,18 @@ def main():
                      "reclaim_up": sum(st.get("entries", [0])) / max(len(st.get("entries", [1])), 1),
                      "breakout_retest": st.get("level", 0),
                      "ema20_reclaim_1d": float(day.c.ewm(span=20).mean().iloc[-1]),
+                     "sweep_hi7_4h": float(p4.h.iloc[-43:-1].max()) - 100,
                      "break_lo7_4h": (p4.l.iloc[-43:-1].min() if len(p4) > 43 else 0) - 100,
                      "retest_lo7_4h": st.get("stop", 0) / 1.01 - 100,
                      "break_low_4h": low60 * (1 + st.get("above_low_pct", 0.85) / 100) - 100}[st["type"]]
-        elif st["type"] in ("break_low_4h", "break_lo7_4h", "retest_lo7_4h") and len(p4):
+        elif st["type"] in ("break_low_4h", "break_lo7_4h", "retest_lo7_4h", "sweep_hi7_4h") and len(p4):
             entry = float(p4.c.iloc[-1])          # a setup saját 4H záró ára
         elif st["type"] == "ema20_reclaim_1d" and len(day):
             entry = float(day.c.iloc[-1])         # a napi záró ár
         else:
             entry = float(last.c)
+        if sample == name and st["type"] == "sweep_hi7_4h":
+            st = dict(st, stop=entry * 1.025, targets=[entry * 0.975, entry * 0.95])
         if sample == name and st["type"] == "ema20_reclaim_1d":
             st = dict(st, stop=entry * 0.88, targets=[entry * 1.12, entry * 1.24])
         if "stop_pct" in st:   # entry-relatív stop/cél (a backtest így mérte)
@@ -237,7 +243,7 @@ def main():
                 ["   SZABÁLYOK: stop a csomó MÖGÖTT, nem mozdítjuk · T1-nél 50% zárás + stop break-evenre · "
                  "csak lezárt 1H gyertya számít"]
         # ---- egyértelmű Telegram-üzenet (akció elöl) ----
-        is4h = st["type"] in ("break_low_4h", "break_lo7_4h", "retest_lo7_4h")
+        is4h = st["type"] in ("break_low_4h", "break_lo7_4h", "retest_lo7_4h", "sweep_hi7_4h")
         is1d = st["type"] == "ema20_reclaim_1d"
         if is1d and len(day):
             bar_close = day.iloc[-1].t + pd.Timedelta(days=1)
@@ -332,6 +338,25 @@ def main():
                             fired, why = True, (f"visszateszt: letört 7n mély {fmt(lo7k)} ({p4.t.iloc[k] + pd.Timedelta(hours=5):%m-%d %H}h HU), "
                                                 f"4H csúcs {fmt(a.h)}, záró vissza alá {fmt(a.c)}")
                         break
+        elif typ == "sweep_hi7_4h":
+            # a 4H gyertya a 7 napos csúcs fölé szúr, majd alatta zár (előző záró a csúcs közelében/felett);
+            # stop a söprés csúcsa +0,5%, célok 1R/2R. A regime-pont kiszűri az 5–12%-os sávot.
+            if len(p4) >= 50:
+                a, b = p4.iloc[-1], p4.iloc[-2]
+                hi7 = p4.h.iloc[-43:-1].max()
+                fresh = (now.replace(tzinfo=None) - (a.t + pd.Timedelta(hours=4))) < pd.Timedelta(minutes=65)
+                n4 = len(p4)
+                prior = [k for k in range(max(43, n4 - 7), n4 - 1)
+                         if p4.h.iloc[k] > p4.h.iloc[k - 42:k].max() and p4.c.iloc[k] < p4.h.iloc[k - 42:k].max()
+                         and p4.c.iloc[k - 1] >= p4.h.iloc[k - 42:k].max() * 0.995]
+                if fresh and a.h > hi7 and a.c < hi7 and b.c >= hi7 * 0.995:
+                    if prior:
+                        notes.append(f"{name}: árfeltétel teljesült, de 24 órán belül volt már ilyen jel → a tesztelt definíción kívül")
+                    else:
+                        stp = p4.h.iloc[-3:].max() * 1.005
+                        rk = stp - a.c
+                        s = dict(s, stop=stp, targets=[a.c - rk, a.c - 2 * rk])
+                        fired, why = True, f"söprés a 7 napos csúcs ({fmt(hi7)}) fölé: csúcs {fmt(a.h)}, 4H záró vissza alá {fmt(a.c)}"
         elif typ == "ema20_reclaim_1d":
             # medvében az első NAPI záró az EMA20 fölött, miután az előző 10 napból ≥8 alatta zárt
             if len(day) >= 40:
