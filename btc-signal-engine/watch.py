@@ -392,6 +392,15 @@ def main():
         print(a)
     for n in notes:
         print("• " + n)
+    try:   # Hyperliquid smart money (NEM validált, csak info) – data/hl_smart.csv utolsó sora
+        import csv as _csv
+        rows = list(_csv.DictReader(open(os.path.join(HERE, "data", "hl_smart.csv"))))
+        if rows and now.timestamp() - float(rows[-1]["ts"]) < 9 * 3600:
+            r = rows[-1]
+            DATA.append(f"Smart money (Hyperliquid, ≥1M$ nyereség, NEM validált): nettó {float(r['exceptional_net_usd'])/1e6:+.0f}M$ "
+                        f"({r['exceptional_ns']} short / {r['exceptional_nl']} long tárca) · Apex nettó {float(r['apex_net_usd'])/1e6:+.0f}M$")
+    except Exception:
+        pass
     DATA.append(f"Adatok: ár {fmt(price)} · L/S {ls:.2f} · OI 6h {oi_chg:+.1f}% · funding {funding:+.4f}% · "
                 f"WT 1H {wt1.iloc[-1]:.0f} · regime {'medve' if bear else 'nem medve'}, {above_low:+.1f}% a 60n mélytől")
     print(f"\nÁr {fmt(price)} · 1H O/H/L/C {fmt(last.o)}/{fmt(last.h)}/{fmt(last.l)}/{fmt(last.c)}")

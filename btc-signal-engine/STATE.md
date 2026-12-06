@@ -140,6 +140,10 @@ A visszajátszásban az L/S, a Coinbase és az elnyelés ÉLŐ érték (nem kora
 **HIBA (az én hibám):** az S6 élesben SOHA nem jelezhetett (dec. 3–5.): a watcher 60 db 4H gyertyát kért le, az S6 ≥62-t igényelt. Dec. 5-én javítva (100 gyertya).
 Ezen felül: adat-önellenőrzés (kevés adat → „⚠ FIGYELŐ HIBA” Telegram), és `watch_selftest.py` regressziós teszt (dec. 3. S5/S4, dec. 4. S6 → mind OK).
 **Rendszerhiány:** nincs trendkövető „runner” (minden setup fix 2R). A SWING-réteg −7,8% volt. Javaslat: trailing-stopos runner tesztje az S4/S5/S6-ra.
+**2026-12-06 – FlowX-adatok a felhasználótól (pillanatkép, NEM validált):** az összes tőzsdés likvidációs becslés ±5%-on belül fent 735M$ (46 323-ig), lent 357M$ (41 911-ig), 2,1×.
+ETF 30 nap: −7,9 Mrd$, 22 munkanapból 2 beáramlás. Whale money flow 24h: bálnák −1,14 Mrd$, retail +424M$.
+**A Hyperliquid smart money adatot visszaépítettük** (engine/hlwhales.py, egyezik a FlowX-szel): ≥1M$ nyereségű tárcák BTC nettó −338M$ (142 short / 120 long), Apex −169M$.
+Naplózás: `hl_log.py` → data/hl_smart.csv, 4 óránként a routine-ból. Validálás ~6 hét gyűjtés után (visszamenőleg előretekintési torzítás lenne).
 **Nyitott taktikai short kezelése:** stop 60 750-re (a zóna és a tegnapi csúcs 60 666 fölé), T1 58 600-nál 50% + BE.
 
 ## 5. Naptár / események (ami eddig kimaradt)
