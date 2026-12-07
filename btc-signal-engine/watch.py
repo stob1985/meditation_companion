@@ -496,11 +496,34 @@ if __name__ == "__main__":
         sys.exit(0)
     import contextlib
     import io
+    import traceback
     buf = io.StringIO()
-    with contextlib.redirect_stdout(buf):
-        code = main()
+    try:
+        with contextlib.redirect_stdout(buf):
+            code = main()
+    except Exception as e:                      # SOHA ne álljon le csendben
+        print(buf.getvalue(), end="")
+        msg = f"⚠ FIGYELŐ HIBA – a figyelő leállt, ebben az órában NEM ellenőrzött!\n{type(e).__name__}: {e}\n" + \
+              traceback.format_exc()[-600:]
+        print(msg)
+        if "--no-notify" not in sys.argv and not os.environ.get("WATCH_NO_NOTIFY") and not os.environ.get("WATCH_NOW"):
+            print(notify(msg, title="FIGYELO HIBA"))
+        sys.exit(2)
     text = buf.getvalue()
     print(text, end="")
+    # napi életjel 07:03 UTC (08:03 HU): fut-e a figyelő + önellenőrzés
+    _now = dt.datetime.now(dt.timezone.utc)
+    if (_now.hour == 7 and _now.minute < 40 and "--no-notify" not in sys.argv and not os.environ.get("WATCH_NO_NOTIFY")
+            and not os.environ.get("WATCH_NOW") and not os.environ.get("WATCH_SAMPLE")):
+        import subprocess
+        st = subprocess.run([sys.executable, os.path.join(HERE, "watch_selftest.py")], capture_output=True, text=True,
+                            cwd=HERE, timeout=900)
+        ok = st.returncode == 0
+        last_line = [l for l in text.splitlines() if l.startswith("Ár ")][:1]
+        hb = ("✅ Figyelő él – napi életjel\n" if ok else "⚠ Figyelő él, DE az önellenőrzés HIBÁS – szólj a fő sessionben!\n") + \
+             f"Önellenőrzés: {'OK' if ok else 'HIBA'} ({st.stdout.count('OK ')} / {st.stdout.count('OK ') + st.stdout.count('HIBA')})\n" + \
+             ("\n".join(last_line)) + "\nAktív setupok: " + ", ".join(yaml.safe_load(open(os.path.join(HERE, "watch_levels.yaml")))["setups"].keys())
+        print(notify(hb, title="BTC figyelo eletjel", priority="low"))
     if os.environ.get("WATCH_SAMPLE") and "--send" in sys.argv:
         print(notify("\n\n".join(PUSH + DATA), title="BTC MINTA", priority="default"))
     elif "--test-notify" in sys.argv:
