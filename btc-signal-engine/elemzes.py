@@ -108,7 +108,44 @@ def main():
     t = g("/api/v5/rubik/stat/taker-volume", ccy="BTC", instType="CONTRACTS", period="1H")[:4]
     net4 = sum(float(x[2]) - float(x[1]) for x in t) / 1e6
     print(f"   OKX: L/S {ls:.2f} · funding {fr_:+.4f}% · taker 4h nettó {net4:+.0f}M$")
-    print("   (FlowX bálna/közép/kisbefektető áramlás: csak a FlowX felületén, a böngészőben számolva – küldj képet)")
+    try:   # FlowX Money Flow panel (headless böngésző) – bálna / közép / kisbefektető
+        import json, re, subprocess
+        r = subprocess.run(["node", os.path.join(HERE, "tools", "flowx_moneyflow.js")], capture_output=True, text=True, timeout=120)
+        mf = json.loads(r.stdout.strip().splitlines()[-1])
+        for tf in ("24h", "4h"):
+            t = mf.get(tf, "")
+            seg = re.findall(r"(Whales|Medium|Retail)[^|]*\|[^|]*\|\s*(Bullish|Bearish|Neutral)\s*\|\s*([−+-]?\$[\d.,]+[MBK]?)", t)
+            if seg:
+                print(f"   FlowX pénzáramlás {tf}: " + " · ".join(f"{a} {c} ({b})" for a, b, c in seg))
+    except Exception as ex:
+        print("   FlowX pénzáramlás nem olvasható:", type(ex).__name__)
+    print()
+
+    print("4b) SMC-SZERKEZET (4H, OKX perp, swing L=3) – BOS/CHoCH, érvényes order blockok")
+    d = watch.candles("BTC-USDT-SWAP", "4H", 300); d = d[d.confirm == 1].reset_index(drop=True)
+    L = 3; ph = {i + L for i in range(L, len(d) - L) if d.h[i] == d.h[i - L:i + L + 1].max()}
+    pl = {i + L for i in range(L, len(d) - L) if d.l[i] == d.l[i - L:i + L + 1].min()}
+    lastH = lastL = trend = None; ev = []; obs = []
+    for i in range(len(d)):
+        if i in ph: lastH = i - L
+        if i in pl: lastL = i - L
+        if lastH is not None and d.c[i] > d.h[lastH]:
+            ev.append((d.t[i], "CHoCH↑" if trend == "down" else "BOS↑", d.h[lastH])); trend = "up"
+            j = i - 1
+            while j > 0 and d.c[j] >= d.o[j]: j -= 1
+            obs.append(("demand", d.t[j], d.l[j], max(d.o[j], d.c[j]))); lastH = None
+        if lastL is not None and d.c[i] < d.l[lastL]:
+            ev.append((d.t[i], "CHoCH↓" if trend == "up" else "BOS↓", d.l[lastL])); trend = "down"
+            j = i - 1
+            while j > 0 and d.c[j] <= d.o[j]: j -= 1
+            obs.append(("supply", d.t[j], min(d.o[j], d.c[j]), d.h[j])); lastL = None
+    for t, k, lv in ev[-3:]:
+        print(f"   {t + pd.Timedelta(hours=1):%m-%d %H}h HU  {k} a {fmt(lv)} szinten")
+    act = [o for o in obs if not ((o[0] == "demand" and (d.l[d.t > o[1]].min() < o[2])) or (o[0] == "supply" and (d.h[d.t > o[1]].max() > o[3])))]
+    near = sorted(act, key=lambda o: abs((o[2] + o[3]) / 2 - px))[:4]
+    print("   legközelebbi érvényes OB-k: " + ", ".join(f"{o[0]} {fmt(o[2])}–{fmt(o[3])}" for o in near))
+    if lastH is not None:
+        print(f"   CHoCH↑-hoz 4H záró kell {fmt(d.h[lastH])} fölött (utolsó swing-csúcs)")
     print()
 
     print("5) IDŐZÍTÉS")
