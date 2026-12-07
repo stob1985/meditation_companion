@@ -144,7 +144,10 @@ Ezen felül: adat-önellenőrzés (kevés adat → „⚠ FIGYELŐ HIBA” Teleg
 **2026-12-06 – FlowX-adatok a felhasználótól (pillanatkép, NEM validált):** az összes tőzsdés likvidációs becslés ±5%-on belül fent 735M$ (46 323-ig), lent 357M$ (41 911-ig), 2,1×.
 ETF 30 nap: −7,9 Mrd$, 22 munkanapból 2 beáramlás. Whale money flow 24h: bálnák −1,14 Mrd$, retail +424M$.
 **A Hyperliquid smart money adatot visszaépítettük** (engine/hlwhales.py, egyezik a FlowX-szel): ≥1M$ nyereségű tárcák BTC nettó −338M$ (142 short / 120 long), Apex −169M$.
-Naplózás: `hl_log.py` → data/hl_smart.csv, 4 óránként a routine-ból. Validálás ~6 hét gyűjtés után (visszamenőleg előretekintési torzítás lenne).
+Naplózás: `hl_log.py` → data/hl_smart.csv. **Dec. 7-től külön, állandó naplózó session** (session_01HH1UqLKd8WsnZhmvXB3hta, trigger trig_01MDt5RwRjovixUS2imShLDc, 4 óránként :03-kor). A fresh routine NEM tudott pusholni. Validálás ~6 hét gyűjtés után (visszamenőleg előretekintési torzítás lenne).
+**2026-12-07 08:45 HU:** ár ~47,8–48,1k (+17% a 40 787-es mélyről; az FTX-féle visszapattanás +17% volt). OKX OI 6h +14%, funding −0,012%, L/S 2,48 → 2,16 → **új shortok nyílnak az emelkedésbe**.
+Smart money: −338 → −308 → **−280M$**, Apex −169 → **−75M$** (fedeznek). FlowX: bálnák +841M$; likvidáció ±8% kiegyenlített: fent 1,0 Mrd$ 51 567-ig, lent 956M$ 43 928-ig.
+Setup nincs. Az S7 szintje (7 napos csúcs) a következő napokban 61,5k-ról lefelé gördül.
 **Nyitott taktikai short kezelése:** stop 60 750-re (a zóna és a tegnapi csúcs 60 666 fölé), T1 58 600-nál 50% + BE.
 
 ## 5. Naptár / események (ami eddig kimaradt)
