@@ -49,7 +49,7 @@
 2. **Belépés csak akkor, ha MINDEN feltétel teljesül.** „Majdnem” = stop-vadászat.
 3. **Tőkeáttétel:** terv szerinti (5–10x); 20x esetén fél pozíció. Veszteség után kisebb méret.
 4. **Részzárás a dokumentált ellenállásoknál**, stop break-evenre az első célnál.
-5. **Egyszerre egy pozíció** — ellentétes jel nyitott pozíció mellett = figyelmeztetés, nem fordulás.
+5. **Egy irányban egy pozíció. Dec. 7-től HEDGE engedélyezett:** ellentétes validált jel nyitott pozíció mellett külön lábként (tőzsdei hedge mód), mindkét láb saját stoppal, fix kockázattal; az összes nyitott kockázat ≤ 2R. A kísérleti (L4) lábat csak fél méretben.
 6. **Napi záró:** a motor OKX 16:00 UTC (17:00 HU), a TradingView 00:00 UTC (01:00 HU) — mindig mondd meg, melyikről van szó.
 7. **Kétféle szint-térkép:** kereskedéshez MINDEN szint (validált S/R); a „hol van vadászható likviditás” kérdéshez az ÉLŐ lista (kisöpört nélkül).
 8. **Market-reversal csak R:R ≥ 2-vel** (`trade.reversal_rr_min`).

@@ -212,9 +212,11 @@ def main():
                      if crowd_ok else (f"≤ {cr['ls_short_min']}" if side == "short" else f"> {cr['ls_long_max']}"))
                      + (" – mellette" if crowd_ok else " – ellene → FÉL méret") + " (info, gyenge él)")
         K.append((round(max(rrs), 2) >= 2.0, f"R:R ≥ 2 (most {' / '.join(f'{r:.1f}' for r in rrs)})"))
+        # 5. szabály (dec. 7-től): ellentétes nyitott pozíció mellett HEDGE engedélyezett, ha mindkét lábnak
+        # saját stopja van és az összkockázat ≤ 2R (hedge mód a tőzsdén). Nem tilt, csak jelöl.
         opp = pos.get("side") and pos.get("side") != side
-        K.append((not opp, "nincs ellentétes nyitott pozíció (5. szabály)" if not opp
-                  else f"NYITOTT {pos['side'].upper()} – előbb azt kell zárni (5. szabály)"))
+        K.append((True, "nincs ellentétes nyitott pozíció" if not opp
+                  else f"HEDGE: nyitott {pos['side'].upper()} mellett külön lábként (saját stop, összkockázat ≤ 2R)"))
         ev = [n for t, w, n in events if abs((now - t.tz_localize("UTC")).total_seconds()) <= w * 3600]
         K.append((not ev, "nincs esemény-ablak" if not ev else f"esemény-ablak: {', '.join(ev)}"))
         if st.get("experimental"):
@@ -278,7 +280,7 @@ def main():
             f"Stop:    {fmt(stop)}  ({pct(stop)})  – fix, NEM mozdítjuk",
             f"T1:      {fmt(tg[0])}  ({pct(tg[0])})  → zárd a pozíció FELÉT, a stopot húzd a belépőre",
             f"T2:      {fmt(tg[-1])}  ({pct(tg[-1])})  → zárd a maradékot",
-            f"Méret:   {st.get('leverage', '5x')} · {size}",
+            f"Méret:   {st.get('leverage', '5x')} · {size}" + ("  · ⚖ HEDGE-LÁB: a nyitott ellentétes pozíciót NE zárd, mindkettő a saját stopjával fut (hedge mód)" if (pos.get('side') and pos.get('side') != side) else ""),
             f"Érvényes: {valid_until:%H:%M}-ig (magyar idő). Ha addig nem léptél be, vagy az ár előbb a stopot éri el → KIHAGYJUK.",
             "",
             f"Miért: {why}",
