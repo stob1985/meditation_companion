@@ -31,7 +31,7 @@ setups:
     stop_pct: 3           # backtest (OKX 4H 2021-11–2026-12, medve): <5% a 60n mély fölött n=30 → 53% 2R, +0,60R;
     target_pcts: [3, 6]   #   >12%: n=21, +0,52R;  5–12%: n=19, −0,47R (ezt a checklist regime-pontja kiszűri)
   S6:
-    stats: "18 eset, +0,44R átlag, medve 2021–2026"
+    stats: "medve 2021–2026: <5%-kal a 60n mély fölött 18 eset +0,44R · >12%-nál 16 eset +0,19R (gyengébb) · 5–12% kiszűrve"
     side: short
     desc: "visszateszt-short: a letört 7 napos mélyig visszamegy, majd 4H záró ismét alatta (3 napon belül)"
     type: retest_lo7_4h
