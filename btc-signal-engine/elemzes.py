@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""Teljes elemzés a „Chento-ellenőrzőlista” szerint (FlowX-készítő módszere + a mi validált keretünk).
+
+1) Dwell-zónák (napi + 4H): ahol az ár sok időt töltött → vonalak. Átbillenés (flip) = long, visszadobás (reject) = short.
+   (NEM validált szabály – tesztelendő; csak tájékoztató.)
+2) Likvidációs csomók (FlowX, minden tőzsde) – hol vannak a nagy sávok fent/lent.
+3) Valós likvidáció vs. ármozgás – erős-e a squeeze/flush (pl. „4% fel, csak 200M$ short likvidálva = gyenge”).
+4) Pénzáramlás: ETF 5 nap (validált-trendfüggő), smart money kohorsz, OKX taker/CVD, funding, L/S.
+5) Időzítés: New York-i nyitás (az első 10-15 perc mozgása gyakran megfordul – NEM validált).
+Futtatás: python3 elemzes.py
+"""
+import datetime as dt
+import os
+import sys
+from zoneinfo import ZoneInfo
+
+import pandas as pd
+import requests
+import yaml
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import watch  # noqa: E402
+from engine import dwell as dwm, flowx as fx  # noqa: E402
+
+fmt = watch.fmt
+cfg = yaml.safe_load(open(os.path.join(HERE, "config.yaml")))
+
+
+def df_of(bar, n):
+    d = watch.candles("BTC-USDT", bar, n)
+    d = d[d.confirm == 1].rename(columns={"o": "open", "h": "high", "l": "low", "c": "close", "vq": "volume"})
+    return d.reset_index(drop=True)
+
+
+def dwell_view(name, d):
+    r = dwm.build(d, cfg)
+    if r.get("empty"):
+        return f"{name}: nincs adat"
+    px = float(d.close.iloc[-1])
+    bl = sorted(r["blocks"], key=lambda b: b["lo"])
+    lines = [f"{name}: POC {fmt(r['poc'])} · értéksáv {fmt(r['value_area'][0])}–{fmt(r['value_area'][1])} · állapot {r['state']}"]
+    for b in bl:
+        tag = "▲ fent" if b["lo"] > px else ("▼ lent" if b["hi"] < px else "◆ BENNE")
+        lines.append(f"   {tag:7s} dwell-blokk {fmt(b['lo'])}–{fmt(b['hi'])}  (idő {b['dwell']}%, volumen {b['vol_share']}%)")
+    # flip / reject az utolsó lezárt gyertyán
+    a, p = d.iloc[-1], d.iloc[-2]
+    for b in bl:
+        if p.close < b["lo"] and a.close > b["hi"]:
+            lines.append(f"   → FLIP FEL: a gyertya a {fmt(b['lo'])}–{fmt(b['hi'])} blokk fölé zárt (Chento: többnyire long)")
+        if p.close > b["hi"] and a.close < b["lo"]:
+            lines.append(f"   → FLIP LE: a gyertya a {fmt(b['lo'])}–{fmt(b['hi'])} blokk alá zárt (Chento: többnyire short)")
+        if a.high >= b["lo"] and a.close < b["lo"] and p.close < b["lo"]:
+            lines.append(f"   → REJECT alulról a {fmt(b['lo'])}-nál (Chento: többnyire short)")
+        if a.low <= b["hi"] and a.close > b["hi"] and p.close > b["hi"]:
+            lines.append(f"   → REJECT felülről a {fmt(b['hi'])}-nál (Chento: többnyire long)")
+    return "\n".join(lines)
+
+
+def main():
+    now = dt.datetime.now(dt.timezone.utc)
+    print(f"=== TELJES ELEMZÉS (Chento-ellenőrzőlista) · {now.astimezone(ZoneInfo('Europe/Budapest')):%Y-%m-%d %H:%M} HU ===\n")
+    d1, h4 = df_of("1Dutc", 300), df_of("4H", 300)
+    px = float(h4.close.iloc[-1])
+    print("1) DWELL-ZÓNÁK (flip = long, reject = short – NEM validált)")
+    print(dwell_view("Napi", d1)); print(dwell_view("4H", h4)); print()
+
+    print("2) LIKVIDÁCIÓS CSOMÓK (FlowX, minden tőzsde)")
+    try:
+        j = fx._j("/api/liq-heatmap/BTCUSDT?format=compact&range=1h&resolution=900s")
+        fr, lp = j["frames"][-1], float(j["latestPrice"])
+        B = pd.DataFrame(fr["buckets"]); B["k"] = (B.priceBucket // 500) * 500
+        up = B[(B.side == "short") & (B.priceBucket > lp) & (B.priceBucket < lp * 1.15)].groupby("k").estLiqUsd.sum()
+        dn = B[(B.side == "long") & (B.priceBucket < lp) & (B.priceBucket > lp * 0.85)].groupby("k").estLiqUsd.sum()
+        print("   fent (legnagyobb 500$-os sávok):", ", ".join(f"{k/1000:.1f}k {v/1e6:.0f}M$" for k, v in up.nlargest(5).sort_index().items()))
+        print("   lent:", ", ".join(f"{k/1000:.1f}k {v/1e6:.0f}M$" for k, v in dn.nlargest(5).sort_index(ascending=False).items()))
+        lb = fx.liq_bands()
+        print("   összesen fent/lent: " + " · ".join(f"±{k}% {lb[k][0]/1e6:.0f}/{lb[k][1]/1e6:.0f}M$" for k in (2, 5, 8)))
+    except Exception as e:
+        print("   hiba:", e)
+    print()
+
+    print("3) VALÓS LIKVIDÁCIÓ vs. ÁRMOZGÁS (24h)")
+    try:
+        lq = fx.liquidations_24h()
+        chg = (px / float(h4.close.iloc[-7]) - 1) * 100
+        print(f"   ár 24h {chg:+.1f}% · likvidált short {lq['shorts_liq']/1e6:.0f}M$ · long {lq['longs_liq']/1e6:.0f}M$")
+        if chg > 3 and lq["shorts_liq"] < 300e6:
+            print("   → emelkedés kevés short-likvidációval: GYENGE squeeze (Chento-olvasat)")
+        if chg < -3 and lq["longs_liq"] < 300e6:
+            print("   → esés kevés long-likvidációval: inkább spot-eladás, nem kényszer")
+    except Exception as e:
+        print("   hiba:", e)
+    print()
+
+    print("4) PÉNZÁRAMLÁS / POZICIONÁLÁS")
+    try:
+        e = fx.etf_btc(5)
+        print(f"   ETF 5 nap {e['sum']/1e6:+.0f}M$ ({' / '.join(f'{f/1e6:+.0f}' for _, f, _ in e['last'])})"
+              + ("  → < −1 Mrd$: medvés (validált, trendfüggő)" if e["sum"] < -1e9 else ("  → > +1 Mrd$: bikás (gyengébb)" if e["sum"] > 1e9 else "")))
+        c = fx.cohort()
+        print(f"   Smart money (HL ≥1M$ nyereség): nettó {c['net']/1e6:+.0f}M$ · {c['ns']} short / {c['nl']} long tárca (NEM validált)")
+    except Exception as ex:
+        print("   FlowX hiba:", ex)
+    g = lambda p, **k: requests.get("https://www.okx.com" + p, params=k, timeout=15).json()["data"]
+    ls = float(g("/api/v5/rubik/stat/contracts/long-short-account-ratio", ccy="BTC", period="5m")[0][1])
+    fr_ = float(g("/api/v5/public/funding-rate", instId="BTC-USDT-SWAP")[0]["fundingRate"]) * 100
+    t = g("/api/v5/rubik/stat/taker-volume", ccy="BTC", instType="CONTRACTS", period="1H")[:4]
+    net4 = sum(float(x[2]) - float(x[1]) for x in t) / 1e6
+    print(f"   OKX: L/S {ls:.2f} · funding {fr_:+.4f}% · taker 4h nettó {net4:+.0f}M$")
+    print("   (FlowX bálna/közép/kisbefektető áramlás: csak a FlowX felületén, a böngészőben számolva – küldj képet)")
+    print()
+
+    print("5) IDŐZÍTÉS")
+    ny = dt.datetime.now(ZoneInfo("America/New_York"))
+    op = ny.replace(hour=9, minute=30, second=0, microsecond=0)
+    if ny > op + dt.timedelta(minutes=30) or ny.weekday() >= 5:
+        op = op + dt.timedelta(days=1)
+        while op.weekday() >= 5:
+            op += dt.timedelta(days=1)
+    hu = op.astimezone(ZoneInfo("Europe/Budapest"))
+    print(f"   következő New York-i nyitás: {hu:%m-%d %H:%M} HU · az első 10–15 perc mozgása Chento szerint gyakran megfordul (NEM validált)")
+    print("   nyitás előtti 1–1,5 óra: nagy szereplők pozicionálnak (Chento)")
+    print()
+    print("6) VALIDÁLT SETUPOK (watch.py) – ezekre van Telegram-riasztás")
+    os.environ["WATCH_NO_NOTIFY"] = "1"
+    import io, contextlib
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        watch.main()
+    out = buf.getvalue().splitlines()
+    print("\n".join("   " + l for l in out[:3] if l.strip()))
+    for l in out:
+        if l.startswith("• "):
+            print("   " + l)
+
+
+if __name__ == "__main__":
+    main()

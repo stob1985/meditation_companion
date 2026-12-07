@@ -40,6 +40,7 @@
 | **Trendforduló-LONG** (OKX 4H 2021-11–2026-12, medve; cél 2R, 10 nap) | véletlen long (alapráta) n=659 +0,00R · 7 napos csúcs kitörése n=59 **−0,04R** · + új 60n mély az utolsó 10 napban n=9 **−0,39R** · ugyanez struktúra-stoppal (−11,7%) n=9 −0,21R, 0 cél | **NINCS long-él medvében.** Nem-medve regime-ben a 7 napos csúcs kitörése n=124 +0,12R (gyenge) |
 | **Felpattanás-LONG medvében: első napi záró az EMA20 fölött** (előtte ≥8/10 nap alatta; stop a 10 napos mély ×0,99; OKX napi 2018–2026) | fix 2R: n=13, 46% nyerő, **+0,38R** · EMA10-trail: n=26, 31% nyerő, **+0,34R**, össz +8,8R · átl stop 12% | **Validált (kis n) → watcher L3, 1–2x tőkeáttétel** (dec. 5.) |
 | **Sáv-fade a likviditás-széleken** (medve, OKX 4H 2021–2026; söprés a 7 napos csúcs/mély fölé/alá + 4H visszazárás; stop a söprés szélén túl) | SHORT a csúcson n=33: 2R-cél +0,09R; **5–12%: −0,62R (n=8)**; **>12%: +0,32R (n=25)**. LONG a mélyen n=31: −0,13R; <5%: −0,10R; 5–12%: +0,36R (n=11, kis minta). **Cél a sáv túloldala: −0,50R / −0,45R** (ritkán ér át) | „Short fent, long lent” ÖSSZESSÉGÉBEN NEM működik. Csak a >12%-os short-fade pozitív → **watcher S7** (dec. 6.) |
+| **ETF-áramlás (FlowX/Farside, 2024-01–2026-12, 745 nap; belépés a következő nap zárón)** | 5 napos összeg < −1 Mrd$ → +10n **−6,7%** (28% fel, n=75) vs alapráta +0,9% (51%); > +1 Mrd$ → +2,6% (59%). Félidők: <−1 Mrd$ 1. fele −0,0% (n=15), 2. fele −8,3% (n=60) | **Közepes, trendfüggő** (főleg a medve-szakaszban erős). Info-sor a riasztásokban + flowx_log.csv |
 | Hálaadás (8 év) | 3/8 év ≥2× range, mind esés (−6…−9%); 2022–25: mindkét nap a szokásosnál nyugodtabb | nem konzisztens |
 
 ## 2. Szabályok (a hibákból)
@@ -148,6 +149,12 @@ Naplózás: `hl_log.py` → data/hl_smart.csv. **Dec. 7-től külön, állandó 
 **2026-12-07 08:45 HU:** ár ~47,8–48,1k (+17% a 40 787-es mélyről; az FTX-féle visszapattanás +17% volt). OKX OI 6h +14%, funding −0,012%, L/S 2,48 → 2,16 → **új shortok nyílnak az emelkedésbe**.
 Smart money: −338 → −308 → **−280M$**, Apex −169 → **−75M$** (fedeznek). FlowX: bálnák +841M$; likvidáció ±8% kiegyenlített: fent 1,0 Mrd$ 51 567-ig, lent 956M$ 43 928-ig.
 Setup nincs. Az S7 szintje (7 napos csúcs) a következő napokban 61,5k-ról lefelé gördül.
+**CHENTO-ELLENŐRZŐLISTA (FlowX-készítő módszere, dec. 7.) – minden elemzésnél: `python3 elemzes.py`**
+1) Dwell-zónák (napi/4H): flip = long, reject = short (NEM validált – tesztelendő). 2) FlowX likvidációs csomók (minden tőzsde).
+3) Valós likvidáció vs ármozgás (gyenge/erős squeeze). 4) ETF 5 nap (validált-trendfüggő), smart money kohorsz, OKX L/S/funding/taker.
+5) New York-i nyitás: az első 10–15 perc gyakran megfordul (NEM validált). FlowX bálna/közép/kisbefektető áramlás: csak a felületen (kép).
+FlowX nyilvános API (bejelentkezés nélkül): /api/etf-flows, /api/liq-heatmap/BTCUSDT, /api/liquidations/{market,series,events}, /api/hyperliquid/cohorts/<név>/positioning → engine/flowx.py.
+TEENDŐ: dwell flip/reject backteszt · NY-nyitás-fordulás backteszt · a felhasználó további tananyagot küld.
 **Nyitott taktikai short kezelése:** stop 60 750-re (a zóna és a tegnapi csúcs 60 666 fölé), T1 58 600-nál 50% + BE.
 
 ## 5. Naptár / események (ami eddig kimaradt)

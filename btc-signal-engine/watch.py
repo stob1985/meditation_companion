@@ -426,6 +426,15 @@ def main():
                         f"({r['exceptional_ns']} short / {r['exceptional_nl']} long tárca) · Apex nettó {float(r['apex_net_usd'])/1e6:+.0f}M$")
     except Exception:
         pass
+    try:   # FlowX (nyilvános): ETF, minden tőzsdés likvidációs sávok, valós likvidációk
+        from engine import flowx as fx
+        e = fx.etf_btc(5); lb = fx.liq_bands(); lq = fx.liquidations_24h()
+        DATA.append(f"ETF 5 nap: {e['sum']/1e6:+.0f}M$ ({' / '.join(f'{f/1e6:+.0f}' for _, f, _ in e['last'])})"
+                    + (" → < −1 Mrd$: medvés (trendfüggő, +10n átl. −6,7%)" if e['sum'] < -1e9 else ""))
+        DATA.append("FlowX likvidáció (minden tőzsde) fent/lent: " + " · ".join(f"±{k}% {lb[k][0]/1e6:.0f}/{lb[k][1]/1e6:.0f}M$" for k in (2, 5, 8))
+                    + f" · valós 24h: short {lq['shorts_liq']/1e6:.0f}M$ / long {lq['longs_liq']/1e6:.0f}M$")
+    except Exception as _e:
+        DATA.append(f"(FlowX adat nem elérhető: {type(_e).__name__})")
     DATA.append(f"Adatok: ár {fmt(price)} · L/S {ls:.2f} · OI 6h {oi_chg:+.1f}% · funding {funding:+.4f}% · "
                 f"WT 1H {wt1.iloc[-1]:.0f} · regime {'medve' if bear else 'nem medve'}, {above_low:+.1f}% a 60n mélytől")
     print(f"\nÁr {fmt(price)} · 1H O/H/L/C {fmt(last.o)}/{fmt(last.h)}/{fmt(last.l)}/{fmt(last.c)}")
