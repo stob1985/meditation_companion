@@ -154,6 +154,7 @@ Setup nincs. Az S7 szintje (7 napos csúcs) a következő napokban 61,5k-ról le
 3) Valós likvidáció vs ármozgás (gyenge/erős squeeze). 4) ETF 5 nap (validált-trendfüggő), smart money kohorsz, OKX L/S/funding/taker.
 5) New York-i nyitás: az első 10–15 perc gyakran megfordul (NEM validált). FlowX bálna/közép/kisbefektető áramlás: csak a felületen (kép).
 FlowX nyilvános API (bejelentkezés nélkül): /api/etf-flows, /api/liq-heatmap/BTCUSDT, /api/liquidations/{market,series,events}, /api/hyperliquid/cohorts/<név>/positioning → engine/flowx.py.
+**L4 (KÍSÉRLETI) beépítve dec. 7.:** kapitulációs visszateszt-long, zóna 40 787–42 011, stop 38 748, 1x fél méret (n=5: 3 nyerő / 2 stop). Chento 40 850-en longol.
 TEENDŐ: dwell flip/reject backteszt · NY-nyitás-fordulás backteszt · a felhasználó további tananyagot küld.
 **Nyitott taktikai short kezelése:** stop 60 750-re (a zóna és a tegnapi csúcs 60 666 fölé), T1 58 600-nál 50% + BE.
 

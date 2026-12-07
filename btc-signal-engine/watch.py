@@ -178,15 +178,21 @@ def main():
                      "breakout_retest": st.get("level", 0),
                      "ema20_reclaim_1d": float(day.c.ewm(span=20).mean().iloc[-1]),
                      "sweep_hi7_4h": float(p4.h.iloc[-43:-1].max()) - 100,
+                     "capit_retest": float(day.l.iloc[-60:].min()) * 1.03,
                      "break_lo7_4h": (p4.l.iloc[-43:-1].min() if len(p4) > 43 else 0) - 100,
                      "retest_lo7_4h": st.get("stop", 0) / 1.01 - 100,
                      "break_low_4h": low60 * (1 + st.get("above_low_pct", 0.85) / 100) - 100}[st["type"]]
         elif st["type"] in ("break_low_4h", "break_lo7_4h", "retest_lo7_4h", "sweep_hi7_4h") and len(p4):
             entry = float(p4.c.iloc[-1])          # a setup saját 4H záró ára
+        elif st["type"] == "capit_retest" and "entries" in st:
+            entry = float(st["entries"][0])
         elif st["type"] == "ema20_reclaim_1d" and len(day):
             entry = float(day.c.iloc[-1])         # a napi záró ár
         else:
             entry = float(last.c)
+        if sample == name and st["type"] == "capit_retest":
+            Lm = float(day.l.iloc[-60:].min())
+            st = dict(st, stop=Lm * 0.95, targets=[entry + (entry - Lm * 0.95), entry + 2 * (entry - Lm * 0.95)])
         if sample == name and st["type"] == "sweep_hi7_4h":
             st = dict(st, stop=entry * 1.025, targets=[entry * 0.975, entry * 0.95])
         if sample == name and st["type"] == "ema20_reclaim_1d":
@@ -211,8 +217,11 @@ def main():
                   else f"NYITOTT {pos['side'].upper()} – előbb azt kell zárni (5. szabály)"))
         ev = [n for t, w, n in events if abs((now - t.tz_localize("UTC")).total_seconds()) <= w * 3600]
         K.append((not ev, "nincs esemény-ablak" if not ev else f"esemény-ablak: {', '.join(ev)}"))
-        K.append((st.get("validated", True), "validált setup-típus" if st.get("validated", True)
-                  else "NEM validált setup-típus"))
+        if st.get("experimental"):
+            K.append((True, "🧪 KÍSÉRLETI setup (kis minta) – fél méret, 1x"))
+        else:
+            K.append((st.get("validated", True), "validált setup-típus" if st.get("validated", True)
+                      else "NEM validált setup-típus"))
         # Coinbase-prémium: dec. 3-i újravalidálás (100 nap) szerint nincs stabil éle → csak INFO, nem blokkol.
         if cbp is None:
             cb_txt = "Coinbase-prémium nem elérhető"
@@ -256,11 +265,11 @@ def main():
         if side == "short":
             e_lim = min(e_lim, entry * 0.997)       # legalább 0,3% csúszás engedett
             entry_txt = f"{fmt(entry)} vagy MAGASABB   (ne lépj be {fmt(e_lim)} ALATT)"
-            act = "🔴 SHORT NYITÁS MOST"
+            act = "🔴 SHORT NYITÁS MOST" + ("  🧪 KÍSÉRLETI" if st.get("experimental") else "")
         else:
             e_lim = max(e_lim, entry * 1.003)
             entry_txt = f"{fmt(entry)} vagy ALACSONYABB   (ne lépj be {fmt(e_lim)} FÖLÖTT)"
-            act = "🟢 LONG NYITÁS MOST"
+            act = "🟢 LONG NYITÁS MOST" + ("  🧪 KÍSÉRLETI" if st.get("experimental") else "")
         pct = lambda x: f"{(x / entry - 1) * 100:+.1f}%"
         msg = "\n".join([
             ("🧪 MINTA – NEM VALÓS JEL\n" if sample == name else "") + f"{act}  ({name})",
@@ -357,6 +366,28 @@ def main():
                         rk = stp - a.c
                         s = dict(s, stop=stp, targets=[a.c - rk, a.c - 2 * rk])
                         fired, why = True, f"söprés a 7 napos csúcs ({fmt(hi7)}) fölé: csúcs {fmt(a.h)}, 4H záró vissza alá {fmt(a.c)}"
+        elif typ == "capit_retest":
+            # KÍSÉRLETI (n=5): kapituláció (≥40% esés a 30 napos csúcsról, napi mély) → ≥10% felpattanás →
+            # ELSŐ visszatérés a mély +3%-áig (1H gyertya). Limit a zónában, stop a mély −5%, célok 1R/2R.
+            if len(day) >= 70:
+                dd = day.iloc[-60:].reset_index(drop=True)
+                k = int(dd.l.idxmin()); L = float(dd.l[k])
+                peak = float(day.h.iloc[max(0, len(day) - 60 + k - 30):len(day) - 60 + k + 1].max())
+                after_d = dd.iloc[k + 1:]
+                if (L / peak - 1) <= -0.40 and len(after_d) and after_d.h.max() >= L * 1.10:
+                    t_low = dd.t[k]
+                    hrs = closed[closed.t > t_low + pd.Timedelta(days=1)]
+                    zone_hi = L * 1.03
+                    # a felpattanás (≥10%) utáni első zónaérintés legyen a MOSTANI lezárt 1H gyertya
+                    bounced = hrs.h.cummax() >= L * 1.10
+                    touch = hrs[bounced & (hrs.l <= zone_hi)]
+                    if len(touch) and touch.index[0] == closed.index[-1] and last.l > L * 0.95:
+                        e = zone_hi
+                        stp = L * 0.95
+                        rk = e - stp
+                        s = dict(s, stop=stp, targets=[e + rk, e + 2 * rk], entries=[e])
+                        fired, why = True, (f"kapituláció: mély {fmt(L)} ({(L/peak-1)*100:.0f}% a csúcsról), felpattanás "
+                                            f"{(after_d.h.max()/L-1)*100:.0f}%, most visszateszt: 1H mély {fmt(last.l)} ≤ {fmt(zone_hi)}")
         elif typ == "ema20_reclaim_1d":
             # medvében az első NAPI záró az EMA20 fölött, miután az előző 10 napból ≥8 alatta zárt
             if len(day) >= 40:

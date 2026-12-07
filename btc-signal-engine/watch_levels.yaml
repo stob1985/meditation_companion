@@ -77,6 +77,13 @@ setups:
     type: ema20_reclaim_1d
     leverage: "1–2x (a stop ~12%-ra van!)"
     stats: "OKX napi 2018–2026, medve: fix 2R n=13, 46% nyerő, +0,38R; EMA10-trail n=26, +0,34R (sok kis veszteség, néhány nagy nyerő: +39%, +29%, +15%)"
+  L4:
+    side: long
+    desc: "kapitulációs visszateszt-long: ≥40% esés után ≥10% felpattanás, majd első visszatérés a mély +3%-áig"
+    type: capit_retest
+    experimental: true
+    leverage: "1x, FÉL méret (kísérleti; a stop ~7,8%)"
+    stats: "KÍSÉRLETI, n=5 (2017–2022): 3× 2R, 2× stop, +0,8R átlag. Ide illik az FTX (2022) és a 2018. dec. visszateszt is"
   L2:
     stats: "NEM validált"
     side: long
