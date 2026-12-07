@@ -215,8 +215,10 @@ def main():
         # 5. szabály (dec. 7-től): ellentétes nyitott pozíció mellett HEDGE engedélyezett, ha mindkét lábnak
         # saját stopja van és az összkockázat ≤ 2R (hedge mód a tőzsdén). Nem tilt, csak jelöl.
         opp = pos.get("side") and pos.get("side") != side
-        K.append((True, "nincs ellentétes nyitott pozíció" if not opp
-                  else f"HEDGE: nyitott {pos['side'].upper()} mellett külön lábként (saját stop, összkockázat ≤ 2R)"))
+        hedge_ok = (not opp) or (not st.get("experimental"))      # ritkán: kísérleti setup NEM lehet hedge-láb
+        K.append((hedge_ok, "nincs ellentétes nyitott pozíció" if not opp
+                  else (f"HEDGE: nyitott {pos['side'].upper()} mellett külön lábként (saját stop, összkockázat ≤ 2R)" if hedge_ok
+                        else f"nyitott {pos['side'].upper()} mellett kísérleti setup nem lehet hedge-láb")))
         ev = [n for t, w, n in events if abs((now - t.tz_localize("UTC")).total_seconds()) <= w * 3600]
         K.append((not ev, "nincs esemény-ablak" if not ev else f"esemény-ablak: {', '.join(ev)}"))
         if st.get("experimental"):
