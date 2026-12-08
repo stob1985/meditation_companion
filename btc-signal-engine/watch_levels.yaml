@@ -43,6 +43,20 @@ setups:
     desc: "csúcs-söprés short: 4H a 7 napos csúcs fölé szúr, majd alatta zár (csak >12%-kal a 60n mély fölött)"
     type: sweep_hi7_4h
     stats: "OKX 4H 2021–2026, medve, >12%-kal a 60n mély fölött: 25 eset, +0,32R (2R-cél); 5–12%-nál −0,62R → kiszűrve"
+  S8:
+    side: short
+    desc: "dwell flip↓ (Chento): a napi záró egy dwell-blokk alá billen"
+    type: dwell_flip_dn_1d
+    skip_regime: true
+    leverage: "2–3x (a stop ~6–7%)"
+    stats: "OKX napi 2018–2026: 23 eset, 52% érte el a 2R-t, +0,58R átlag (medve +0,90R, bika +0,40R)"
+  S9:
+    side: short
+    desc: "dwell reject↓ (Chento): a napi gyertya alulról belekap egy dwell-blokkba és alatta zár"
+    type: dwell_reject_dn_1d
+    skip_regime: true
+    leverage: "2–3x (a stop ~7%)"
+    stats: "OKX napi 2018–2026: 136 eset, +0,18R átlag (gyenge, de nagy minta; bika +0,27R, medve +0,06R)"
   S4:
     stats: "11 esetből 8 cél, 3 stop (+1,2R átlag), medve 2021–2026"
     side: short

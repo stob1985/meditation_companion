@@ -1,0 +1,49 @@
+# KERESKEDÉSI KÉZIKÖNYV – „úgy gondolkodni, mint a profik, de csak azt használni, ami a mérésen átment”
+
+> Forrás: Chento (FlowX-készítő) és Cryptophase streamjei (2026. dec. 3. és 7.) + a saját validálásaink (STATE.md 1. pont).
+> Szabály: amit egy profi mond, az **hipotézis**. Döntés csak akkor lesz belőle, ha az adataink igazolják.
+
+## 1. Gondolkodásmód (a profiktól – ezt mind átvesszük)
+
+| Elv | Profi mondás | Nálunk |
+|---|---|---|
+| **A trade jön hozzánk** | „We don't go to the trade, the trade comes to us.” | Csak a figyelő jelére lépünk be. Nincs üldözés. |
+| **Kockázat előbb, méret utána** | „Előbb a stop %-a, abból a tőkeáttétel és a méret.” | Méret = számla × 1–2% ÷ stop-távolság%. |
+| **A stophoz nem nyúlunk** | „Then don't f… touch the stop loss.” | Stop fix; csak T1 után break-even. |
+| **Kis veszteség, nagy nyerő** | „Eat like a bird, … like an elephant.” | 1R / 2R célok. **TODO:** runner-teszt az 1:4 felé. |
+| **A méretet ki kell érdemelni** | „Több méret = több stressz.” | Fix kockázat; veszteség után nincs duplázás. |
+| **Túlkereskedés** | „Jó nap után az »egy utolsó« trade a csapda.” | Csak jelre; egy irányban egy pozíció. |
+| **Hedge kulcsszinten** | „Long a mélyről + kisebb short a szinten, a stop break-evenre.” | Ritkán, csak validált lábbal, összkockázat ≤ 2R. |
+| **Tőzsdeminőség** | „Ha az OI a forgalom < 20%-a → B-book / wash.” | A forgalom-alapú (taker) jel gyengébb, az OI-alapú erősebb. |
+| **Bizonyosság = gyanús** | „Ha a szavazás 90%-ban egy irányba megy → ellentétes.” | Tömeg-L/S: újramérve gyenge → csak info, méretet feleződik. |
+| **A mélypont nem esemény, hanem folyamat** | „Még nem láttam elég embert kiszállni.” | Mélypont-vételnek nincs mért éle; az L4 kísérleti. |
+
+## 2. Eszközök – mit néznek ők, és mit mond az adat
+
+| Eszköz | Profi használat | Mért eredmény | Szerep |
+|---|---|---|---|
+| **Dwell-vonalak (napi)** | „Flip = long, reject = short.” | **flip↓ +0,58R (n=23), reject↓ +0,18R (n=136)**; long-oldal ~0 | ✅ **S8 / S9 short** |
+| Dwell-vonalak (4H) | ugyanaz | ~0 (n=52–313) | ❌ |
+| **Likvidációs csomók** | „Hol a likviditás” → célpont | aszimmetria NEM irányjelző; a nagy medencét 180 napon belül 73%-ban eléri | célzóna, info |
+| **Letörés a 60 napos mélynél** | – | +1,2R (n=11) | ✅ S4 |
+| **7 napos mély letörése / visszateszt** | – | +0,60R / +0,44R (5%-on belül) | ✅ S5 / S6 |
+| **7 napos csúcs söprése** | „Söprés után short” | >12%: +0,32R; 5–12%: −0,62R | ✅ S7 (regime-szűrővel) |
+| **Felpattanás-long (napi EMA20)** | – | +0,34R (n=26), 1–2x | ✅ L3 |
+| **Kapitulációs visszateszt-long** | Chento 40 850-en vett | +0,8R, de n=5 | 🧪 L4 kísérleti |
+| **NY-nyitás: első 10–15 perc után ellentétes** | „Press the opposite button” | **0 él** (n=138; nagy nyitómozgásnál a fade 38% nyerő) | ❌ |
+| **Money Flow (bálna/közép/retail)** | 1H/4H/24H nyomás | nincs múltbeli adat (FlowX csak élőben) | info |
+| **ETF-áramlás** | „7,8 Mrd$ kiáramlás” | 5n < −1 Mrd$ → +10n −6,7% (trendfüggő) | info + napló |
+| **Smart money (HL ≥1M$)** | „Exceptional gains 68% short” | előre naplózva (dec. 6-tól); ~6 hét múlva validálható | info |
+| **SMC (BOS/CHoCH, order block)** | OB-k a charton | nincs külön mérve | info (célzóna) |
+| **Valós likvidáció vs. ármozgás** | „4% fel, csak 200M$ short likv. = gyenge” | nincs mérve | info |
+| **Market Cipher money flow** | „Medvében épp zöldbe ér, lefelé görbül = eladás” | a Cipher B jelek nem adtak élt | ❌ |
+| **Alakzatok (Jesus take the wheel, spider lines)** | szórakozás | nem mérhető | ❌ |
+| **RSI ≤ 18 / hash ribbon / mélypont-vétel** | – | 2018-ban nem működött / nincs él | ❌ |
+
+## 3. Napi rutin
+
+1. **Reggel 08:03** – Telegram életjel („✅ Figyelő él”). Ha nem jön → hiba.
+2. **Teljes kép:** `python3 elemzes.py` (dwell, FlowX-likviditás, valós likvidáció, ETF, smart money, pénzáramlás, SMC, Chento-szintek, időzítés, validált setupok).
+3. **Belépés csak Telegram-jelre:** 🔴/🟢 első sor → belépő (határon belül), stop azonnal, T1 felét zárni + BE, T2 maradék.
+4. **Napló:** minden trade belépője, stopja, eredménye R-ben → STATE.md trade-napló.
+5. **Hetente:** az előre naplózott adatok (smart money, FlowX) újravalidálása, amint elég adat van.

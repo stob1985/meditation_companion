@@ -178,6 +178,7 @@ def main():
                      "breakout_retest": st.get("level", 0),
                      "ema20_reclaim_1d": float(day.c.ewm(span=20).mean().iloc[-1]),
                      "sweep_hi7_4h": float(p4.h.iloc[-43:-1].max()) - 100,
+                     "dwell_flip_dn_1d": float(day.c.iloc[-1]), "dwell_reject_dn_1d": float(day.c.iloc[-1]),
                      "capit_retest": float(day.l.iloc[-60:].min()) * 1.03,
                      "break_lo7_4h": (p4.l.iloc[-43:-1].min() if len(p4) > 43 else 0) - 100,
                      "retest_lo7_4h": st.get("stop", 0) / 1.01 - 100,
@@ -186,13 +187,15 @@ def main():
             entry = float(p4.c.iloc[-1])          # a setup saját 4H záró ára
         elif st["type"] == "capit_retest" and "entries" in st:
             entry = float(st["entries"][0])
-        elif st["type"] == "ema20_reclaim_1d" and len(day):
+        elif st["type"] in ("ema20_reclaim_1d", "dwell_flip_dn_1d", "dwell_reject_dn_1d") and len(day):
             entry = float(day.c.iloc[-1])         # a napi záró ár
         else:
             entry = float(last.c)
         if sample == name and st["type"] == "capit_retest":
             Lm = float(day.l.iloc[-60:].min())
             st = dict(st, stop=Lm * 0.95, targets=[entry + (entry - Lm * 0.95), entry + 2 * (entry - Lm * 0.95)])
+        if sample == name and st["type"] in ("dwell_flip_dn_1d", "dwell_reject_dn_1d"):
+            st = dict(st, stop=entry * 1.05, targets=[entry * 0.95, entry * 0.90])
         if sample == name and st["type"] == "sweep_hi7_4h":
             st = dict(st, stop=entry * 1.025, targets=[entry * 0.975, entry * 0.95])
         if sample == name and st["type"] == "ema20_reclaim_1d":
@@ -236,8 +239,10 @@ def main():
         M.append((state != against, f"elnyelés-detektor: {state} (nem ellene)" if state != against
                   else f"elnyelés-detektor: {state} – ELLENE"))
         dist = (entry / low60 - 1) * 100   # a belépési ár távolsága a 60 napos mélytől
-        mr = bear and 5 <= dist <= 12
-        if side == "short":
+        mr = bear and 5 <= dist <= 12 and not st.get("skip_regime")
+        if side == "short" and st.get("skip_regime"):
+            M.append((True, f"regime-szűrő nem vonatkozik erre a setupra (a mérés szerint az 5–12%-os sávban is pozitív); belépő {dist:.1f}%"))
+        elif side == "short":
             M.append((not mr, f"regime: a belépő {dist:.1f}%-kal a 60n mély fölött"
                       + (" – medvében itt 77% előbb +5% (ELLENE)" if mr else "")))
         else:
@@ -257,7 +262,7 @@ def main():
                  "csak lezárt 1H gyertya számít"]
         # ---- egyértelmű Telegram-üzenet (akció elöl) ----
         is4h = st["type"] in ("break_low_4h", "break_lo7_4h", "retest_lo7_4h", "sweep_hi7_4h")
-        is1d = st["type"] == "ema20_reclaim_1d"
+        is1d = st["type"] in ("ema20_reclaim_1d", "dwell_flip_dn_1d", "dwell_reject_dn_1d")
         if is1d and len(day):
             bar_close = day.iloc[-1].t + pd.Timedelta(days=1)
         elif is4h and len(p4):
@@ -392,6 +397,27 @@ def main():
                         s = dict(s, stop=stp, targets=[e + rk, e + 2 * rk], entries=[e])
                         fired, why = True, (f"kapituláció: mély {fmt(L)} ({(L/peak-1)*100:.0f}% a csúcsról), felpattanás "
                                             f"{(after_d.h.max()/L-1)*100:.0f}%, most visszateszt: 1H mély {fmt(last.l)} ≤ {fmt(zone_hi)}")
+        elif typ in ("dwell_flip_dn_1d", "dwell_reject_dn_1d"):
+            # Chento-szabály, napi: a dwell-blokkokat az utolsó lezárt nap NÉLKÜL építjük (200 nap)
+            if len(day) >= 202:
+                from engine import dwell as _dwm
+                w = day.iloc[-201:-1].rename(columns={"o": "open", "h": "high", "l": "low", "c": "close", "vq": "volume"})
+                rb = _dwm.build(w, ecfg)
+                a, pv = day.iloc[-1], day.iloc[-2]
+                fresh = (now.replace(tzinfo=None) - (a.t + pd.Timedelta(days=1))) < pd.Timedelta(minutes=65)
+                for b in ([] if rb.get("empty") else rb["blocks"]):
+                    lo, hi = b["lo"], b["hi"]
+                    if typ == "dwell_flip_dn_1d" and pv.c > hi and a.c < lo:
+                        stp = hi * 1.005; why_ = f"napi záró {fmt(a.c)} a dwell-blokk ({fmt(lo)}–{fmt(hi)}) ALÁ billent (flip↓)"
+                    elif typ == "dwell_reject_dn_1d" and pv.c < lo and a.h >= lo and a.c < lo:
+                        stp = max(a.h, hi) * 1.005; why_ = f"napi gyertya belekapott a dwell-blokkba ({fmt(lo)}–{fmt(hi)}) alulról, alatta zárt (reject↓)"
+                    else:
+                        continue
+                    if fresh:
+                        rk = stp - a.c
+                        s = dict(s, stop=stp, targets=[a.c - rk, a.c - 2 * rk])
+                        fired, why = True, why_
+                    break
         elif typ == "ema20_reclaim_1d":
             # medvében az első NAPI záró az EMA20 fölött, miután az előző 10 napból ≥8 alatta zárt
             if len(day) >= 40:
