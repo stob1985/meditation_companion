@@ -155,7 +155,8 @@ Setup nincs. Az S7 szintje (7 napos csúcs) a következő napokban 61,5k-ról le
 5) New York-i nyitás: az első 10–15 perc gyakran megfordul (NEM validált). FlowX bálna/közép/kisbefektető áramlás: csak a felületen (kép).
 FlowX nyilvános API (bejelentkezés nélkül): /api/etf-flows, /api/liq-heatmap/BTCUSDT, /api/liquidations/{market,series,events}, /api/hyperliquid/cohorts/<név>/positioning → engine/flowx.py.
 **L4 (KÍSÉRLETI) beépítve dec. 7.:** kapitulációs visszateszt-long, zóna 40 787–42 011, stop 38 748, 1x fél méret (n=5: 3 nyerő / 2 stop). Chento 40 850-en longol.
-TEENDŐ: dwell flip/reject backteszt · NY-nyitás-fordulás backteszt · a felhasználó további tananyagot küld.
+**Chento, dec. 7. stream (tanulságok):** (1) Tőzsdeminőség: OI/forgalom < 20% → B-book vagy wash trading gyanú (OKX ~10%!) → a forgalom-alapú (taker) jeleket óvatosan, az OI-alapúakat erősebben. (2) Kockázat: előbb a stop %, abból a méret és a tőkeáttétel; a stophoz nem nyúlunk; R:R ideálisan 1:4; „madárként egyél, elefántként…” = kis veszteség, hagyd futni a nyerőt. (3) Hedge: long a mélyről + kisebb short kulcsszinten, a stop break-evenre. (4) CVD-divergenciát csak 1H/2H/4H/1D-n néz. (5) A szintjei: 45k söprés, 40,7k, 50k, 52,4k, 53k. Mélypont 60% eséllyel.
+TEENDŐ: runner/trailing teszt (R:R 1:4 felé) · dwell flip/reject backteszt · NY-nyitás-fordulás backteszt · a felhasználó további tananyagot küld.
 **Nyitott taktikai short kezelése:** stop 60 750-re (a zóna és a tegnapi csúcs 60 666 fölé), T1 58 600-nál 50% + BE.
 
 ## 5. Naptár / események (ami eddig kimaradt)

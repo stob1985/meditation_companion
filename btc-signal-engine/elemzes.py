@@ -148,6 +148,12 @@ def main():
         print(f"   CHoCH↑-hoz 4H záró kell {fmt(d.h[lastH])} fölött (utolsó swing-csúcs)")
     print()
 
+    print("4c) CHENTO SZINTJEI (stream, dec. 7. – az ő diszkrecionális szintjei, NEM validált)")
+    print("   lent: 45k (likviditás-söprés → magasabb mély 4H-n), 40,7k (ha elvész: „sötét tél”, 30-as szint)")
+    print("   fent: 50k kulcsszint · 52,4k (stop a short-hedge-nek) · 53k (a legnagyobb rés 57k-ig; ott 30–35% a mélytől)")
+    print("   módszere: tartott szintek az 5 perces charton + likviditás; hedge kulcsszinten, stop break-evenre")
+    print()
+
     print("5) IDŐZÍTÉS")
     ny = dt.datetime.now(ZoneInfo("America/New_York"))
     op = ny.replace(hour=9, minute=30, second=0, microsecond=0)
