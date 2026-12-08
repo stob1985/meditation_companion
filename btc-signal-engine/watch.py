@@ -131,7 +131,7 @@ def main():
         extra["err"] = str(e)
 
     # ---- önellenőrzés: ha egy setupnak nincs elég adata, HANGOS hiba (nem csendes kimaradás) ----
-    need = {"break_lo7_4h": ("4H", len(p4), 44), "sweep_hi7_4h": ("4H", len(p4), 50), "retest_lo7_4h": ("4H", len(p4), 62),
+    need = {"sweep_hi2d_1h": ("1H", len(closed), 60), "break_lo7_4h": ("4H", len(p4), 44), "sweep_hi7_4h": ("4H", len(p4), 50), "retest_lo7_4h": ("4H", len(p4), 62),
             "break_low_4h": ("4H", len(p4), 2), "reclaim_up": ("1H", len(closed), 7),
             "reject_down": ("1H", len(closed), 7)}
     errs = [f"{n}: {need[st['type']][0]} adat {need[st['type']][1]} < {need[st['type']][2]}"
@@ -178,6 +178,7 @@ def main():
                      "breakout_retest": st.get("level", 0),
                      "ema20_reclaim_1d": float(day.c.ewm(span=20).mean().iloc[-1]),
                      "sweep_hi7_4h": float(p4.h.iloc[-43:-1].max()) - 100,
+                     "sweep_hi2d_1h": float(closed.h.iloc[-54:-6].max()) - 100,
                      "dwell_flip_dn_1d": float(day.c.iloc[-1]), "dwell_reject_dn_1d": float(day.c.iloc[-1]),
                      "capit_retest": float(day.l.iloc[-60:].min()) * 1.03,
                      "break_lo7_4h": (p4.l.iloc[-43:-1].min() if len(p4) > 43 else 0) - 100,
@@ -196,6 +197,8 @@ def main():
             st = dict(st, stop=Lm * 0.95, targets=[entry + (entry - Lm * 0.95), entry + 2 * (entry - Lm * 0.95)])
         if sample == name and st["type"] in ("dwell_flip_dn_1d", "dwell_reject_dn_1d"):
             st = dict(st, stop=entry * 1.05, targets=[entry * 0.95, entry * 0.90])
+        if sample == name and st["type"] == "sweep_hi2d_1h":
+            st = dict(st, stop=entry * 1.02, targets=[entry * 0.98, entry * 0.96])
         if sample == name and st["type"] == "sweep_hi7_4h":
             st = dict(st, stop=entry * 1.025, targets=[entry * 0.975, entry * 0.95])
         if sample == name and st["type"] == "ema20_reclaim_1d":
@@ -418,6 +421,18 @@ def main():
                         s = dict(s, stop=stp, targets=[a.c - rk, a.c - 2 * rk])
                         fired, why = True, why_
                     break
+        elif typ == "sweep_hi2d_1h":
+            # a 2 napos (48 db 1H) csúcs fölé söpör az utolsó 6 órában, és MOST zár először vissza alá (1H);
+            # stop a söprés csúcsa + 1×ATR(1H), célok 1R/2R. Medvében csak >12%-kal a 60n mély fölött pozitív.
+            if len(closed) >= 60:
+                Hh = closed.h.iloc[-54:-6].max()
+                w6 = closed.iloc[-6:]
+                atr1 = (closed.h - closed.l).rolling(14).mean().iloc[-1]
+                if (w6.h > Hh * 1.001).any() and last.c < Hh and closed.c.iloc[-2] >= Hh * 0.998:
+                    stp = w6.h.max() + atr1
+                    rk = stp - last.c
+                    s = dict(s, stop=stp, targets=[last.c - rk, last.c - 2 * rk])
+                    fired, why = True, f"söprés a 2 napos csúcs ({fmt(Hh)}) fölé: csúcs {fmt(w6.h.max())}, 1H záró vissza alá {fmt(last.c)}"
         elif typ == "ema20_reclaim_1d":
             # medvében az első NAPI záró az EMA20 fölött, miután az előző 10 napból ≥8 alatta zárt
             if len(day) >= 40:

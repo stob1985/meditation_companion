@@ -57,6 +57,12 @@ setups:
     skip_regime: true
     leverage: "2–3x (a stop ~7%)"
     stats: "OKX napi 2018–2026: 136 eset, +0,18R átlag (gyenge, de nagy minta; bika +0,27R, medve +0,06R)"
+  S10:
+    side: short
+    desc: "2 napos csúcs söprése, majd 1H záró vissza alá (csak >12%-kal a 60n mély fölött)"
+    type: sweep_hi2d_1h
+    leverage: "5x, FÉL méret (gyenge él)"
+    stats: "OKX 1H 2024-11–2026-11, medve: >12%-nál 28 eset, +0,18R (GYENGE); 5–12%-nál −0,69R → kiszűrve"
   S4:
     stats: "11 esetből 8 cél, 3 stop (+1,2R átlag), medve 2021–2026"
     side: short
