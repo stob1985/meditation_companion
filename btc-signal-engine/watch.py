@@ -291,6 +291,7 @@ def main():
             f"T1:      {fmt(tg[0])}  ({pct(tg[0])})  → zárd a pozíció FELÉT, a stopot húzd a belépőre",
             f"T2:      {fmt(tg[-1])}  ({pct(tg[-1])})  → zárd a maradékot",
             f"Méret:   {st.get('leverage', '5x')} · {size}" + ("  · ⚖ HEDGE-LÁB: a nyitott ellentétes pozíciót NE zárd, mindkettő a saját stopjával fut (hedge mód)" if (pos.get('side') and pos.get('side') != side) else ""),
+            f"Max tőkeáttétel: {max(1, int(100 / (2 * atr_d / entry * 100)))}x  (napi átlagmozgás {atr_d / entry * 100:.1f}% – a pozíciónak ennek 2×-ét bírnia kell likvidálás nélkül)",
             f"Érvényes: {valid_until:%H:%M}-ig (magyar idő). Ha addig nem léptél be, vagy az ár előbb a stopot éri el → KIHAGYJUK.",
             "",
             f"Miért: {why}",

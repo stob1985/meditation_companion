@@ -1,6 +1,6 @@
 # KERESKEDÉSI KÉZIKÖNYV – „úgy gondolkodni, mint a profik, de csak azt használni, ami a mérésen átment”
 
-> Forrás: Chento (FlowX-készítő) és Cryptophase streamjei (2026. dec. 3. és 7.) + a saját validálásaink (STATE.md 1. pont).
+> Forrás: Chento (FlowX-készítő) és Cryptophase streamjei (2026. dec. 3., 7. és 8.) + a saját validálásaink (STATE.md 1. pont).
 > Szabály: amit egy profi mond, az **hipotézis**. Döntés csak akkor lesz belőle, ha az adataink igazolják.
 
 ## 1. Gondolkodásmód (a profiktól – ezt mind átvesszük)
@@ -17,6 +17,20 @@
 | **Tőzsdeminőség** | „Ha az OI a forgalom < 20%-a → B-book / wash.” | A forgalom-alapú (taker) jel gyengébb, az OI-alapú erősebb. |
 | **Bizonyosság = gyanús** | „Ha a szavazás 90%-ban egy irányba megy → ellentétes.” | Tömeg-L/S: újramérve gyenge → csak info, méretet feleződik. |
 | **A mélypont nem esemény, hanem folyamat** | „Még nem láttam elég embert kiszállni.” | Mélypont-vételnek nincs mért éle; az L4 kísérleti. |
+
+### Dec. 8-i stream – új tanulságok
+| Elv | Chento | Nálunk |
+|---|---|---|
+| **Tőkeáttétel a volatilitáshoz** | „A pozíciónak a napi mozgás 2×-ét kell bírnia. 10%-os napi mozgásnál max 5x.” | ✅ beépítve: minden riasztásban „Max tőkeáttétel = 100 ÷ (2 × napi ATR%)”. Dec. 9-én ATR 8,1% → max 6x. |
+| **Kockázat → stop → tőkeáttétel** | „Előbb: mennyit vesztek a stopnál. Abból jön a tőkeáttétel és a méret.” | már szabály (méret = számla × 1–2% ÷ stop%) |
+| **Domináns pozíció + kisebb hedge-létra** | Long 48,5k (domináns, 100) + short-hedge 70%-os méretben a szinteken: 50,6k → 52,4k → 53,9k → 56,7k; flip-szint 56k. A hedge célja NEM a profit, hanem a domináns pozíció és a nyereség védelme. Mindkét láb BE-stoppal. | Csak akkor értelmes, ha VAN egy nyerő domináns pozíció. Validált long-lábunk most nincs → nincs hedge. A szintjei diszkrecionálisak (nem mért). |
+| **Lefelé skálázás** | Ha lefelé megy: long-újrapróbák 40,6k / 36k / 32k / 28k, a short-nyereség terhére; 40k alatti szintek: ~33k („exponenciális gyertya”) | L4 (40,8–42,0k) kísérleti; a mélyebb szintek nem mértek |
+| **Rövid távú szintek (dec. 8.)** | 47 859 tartott szint; lent 45,8k / 44,2k (long 44,2k-n, ha nincs pozíció) | info |
+| **Draw-blokkok 4H-n** | „4H-n működik a legjobban” | ❌ nálunk a 4H dwell ~0 él (n=52–313); napin validált (S8/S9) |
+| **Abszorpció** | „A negatív nyomás csak 200M, a pozitív 1,5 Mrd 24h alatt” → nem kell mélyre menni | info (FlowX pénzáramlás, nincs múltbeli adat) |
+| **NY-nyitás első 15 perc** | „Adj neki 15 percet” | ❌ mérve: 0 él (n=138) |
+| **Makró-esemény** | „Holnap FOMC” | ✅ esemény-ablak felvéve (dec. 9. 19:00 UTC ±3h) → ilyenkor nincs „tökéletes” belépő |
+| **Pszichológia** | „Ha a stophoz akarsz nyúlni, már vesztettél”; „a százalék számít, nem a dollár”; 50% veszteség = 100% kell vissza | szabály: stop fix, nincs átlagolás veszteségbe |
 
 ## 2. Eszközök – mit néznek ők, és mit mond az adat
 

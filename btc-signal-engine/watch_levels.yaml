@@ -10,6 +10,7 @@ events:                  # esemény-ablak: ±window_h órán belül nincs "tök�
   - {t: "2026-11-27 02:29", window_h: 1, name: "nehézség-igazítás +8,7%"}
   - {t: "2026-11-27 08:00", window_h: 2, name: "Deribit havi lejárat (~112k BTC)"}
   - {t: "2026-12-04 08:00", window_h: 2, name: "Deribit lejárat (58k put 6,4k BTC)"}
+  - {t: "2026-12-09 19:00", window_h: 3, name: "FOMC kamatdöntés (19:00 UTC) + Powell-sajtótájékoztató"}
   - {t: "2026-12-25 08:00", window_h: 3, name: "Deribit negyedéves lejárat (~163k BTC)"}
 lookback_bars: 6         # ennyi lezárt 1H gyertyán belül kell a zónaérintésnek lennie
 
