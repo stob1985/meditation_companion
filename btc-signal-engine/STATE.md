@@ -55,6 +55,7 @@
 6. **Napi záró:** a motor OKX 16:00 UTC (17:00 HU), a TradingView 00:00 UTC (01:00 HU) — mindig mondd meg, melyikről van szó.
 7. **Kétféle szint-térkép:** kereskedéshez MINDEN szint (validált S/R); a „hol van vadászható likviditás” kérdéshez az ÉLŐ lista (kisöpört nélkül).
 8. **Market-reversal csak R:R ≥ 2-vel** (`trade.reversal_rr_min`).
+9. **Dec. 9-től:** max tőkeáttétel = 100 ÷ (2 × napi ATR%) (Chento: a pozíció bírja a napi mozgás 2×-ét). Minden válasz első sora: **TEENDŐ: semmi / SHORT / LONG** – ha nincs Telegram-jel, a teendő: semmi.
 
 ## 3. Trade-napló (felhasználó)
 
@@ -63,6 +64,8 @@
 | 2026-11-22 | LONG | 59 700 | ~63 500–64 000 (nov. 23 délután) | 20x | ≈ +127…+144% a fedezeten | terv: stop BE fölé, részzárás ellenállásnál; Huang-hír kilövés |
 | 2026-11-24 | LONG | 60 400 | 59 800 (stop) | ? | ≈ −1% ár (10x: −10%) | **feltételek nem teljesültek** (L/S 2,8); stop a csomók közé esett |
 | 2026-11-26 | SHORT | 60 700 (~06:30 HU) | kiszállási szabály: 1H záró 61 744 (nov. 27. 07:00 HU) · hard stop 62 000 (csúcs 62 028, 08:00 HU előtt) | ? | ≈ −1,7…−2,1% ár | **TANULSÁG: belépés, amikor a fő feltétel (L/S > 2,6) már nem állt (2,57) → a 2. szabály megszegése.** A watcher jelzett (ntfy; Telegram még nem volt beállítva). | Az A-terv triggere 01 UTC-kor teljesült (wick 61 620, záró 60 504, L/S 2,77). A belépéskor viszont az L/S már 2,57 volt (< 2,6 → a validált él megszűnt). Hard stop 62 000, kiszállás 1H záró > 61 700 esetén |
+| 2026-12-07 | SHORT (S6-jel) | ~47 570 | ? (a felhasználó később „nincs pozícióban”) | ? | ? | OKX-mély 46 044, T1 45 906 nem teljesült (Binance-en igen) |
+| 2026-12-09 | SHORT | 49 569 | lezárva dec. 9–10. (kiszállási ár: nem közölt) | 10x | ? | **NEM jelből.** A 4H CHoCH↑ (48 163) már megvolt, a pénzáramlás bikás volt. 10x > a volatilitás szerinti max 6x. **Tanulság: jel nélkül nincs belépés; a válaszaim első sora mostantól „TEENDŐ: semmi / SHORT / LONG”.** |
 
 ## 4. Piaci állapot és tervek (2026-11-24 11:40)
 
