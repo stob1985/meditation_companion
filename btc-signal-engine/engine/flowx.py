@@ -47,3 +47,34 @@ def cohort(name="pnl-exceptional", coin="BTC"):
     j = _j(f"/api/hyperliquid/cohorts/{name}/positioning")
     a = [x for x in j["assets"] if x["coin"] == coin][0]
     return {"net": a["netNotional"], "nl": a["longWalletCount"], "ns": a["shortWalletCount"]}
+
+
+def hl_all(coin="BTC"):
+    """Hyperliquid ÖSSZES tárca pozicionálása (nem csak a smart money)."""
+    a = [x for x in _j("/api/hyperliquid/market-positioning")["assets"] if x["coin"] == coin][0]
+    return {"net": a["netNotional"], "L": a["grossLongNotional"], "S": a["grossShortNotional"],
+            "nl": a["longWalletCount"], "ns": a["shortWalletCount"], "upnl": a["netUnrealizedPnl"]}
+
+
+def snapshot(symbol="BTCUSDT"):
+    """FlowX piaci pillanatkép: RSI, trend-címke, ATR, L/S, funding."""
+    return [r for r in _j("/api/market-data/snapshot")["rows"] if r["symbol"] == symbol][0]
+
+
+def liq_events(symbol="BTCUSD", n=5):
+    """Legnagyobb egyedi likvidációk 24h (side buy = short likvidálva, sell = long likvidálva)."""
+    ev = sorted((e for e in _j("/api/liquidations/events")["events"] if e["s"] == symbol), key=lambda e: -e["v"])
+    return ev[:n]
+
+
+def liq_series(hours=6):
+    """Óránkénti likvidáció (minden szimbólum): buyVolume = short, sellVolume = long."""
+    return _j("/api/liquidations/series")["points"][-hours:]
+
+
+def book_binance(symbol="BTCUSDT"):
+    """Binance perp könyv a FlowX proxyn át (limit 1000 ≈ csak ±0,25% mélység!)."""
+    import urllib.parse as up
+    d = _j("/api/proxy?url=" + up.quote(f"https://fapi.binance.com/fapi/v1/depth?symbol={symbol}&limit=1000", safe=""))
+    b = [(float(p), float(q)) for p, q in d["bids"]]; a = [(float(p), float(q)) for p, q in d["asks"]]
+    return {"bid_usd": sum(p * q for p, q in b), "ask_usd": sum(p * q for p, q in a), "lo": b[-1][0], "hi": a[-1][0]}

@@ -119,6 +119,22 @@ def main():
                 print(f"   FlowX pénzáramlás {tf}: " + " · ".join(f"{a} {c} ({b})" for a, b, c in seg))
     except Exception as ex:
         print("   FlowX pénzáramlás nem olvasható:", type(ex).__name__)
+    try:   # további FlowX-adatok (dec. 10-től)
+        import datetime as _dt
+        hu = lambda ms: (_dt.datetime.utcfromtimestamp(ms / 1000) + _dt.timedelta(hours=1)).strftime("%m-%d %H:%M")
+        h = fx.hl_all()
+        print(f"   HL ÖSSZES tárca: nettó {h['net']/1e6:+.0f}M$ (long {h['L']/1e6:.0f}M / short {h['S']/1e6:.0f}M) · "
+              f"{h['nl']} long / {h['ns']} short tárca · nem realizált PnL {h['upnl']/1e6:+.0f}M$")
+        sn = fx.snapshot()
+        print(f"   FlowX pillanatkép: RSI {sn['rsi']} · trend-címke {sn['trend']} · ATR {sn['atr']:.0f} · L/S {sn['longShortRatio']:.2f} · 24h sáv {sn['low24h']:.0f}–{sn['high24h']:.0f}")
+        print("   legnagyobb BTC-likvidációk 24h: " + " · ".join(
+            f"{hu(e['ts'])} {e['p']:.0f} {e['v']/1e6:.1f}M$ {'short' if e['side']=='buy' else 'long'}" for e in fx.liq_events()))
+        print("   likvidáció óránként (utolsó 6h, short/long M$): " + " · ".join(
+            f"{hu(p['time'])[6:]} {p['buyVolume']/1e6:.0f}/{p['sellVolume']/1e6:.0f}" for p in fx.liq_series(6)))
+        bk = fx.book_binance()
+        print(f"   Binance könyv ({bk['lo']:.0f}–{bk['hi']:.0f}, kb. ±0,25%): vétel {bk['bid_usd']/1e6:.0f}M$ / eladás {bk['ask_usd']/1e6:.0f}M$")
+    except Exception as ex:
+        print("   FlowX kiegészítő adat hiba:", type(ex).__name__, ex)
     print()
 
     print("4b) SMC-SZERKEZET (4H, OKX perp, swing L=3) – BOS/CHoCH, érvényes order blockok")
