@@ -32,6 +32,21 @@
 | **Makró-esemény** | „Holnap FOMC” | ✅ esemény-ablak felvéve (dec. 9. 19:00 UTC ±3h) → ilyenkor nincs „tökéletes” belépő |
 | **Pszichológia** | „Ha a stophoz akarsz nyúlni, már vesztettél”; „a százalék számít, nem a dollár”; 50% veszteség = 100% kell vissza | szabály: stop fix, nincs átlagolás veszteségbe |
 
+### Chento-videók (dec. 10–11.): „How to Hedge”, „My Guide To Risk Management”, „Why 90% of Traders Lose Money in This Market”
+A feliratot a YouTube a felhőből nem engedi letölteni (bot-ellenőrzés). A leírások szerint ezek a dec. 8-i stream részletei (hedge-létra, kockázat előbb, tőkeáttétel a volatilitáshoz), lásd fent.
+**Lemérve (OKX napi, 2020–2026):**
+- „A napi mozgás megduplázódott”: **IGAZ.** A napi sáv átlaga az utolsó 7 napban 7,2%, 30 napban 6,7%, 1 évben 3,5%. Az ATR14 most 8,4%, 90 napja 2,9% volt.
+- Likvidációs kockázat stop nélkül, hasonló volatilitásnál (ATR 6,5–10%, 222 nap), a záróáron belépve:
+
+| Tőkeáttétel | 1 nap | 3 nap | 7 nap |
+|---|---|---|---|
+| 5x | 0–1% | 2–3% | 9% |
+| 6x | 0–1% | 3–5% | 10–15% |
+| **10x** | **4–5%** | **14–19%** | **21–33%** |
+| 20x | 28–30% | 51–53% | 64% |
+
+→ Ebben a piacban több napos tartásra **legfeljebb 5x**; a 10x hét napon belül minden 3–5. esetben likvidálódik.
+
 ## 2. Eszközök – mit néznek ők, és mit mond az adat
 
 | Eszköz | Profi használat | Mért eredmény | Szerep |
