@@ -47,6 +47,13 @@ A feliratot a YouTube a felhőből nem engedi letölteni (bot-ellenőrzés). A l
 
 → Ebben a piacban több napos tartásra **legfeljebb 5x**; a 10x hét napon belül minden 3–5. esetben likvidálódik.
 
+### Hedge-mechanika (videó-átirat, dec. 11.) → `hedge_calc.py`
+- Domináns pozíció (pl. long 100) + kisebb hedge (short ≈ 70%) a szinteken; mindkét láb BE-stoppal, nagy réssel a két belépő között.
+- **Feltétel:** ha a hedge stopja üt, a domináns láb addigi nyeresége nagyobb legyen, mint a hedge vesztesége → „csak a nyereségből eszik, sosem veszteség”.
+- Ha lefelé fordul: a short-nyereség finanszírozza a long-újrapróbákat (Chento: 40,6k / 36k / 32k / 28k, próbánként fix kockázat). Lejjebb ugyanannyi pénzből több BTC (41k→32k: −22%; vissza: +28%; 250 → ~333 BTC ugyanannyi pénzből 40k vs 30k).
+- **Nálunk:** csak akkor, ha VAN nyerő domináns pozíció; a hedge-láb validált jelből jöjjön; a kalkulátor ellenőrzi a 70%-ot és a „nettó ≥ 0 a hedge-stopnál” szabályt.
+  `python3 hedge_calc.py --side long --entry 48500 --size 100 --h-entry 50600 --h-size 70 --h-stop 52400 --price <ár>`
+
 ## 2. Eszközök – mit néznek ők, és mit mond az adat
 
 | Eszköz | Profi használat | Mért eredmény | Szerep |
