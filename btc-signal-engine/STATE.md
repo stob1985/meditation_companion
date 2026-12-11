@@ -55,6 +55,7 @@
 6. **Napi záró:** a motor OKX 16:00 UTC (17:00 HU), a TradingView 00:00 UTC (01:00 HU) — mindig mondd meg, melyikről van szó.
 7. **Kétféle szint-térkép:** kereskedéshez MINDEN szint (validált S/R); a „hol van vadászható likviditás” kérdéshez az ÉLŐ lista (kisöpört nélkül).
 8. **Market-reversal csak R:R ≥ 2-vel** (`trade.reversal_rr_min`).
+10. **Dec. 11-től: 20 hetes MA méretszabály** – ha az ár >20%-kal alatta van, SHORT fél méret (0,5–1% kockázat), long normál. (PLAYBOOK)
 9. **Dec. 9-től:** max tőkeáttétel = 100 ÷ (2 × napi ATR%) (Chento: a pozíció bírja a napi mozgás 2×-ét). Minden válasz első sora: **TEENDŐ: semmi / SHORT / LONG** – ha nincs Telegram-jel, a teendő: semmi.
 
 ## 3. Trade-napló (felhasználó)

@@ -54,6 +54,16 @@ A feliratot a YouTube a felhőből nem engedi letölteni (bot-ellenőrzés). A l
 - **Nálunk:** csak akkor, ha VAN nyerő domináns pozíció; a hedge-láb validált jelből jöjjön; a kalkulátor ellenőrzi a 70%-ot és a „nettó ≥ 0 a hedge-stopnál” szabályt.
   `python3 hedge_calc.py --side long --entry 48500 --size 100 --h-entry 50600 --h-size 70 --h-stop 52400 --price <ár>`
 
+### 20 hetes mozgóátlag → pozícióméret (dec. 11., mérve)
+OKX napi 2018–2026 + a setupjaink visszatesztje (S5 n=56, S7 n=29, L3 n=34), távolság a 20 hetes SMA-tól (csak lezárt hetek):
+| Távolság a 20W MA-tól | Shortok (S5+S7) | L3 long | Minden nap: köv. 14 nap |
+|---|---|---|---|
+| < −20% | **+0,11R** (n=31, 48% nyerő) | +0,35R (n=7) | < −30%: **+3,6%, 60% fel, átl. max kitérés FEL 13,1%** / le 8,6% |
+| −20…0% | **+0,29R** (n=46, 59%) | +0,09R (n=27) | −10…0%: −0,4% |
+| > 0% | +0,29R (n=8) | – | – |
+**Szabály (beépítve a watch.py-ba):** ha az ár >20%-kal a 20 hetes MA alatt van → **SHORT csak FÉL méret (számla 0,5–1% kockázat)**; long normál (1–2%). A minták kicsik (n=7–46), ezért csak méretet módosít, nem tilt.
+Dec. 11.: 20W MA 72 692, az ár −35% → shortnál fél méret. (50W 73 045 · 200W 68 475 · 21W EMA 70 562)
+
 ## 2. Eszközök – mit néznek ők, és mit mond az adat
 
 | Eszköz | Profi használat | Mért eredmény | Szerep |

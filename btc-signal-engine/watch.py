@@ -110,6 +110,11 @@ def main():
     low60 = day.l.iloc[-60:].min()
     above_low = (price / low60 - 1) * 100
     atr_d = (day.h - day.l).rolling(14).mean().iloc[-1]
+    # 20 hetes mozgóátlag (csak LEZÁRT hetek, vasárnapi záró) – méretszabályhoz (mérés: PLAYBOOK, dec. 11.)
+    _wk = day.set_index("t").c.resample("W-SUN").last()
+    _wk = _wk[_wk.index + pd.Timedelta(days=1) <= day.t.iloc[-1] + pd.Timedelta(days=1)]
+    w20 = float(_wk.rolling(20).mean().iloc[-1]) if len(_wk) >= 20 else float("nan")
+    w20_dist = (day.c.iloc[-1] / w20 - 1) * 100 if w20 == w20 else 0.0
 
     ls_rows = _get("/api/v5/rubik/stat/contracts/long-short-account-ratio", ccy="BTC", period="5m")
     ls = float(ls_rows[0][1]) if ls_rows else float("nan")
@@ -252,7 +257,14 @@ def main():
             M.append((True, f"regime: {'medve' if bear else 'nem medve'}, a belépő {dist:.1f}%-kal a 60n mély fölött"))
         perfect = all(o for o, _ in K) and all(o for o, _ in M)
         failed = [l for o, l in K + M if not o]
-        size = "FÉL méret (a tömeg ellene)" if not crowd_ok else "terv szerinti méret"
+        half = []
+        if not crowd_ok:
+            half.append("a tömeg ellene")
+        if side == "short" and w20_dist < -20:
+            half.append(f"az ár {w20_dist:.0f}%-kal a 20 hetes MA alatt: shortnál +0,11R vs +0,29R, 14 napon belül átl. +13% felfelé kitérés")
+        risk_pct = "0,5–1%" if half else "1–2%"
+        size = (f"FÉL méret ({'; '.join(half)})" if half else "terv szerinti méret") + \
+               f" · kockázat: számla {risk_pct}-a ÷ stop% = pozícióméret"
         tag = "MINTA – NEM VALÓS JEL · " if sample == name else ""
         lines = [f"{'✅ TÖKÉLETES' if perfect else '⚠ NEM tökéletes'} · {tag}{name} {side.upper()} — {st['desc']}",
                  f"   trigger: {why}",
@@ -516,6 +528,7 @@ def main():
                 f"WT 1H {wt1.iloc[-1]:.0f} · regime {'medve' if bear else 'nem medve'}, {above_low:+.1f}% a 60n mélytől")
     print(f"\nÁr {fmt(price)} · 1H O/H/L/C {fmt(last.o)}/{fmt(last.h)}/{fmt(last.l)}/{fmt(last.c)}")
     print(f"Regime: {'MEDVE' if bear else 'nem medve'} · 60n mély {fmt(low60)} (+{above_low:.1f}%) · napi ATR {fmt(atr_d)}")
+    print(f"20 hetes MA {fmt(w20)} · az ár {w20_dist:+.1f}%-kal " + ("→ SHORT csak FÉL méret (0,5–1% kockázat)" if w20_dist < -20 else "→ normál méret"))
     print(f"L/S {ls:.2f} (1H: {ls_1h}) · OI 6h {oi_chg:+.1f}% ({oi_v[0]:.0f}M$) · funding {funding:+.4f}%")
     print(f"WT 1H {wt1.iloc[-1]:.1f}/{wt2.iloc[-1]:.1f}{' ZÖLD KERESZT' if wt_green else ''} · "
           f"WT 4H {w41.iloc[-1]:.1f}/{w42.iloc[-1]:.1f}")
