@@ -68,6 +68,7 @@
 | 2026-11-26 | SHORT | 60 700 (~06:30 HU) | kiszállási szabály: 1H záró 61 744 (nov. 27. 07:00 HU) · hard stop 62 000 (csúcs 62 028, 08:00 HU előtt) | ? | ≈ −1,7…−2,1% ár | **TANULSÁG: belépés, amikor a fő feltétel (L/S > 2,6) már nem állt (2,57) → a 2. szabály megszegése.** A watcher jelzett (ntfy; Telegram még nem volt beállítva). | Az A-terv triggere 01 UTC-kor teljesült (wick 61 620, záró 60 504, L/S 2,77). A belépéskor viszont az L/S már 2,57 volt (< 2,6 → a validált él megszűnt). Hard stop 62 000, kiszállás 1H záró > 61 700 esetén |
 | 2026-12-07 | SHORT (S6-jel) | ~47 570 | ? (a felhasználó később „nincs pozícióban”) | ? | ? | OKX-mély 46 044, T1 45 906 nem teljesült (Binance-en igen) |
 | 2026-12-09 | SHORT | 49 569 | lezárva dec. 9–10. (kiszállási ár: nem közölt) | 10x | ? | **NEM jelből.** A 4H CHoCH↑ (48 163) már megvolt, a pénzáramlás bikás volt. 10x > a volatilitás szerinti max 6x. **Tanulság: jel nélkül nincs belépés; a válaszaim első sora mostantól „TEENDŐ: semmi / SHORT / LONG”.** |
+| 2026-12-13 | SHORT (S10-jel, 10:00 HU) | 48 089 (átlag, kb. 13:45 HU) | nyitva | ? | ? | A jel belépője 48 231 volt; a 48 089 épp a 48 086-os határ fölött van. Javasolt stop 49 450 (a 48,73–49,39k-s short-likvidációs csomó mögött), T1 47 012 (fele zár, stop belépőre), T2 45 793. FÉL méret. |
 
 ## 4. Piaci állapot és tervek (2026-11-24 11:40)
 
