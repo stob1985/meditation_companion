@@ -136,7 +136,7 @@ def main():
         extra["err"] = str(e)
 
     # ---- önellenőrzés: ha egy setupnak nincs elég adata, HANGOS hiba (nem csendes kimaradás) ----
-    need = {"sweep_hi2d_1h": ("1H", len(closed), 60), "break_lo7_4h": ("4H", len(p4), 44), "sweep_hi7_4h": ("4H", len(p4), 50), "retest_lo7_4h": ("4H", len(p4), 62),
+    need = {"sweep_hi2d_1h": ("1H", len(closed), 61), "break_lo7_4h": ("4H", len(p4), 44), "sweep_hi7_4h": ("4H", len(p4), 50), "retest_lo7_4h": ("4H", len(p4), 62),
             "break_low_4h": ("4H", len(p4), 2), "reclaim_up": ("1H", len(closed), 7),
             "reject_down": ("1H", len(closed), 7)}
     errs = [f"{n}: {need[st['type']][0]} adat {need[st['type']][1]} < {need[st['type']][2]}"
@@ -437,11 +437,17 @@ def main():
         elif typ == "sweep_hi2d_1h":
             # a 2 napos (48 db 1H) csúcs fölé söpör az utolsó 6 órában, és MOST zár először vissza alá (1H);
             # stop a söprés csúcsa + 1×ATR(1H), célok 1R/2R. Medvében csak >12%-kal a 60n mély fölött pozitív.
-            if len(closed) >= 60:
+            def _s10(cc):
+                hh = cc.h.iloc[-54:-6].max()
+                ww = cc.iloc[-6:]
+                return bool((ww.h > hh * 1.001).any() and cc.c.iloc[-1] < hh and cc.c.iloc[-2] >= hh * 0.998)
+            if len(closed) >= 61:
                 Hh = closed.h.iloc[-54:-6].max()
                 w6 = closed.iloc[-6:]
                 atr1 = (closed.h - closed.l).rolling(14).mean().iloc[-1]
-                if (w6.h > Hh * 1.001).any() and last.c < Hh and closed.c.iloc[-2] >= Hh * 0.998:
+                # dec. 13: a 0,998-as tűrés miatt ugyanaz a söprés 3 egymást követő órában is jelzett
+                # (48 231 → 48 195 → 47 668) → 3 riasztás, 3 belépés. Ha az ELŐZŐ gyertyán már teljesült, nem jelez újra.
+                if _s10(closed) and not _s10(closed.iloc[:-1]):
                     stp = w6.h.max() + atr1
                     rk = stp - last.c
                     s = dict(s, stop=stp, targets=[last.c - rk, last.c - 2 * rk])
