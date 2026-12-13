@@ -1,4 +1,4 @@
-"""FlowX nyilvános adatok (app.beta.flowx.trade, bejelentkezés nélkül).
+"""FlowX nyilvános adatok (app.flowx.trade, bejelentkezés nélkül).
 
 - ETF-áramlás (Farside-forrás, 2024-01-tól napi, alaponként)
 - Minden tőzsdés likvidációs hőtérkép (becslés OI + tőkeáttétel alapján)
@@ -8,7 +8,7 @@ VALIDÁLÁS (STATE.md): ETF 5 napos összeg < −1 Mrd$ → +10n −6,7% (28% fe
 """
 import requests
 
-B = "https://app.beta.flowx.trade"
+B = "https://app.flowx.trade"   # dec. 13-tól (a béta megszűnt)
 
 
 def _j(path, timeout=40):

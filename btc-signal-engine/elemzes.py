@@ -114,7 +114,7 @@ def main():
         mf = json.loads(r.stdout.strip().splitlines()[-1])
         for tf in ("24h", "4h"):
             t = mf.get(tf, "")
-            seg = re.findall(r"(Whales|Medium|Retail)[^|]*\|[^|]*\|\s*(Bullish|Bearish|Neutral)\s*\|\s*([−+-]?\$[\d.,]+[MBK]?)", t)
+            seg = re.findall(r"(Whales|Medium|Retail)[^|]*\|(?:[^|]*\|)?\s*((?:Very )?Bullish|(?:Very )?Bearish|Neutral)\s*\|\s*([−+-]?\$[\d.,]+[MBK]?)", t)
             if seg:
                 print(f"   FlowX pénzáramlás {tf}: " + " · ".join(f"{a} {c} ({b})" for a, b, c in seg))
     except Exception as ex:
