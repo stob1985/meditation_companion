@@ -6,7 +6,7 @@
 2) Likvidációs csomók (FlowX, minden tőzsde) – hol vannak a nagy sávok fent/lent.
 3) Valós likvidáció vs. ármozgás – erős-e a squeeze/flush (pl. „4% fel, csak 200M$ short likvidálva = gyenge”).
 4) Pénzáramlás: ETF 5 nap (validált-trendfüggő), smart money kohorsz, OKX taker/CVD, funding, L/S.
-5) Időzítés: New York-i nyitás (az első 10-15 perc mozgása gyakran megfordul – NEM validált).
+5) Időzítés: New York-i nyitás (Chento: 15 / 30 perc után fordul – MÉRVE: nincs él, csak tájékoztató).
 Futtatás: python3 elemzes.py
 """
 import datetime as dt
@@ -74,8 +74,16 @@ def main():
         dn = B[(B.side == "long") & (B.priceBucket < lp) & (B.priceBucket > lp * 0.85)].groupby("k").estLiqUsd.sum()
         print("   fent (legnagyobb 500$-os sávok):", ", ".join(f"{k/1000:.1f}k {v/1e6:.0f}M$" for k, v in up.nlargest(5).sort_index().items()))
         print("   lent:", ", ".join(f"{k/1000:.1f}k {v/1e6:.0f}M$" for k, v in dn.nlargest(5).sort_index(ascending=False).items()))
-        lb = fx.liq_bands()
-        print("   összesen fent/lent: " + " · ".join(f"±{k}% {lb[k][0]/1e6:.0f}/{lb[k][1]/1e6:.0f}M$" for k in (2, 5, 8)))
+        P = (2, 3, 5, 8, 10)
+        lb = fx.liq_bands(pcts=P)
+        print("   összesen fent/lent: " + " · ".join(f"±{k}% {lb[k][0]/1e6:.0f}/{lb[k][1]/1e6:.0f}M$" for k in P))
+        # Chento (dec. 15.): nem csak ±2%-ot néz – azt, MELYIK sávgyűrűben van a fal (pl. 3–5%-nál sok lent = dip-vevők longjai)
+        sh, prev = [], (0, 0, 0)
+        for k in P:
+            u, d = lb[k][0] - prev[1], lb[k][1] - prev[2]
+            sh.append(f"{prev[0]}–{k}% {u/1e6:.0f}/{d/1e6:.0f}M$" + (" ▲" if u > 1.5 * d else " ▼" if d > 1.5 * u else ""))
+            prev = (k, lb[k][0], lb[k][1])
+        print("   sávgyűrűk fent/lent (▲ fent sokkal több, ▼ lent sokkal több; NEM validált): " + " · ".join(sh))
     except Exception as e:
         print("   hiba:", e)
     print()
@@ -178,7 +186,7 @@ def main():
         while op.weekday() >= 5:
             op += dt.timedelta(days=1)
     hu = op.astimezone(ZoneInfo("Europe/Budapest"))
-    print(f"   következő New York-i nyitás: {hu:%m-%d %H:%M} HU · az első 10–15 perc mozgása Chento szerint gyakran megfordul (NEM validált)")
+    print(f"   következő New York-i nyitás: {hu:%m-%d %H:%M} HU · Chento szerint 15–30 perc után fordul – MÉRVE NINCS ÉL (2023–26, n=1030), ne kereskedj rá")
     print("   nyitás előtti 1–1,5 óra: nagy szereplők pozicionálnak (Chento)")
     print()
     print("6) VALIDÁLT SETUPOK (watch.py) – ezekre van Telegram-riasztás")

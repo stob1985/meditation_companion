@@ -42,6 +42,7 @@
 | **Sáv-fade a likviditás-széleken** (medve, OKX 4H 2021–2026; söprés a 7 napos csúcs/mély fölé/alá + 4H visszazárás; stop a söprés szélén túl) | SHORT a csúcson n=33: 2R-cél +0,09R; **5–12%: −0,62R (n=8)**; **>12%: +0,32R (n=25)**. LONG a mélyen n=31: −0,13R; <5%: −0,10R; 5–12%: +0,36R (n=11, kis minta). **Cél a sáv túloldala: −0,50R / −0,45R** (ritkán ér át) | „Short fent, long lent” ÖSSZESSÉGÉBEN NEM működik. Csak a >12%-os short-fade pozitív → **watcher S7** (dec. 6.) |
 | **ETF-áramlás (FlowX/Farside, 2024-01–2026-12, 745 nap; belépés a következő nap zárón)** | 5 napos összeg < −1 Mrd$ → +10n **−6,7%** (28% fel, n=75) vs alapráta +0,9% (51%); > +1 Mrd$ → +2,6% (59%). Félidők: <−1 Mrd$ 1. fele −0,0% (n=15), 2. fele −8,3% (n=60) | **Közepes, trendfüggő** (főleg a medve-szakaszban erős). Info-sor a riasztásokban + flowx_log.csv |
 | **NY-nyitás fade (Chento: „az első 10–15 perc után ellentétes gomb”)** (OKX 5m, 2026-05–12, 138 nap) | 15 perc: +60p +0,06% (56%) · ≥0,6%-os nyitómozgás: fade 38% nyer, +120p −0,43% | **NINCS él** (nagy mozgás inkább folytatódik) |
+| **NY-nyitás fade, 30 perces változat (Chento, dec. 14.: „30 perc után vakon az ellenkezője”)** (Binance 5m, 2023–2026, 1030 nap) | fade 60p: 52%, +1,8 bp (t 0,88) · 2h: 50% · zárásig: 50%, −4,7 bp · 2026, nagy nyitómozgás: zárásig fade −32 bp, 46% (n=134) | **NINCS él** (érmefeldobás; 2026-ban inkább folytatódik) |
 | **Dwell flip/reject (Chento fő szabálya)** (OKX napi 2018–2026, 200 napos dwell, stop a blokk túloldalán, 2R) | **flip↓ short n=23 +0,58R** (medve +0,90, bika +0,40) · **reject↓ short n=136 +0,18R** (5–12%-os medve-sávban +0,44R) · flip↑ long +0,10R · reject↑ long −0,10R · 4H mind ~0 | ✅ **S8 (flip↓), S9 (reject↓)** a watcherben, regime-szűrő nélkül |
 | Hálaadás (8 év) | 3/8 év ≥2× range, mind esés (−6…−9%); 2022–25: mindkét nap a szokásosnál nyugodtabb | nem konzisztens |
 
@@ -160,12 +161,13 @@ Setup nincs. Az S7 szintje (7 napos csúcs) a következő napokban 61,5k-ról le
 **CHENTO-ELLENŐRZŐLISTA (FlowX-készítő módszere, dec. 7.) – minden elemzésnél: `python3 elemzes.py`**
 1) Dwell-zónák (napi/4H): flip = long, reject = short (NEM validált – tesztelendő). 2) FlowX likvidációs csomók (minden tőzsde).
 3) Valós likvidáció vs ármozgás (gyenge/erős squeeze). 4) ETF 5 nap (validált-trendfüggő), smart money kohorsz, OKX L/S/funding/taker.
-5) New York-i nyitás: az első 10–15 perc gyakran megfordul (NEM validált). FlowX bálna/közép/kisbefektető áramlás: csak a felületen (kép).
+5) New York-i nyitás: Chento szerint 15/30 perc után fordul – MÉRVE NINCS ÉL (n=1030, dec. 15.). FlowX bálna/közép/kisbefektető áramlás: csak a felületen (kép).
 FlowX nyilvános API (bejelentkezés nélkül): /api/etf-flows, /api/liq-heatmap/BTCUSDT, /api/liquidations/{market,series,events}, /api/hyperliquid/cohorts/<név>/positioning → engine/flowx.py.
 **L4 (KÍSÉRLETI) beépítve dec. 7.:** kapitulációs visszateszt-long, zóna 40 787–42 011, stop 38 748, 1x fél méret (n=5: 3 nyerő / 2 stop). Chento 40 850-en longol.
 **Chento, dec. 7. stream (tanulságok):** (1) Tőzsdeminőség: OI/forgalom < 20% → B-book vagy wash trading gyanú (OKX ~10%!) → a forgalom-alapú (taker) jeleket óvatosan, az OI-alapúakat erősebben. (2) Kockázat: előbb a stop %, abból a méret és a tőkeáttétel; a stophoz nem nyúlunk; R:R ideálisan 1:4; „madárként egyél, elefántként…” = kis veszteség, hagyd futni a nyerőt. (3) Hedge: long a mélyről + kisebb short kulcsszinten, a stop break-evenre. (4) CVD-divergenciát csak 1H/2H/4H/1D-n néz. (5) A szintjei: 45k söprés, 40,7k, 50k, 52,4k, 53k. Mélypont 60% eséllyel.
 Kézikönyv: btc-signal-engine/PLAYBOOK.md (profi gondolkodás + mi validált).
-TEENDŐ: runner/trailing teszt (R:R 1:4 felé) · dwell flip/reject backteszt · NY-nyitás-fordulás backteszt · a felhasználó további tananyagot küld.
+TEENDŐ: runner/trailing teszt (R:R 1:4 felé) · dwell flip/reject backteszt · ~~NY-nyitás-fordulás backteszt~~ (kész: nincs él) · a felhasználó további tananyagot küld.
+**FIGYELENDŐ (dec. 14-i stream, még nincs mérve):** (a) „sáv közepe = no-trade” (7/30 napos sáv közepén nincs belépő) · (b) likviditás sávgyűrűnként (3–5%-os fal) – a FlowX-napló kiértékelésekor · (c) követés hiánya egy nagy elutasító gyertya után = elnyelés · (d) Nasdaq/S&P emelkedése alatt a BTC nem esik tovább (dec. 14–15-én NEM jött be) · (d) szűk sáv után a kitörés irányával szembe ne.
 **Nyitott taktikai short kezelése:** stop 60 750-re (a zóna és a tegnapi csúcs 60 666 fölé), T1 58 600-nál 50% + BE.
 
 ## 5. Naptár / események (ami eddig kimaradt)

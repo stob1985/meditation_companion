@@ -64,6 +64,22 @@ OKX napi 2018–2026 + a setupjaink visszatesztje (S5 n=56, S7 n=29, L3 n=34), t
 **Szabály (beépítve a watch.py-ba):** ha az ár >20%-kal a 20 hetes MA alatt van → **SHORT csak FÉL méret (számla 0,5–1% kockázat)**; long normál (1–2%). A minták kicsik (n=7–46), ezért csak méretet módosít, nem tilt.
 Dec. 11.: 20W MA 72 692, az ár −35% → shortnál fél méret. (50W 73 045 · 200W 68 475 · 21W EMA 70 562)
 
+### Dec. 14-i stream (hétfő) – új tanulságok
+| Elv | Chento | Nálunk |
+|---|---|---|
+| **Stop a csomó mögött** | A short-jelét 4× kiadta, stop **49 568** | ✅ megerősítés: a mi S10-stopunk 49 450 volt (a 48,73–49,39k-s csomó mögött) – ugyanaz a logika |
+| **NY-nyitás: „30 perc után vakon az ellenkezője”** | „Állítsd be az órát: 30 perccel a NY-nyitás után csináld az ellenkezőjét annak, amit addig csinált” | ❌ **lemérve, nincs él.** Binance 5m, 2023–2026, n=1030 kereskedési nap: a fade 60 percen 52%-ban nyer (+1,8 bp, t=0,88), 2 órán 50%, zárásig 50% (−4,7 bp). 2026-ban a nagy nyitómozgás inkább **folytatódik** zárásig (fade −32 bp, 46% nyerő, n=134). A 15 perces változat (régi állítás): 51%, +1,0 bp. → **érmefeldobás, nem használjuk** |
+| **Likviditás sávgyűrűnként** | Nem csak ±2%-ot néz: „2–3%-nál fent több, 5%-nál lent 1,34 Mrd vs fent 0,9 Mrd, 8%-nál egyforma, 10%-nál lent több → a dip-vevők aktívan longoznak, 3–5%-nál fal van” | ✅ beépítve az `elemzes.py`-ba (±2/3/5/8/10% + gyűrűk 0–2/2–3/3–5/5–8/8–10%, ▲▼ jelöléssel). **NEM validált** – a FlowX-napló (dec. 6. óta) kiértékelésekor mérjük |
+| **„Senki földje” – a sáv közepe** | 40k és 50k között, 44–47k a közép: „ez no-trade zóna, csak a sáv szélein kereskedj” | 🔎 **figyelendő.** Részben fedi a regime-szűrő (medvében 5–12%-kal a 60n mély fölött nincs short). A „7/30 napos sáv közepén nincs belépő” szabály még nincs lemérve |
+| **Követés hiánya = elnyelés** | Egy 0,4%-os elutasító gyertya után a következő NEM megy tovább egy nem-szinten → valaki elnyeli → fordulás jöhet | 🔎 figyelendő; az elnyelés-detektorunk rokon (ELNYELÉS/ELOSZTÁS), külön nem mértük |
+| **Nasdaq/S&P vs BTC** | „Amíg a Nasdaq és az S&P megy fel, a BTC nem tud tovább esni” → zárást javasolt | 🔎 figyelendő, nincs mérve (nincs részvényadat-forrásunk). **Dec. 14–15-én nem jött be:** a NY-nyitás után (~46,8k) a BTC 44,1k-ig, majd 43,7k-ig esett, miközben a likviditás-olvasata („a 44,5k-t viszik el”) bejött. n=1 |
+| **Szűk sáv → nagy kitörés** | Ünnepek előtt a market maker mindkét oldalon likviditást gyűjt, aztán 1 Mrd+ likvidációval kitör; a mozgások 30–40%-ot mennek V-alakú visszatérés nélkül | 🔎 figyelendő: szűk sáv után a kitörés irányával szembe ne kereskedj (nincs mérve) |
+| **Volatilitás → kisebb tőkeáttétel** | „Az átlagos napi mozgás jóval az átlag fölött van – vegyél vissza a tőkeáttételből” | ✅ már szabály (max = 100 ÷ (2 × napi ATR%)) |
+| **Kergetés → túlexponálás** | „Aki kergeti a belépőt, már víz alatt van, túl nagy a pozíció, és az első kis nyereségnél kiszáll – a valódi mozgás előtt”; „nem kell mindig pozícióban lenni” | ✅ szabály: a riasztás „ne lépj be X alatt/fölött” határa után nincs belépő; egy jel = egy belépés (a dec. 13-i háromszoros belépés ellen a watch.py is javítva) |
+| **„A piac tartozik nekem”** | „Ha azt érzed, hogy a piac tartozik neked, és ezért maradsz – a legbölcsebb a kiszállás” | ✅ szabály: a stop fix; érzésből nem tartunk és nem nyitunk |
+| **Stop vs. profit** | „A stopot hagyom ütni – a rossz az rossz. A profitot viselkedés alapján részletekben veszem ki.” | ✅ nálunk: T1-nél 50% + stop break-evenre, T2-nél a maradék |
+| **Elveszíthető pénz** | „Csak olyan pénzzel kereskedj, amit nyugodtan elveszíthetsz – különben a stressz rossz döntésekhez vezet” | ✅ kockázat/trade a számla 0,5–2%-a |
+
 ## 2. Eszközök – mit néznek ők, és mit mond az adat
 
 | Eszköz | Profi használat | Mért eredmény | Szerep |
