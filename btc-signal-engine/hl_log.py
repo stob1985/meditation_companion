@@ -40,5 +40,14 @@ except Exception as ex:
 try:
     import flowx_snap
     flowx_snap.main()
+    # a naplózó rutin csak a hl_smart.csv-t commitolja → a pillanatképet itt commitoljuk (a rutin push-a viszi fel)
+    import subprocess
+    D = os.path.dirname(os.path.abspath(__file__))
+    subprocess.run(["git", "add", "data/snap", "data/flowx_ohlc_binance_1h.csv", "data/flowx_log.csv"], cwd=D,
+                   capture_output=True)
+    r = subprocess.run(["git", "-c", "commit.gpgsign=false", "commit", "-q", "-m", "data: FlowX pillanatkép",
+                        "--", "data/snap", "data/flowx_ohlc_binance_1h.csv", "data/flowx_log.csv"],
+                       cwd=D, capture_output=True, text=True)
+    print("pillanatkép commit:", (r.stdout + r.stderr).strip()[-200:] or "ok")
 except Exception as ex:
     print("pillanatkép hiba:", ex)
