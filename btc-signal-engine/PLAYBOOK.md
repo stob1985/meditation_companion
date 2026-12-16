@@ -27,7 +27,7 @@
 | **Lefelé skálázás** | Ha lefelé megy: long-újrapróbák 40,6k / 36k / 32k / 28k, a short-nyereség terhére; 40k alatti szintek: ~33k („exponenciális gyertya”) | L4 (40,8–42,0k) kísérleti; a mélyebb szintek nem mértek |
 | **Rövid távú szintek (dec. 8.)** | 47 859 tartott szint; lent 45,8k / 44,2k (long 44,2k-n, ha nincs pozíció) | info |
 | **Draw-blokkok 4H-n** | „4H-n működik a legjobban” | ❌ nálunk a 4H dwell ~0 él (n=52–313); napin validált (S8/S9) |
-| **Abszorpció** | „A negatív nyomás csak 200M, a pozitív 1,5 Mrd 24h alatt” → nem kell mélyre menni | info (FlowX pénzáramlás, nincs múltbeli adat) |
+| **Abszorpció** | „A negatív nyomás csak 200M, a pozitív 1,5 Mrd 24h alatt” → nem kell mélyre menni | ❌ dec. 16-án lemérve (FlowX /api/ohlc, Binance 1H, aug. 31 – dec. 16): a bálna/közepes/kisbefektetői nettó áramlás és a CVD 4h–72h előre NEM jelez (|t| < 1,4) → csak leíró info |
 | **NY-nyitás első 15 perc** | „Adj neki 15 percet” | ❌ mérve: 0 él (n=138) |
 | **Makró-esemény** | „Holnap FOMC” | ✅ esemény-ablak felvéve (dec. 9. 19:00 UTC ±3h) → ilyenkor nincs „tökéletes” belépő |
 | **Pszichológia** | „Ha a stophoz akarsz nyúlni, már vesztettél”; „a százalék számít, nem a dollár”; 50% veszteség = 100% kell vissza | szabály: stop fix, nincs átlagolás veszteségbe |

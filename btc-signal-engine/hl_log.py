@@ -34,3 +34,11 @@ try:
     print(row)
 except Exception as ex:
     print("FlowX napló hiba:", ex)
+
+# Teljes FlowX + saját pillanatkép (dec. 16-tól): data/snap/<nap>/<ÓÓPP>.json.gz + elemzés-szöveg,
+# és a Binance 1H bálna/közepes/kisbefektetői áramlás hozzáfűzése a data/flowx_ohlc_binance_1h.csv-hez
+try:
+    import flowx_snap
+    flowx_snap.main()
+except Exception as ex:
+    print("pillanatkép hiba:", ex)
