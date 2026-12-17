@@ -30,6 +30,9 @@ EP = {
     "ohlc_binance_1h": "/api/ohlc?symbol=BTCUSDT&interval=3600&exchange=Binance&limit=48&marketType=perp",
     "ohlc_binance_4h": "/api/ohlc?symbol=BTCUSDT&interval=14400&exchange=Binance&limit=60&marketType=perp",
     "ohlc_avg_1d": "/api/ohlc?symbol=BTCUSDT&interval=86400&exchange=average&limit=60&marketType=perp",
+    "funding_snapshots": "/api/funding/snapshots?symbol=BTCUSDT",
+    "funding_history_1w": "/api/funding/history?symbol=BTCUSDT&range=1w",
+    "venue_volumes": "/api/market-data/venue-volumes?symbol=BTCUSDT",
     "book_binance": "/api/proxy?url=" + up.quote("https://fapi.binance.com/fapi/v1/depth?symbol=BTCUSDT&limit=1000", safe=""),
 }
 
@@ -73,6 +76,17 @@ def main():
             out[k] = slim(k, fx._j(path, 60))
         except Exception as e:
             out["errors"][k] = str(e)[:200]
+    # Binance orderbook-hőtérkép (utolsó 5 perces oszlop) és a likvidációs hőtérkép 24 órás eleje (változáshoz)
+    try:
+        ob = fx._j(f"/api/market-intel/orderbook-heatmap?symbol=BTCUSDT&interval=300&limit=1&end={int(time.time())}&format=columnar", 60)
+        out["orderbook_heatmap"] = {k: ob.get(k) for k in ("intensityScaleUsd", "columns", "columnsData")}
+    except Exception as e:
+        out["errors"]["orderbook_heatmap"] = str(e)[:200]
+    try:
+        h24 = fx._j("/api/liq-heatmap/BTCUSDT?format=compact&range=24h&resolution=900s", 90)
+        out["liq_heatmap_24h_first"] = dict(h24, frames=h24["frames"][:1])
+    except Exception as e:
+        out["errors"]["liq_heatmap_24h_first"] = str(e)[:200]
     # pénzáramlás (bálna / közepes / kisbefektető) a FlowX felületéről – 24h és 4h
     try:
         r = subprocess.run(["node", os.path.join(HERE, "tools", "flowx_moneyflow.js")],

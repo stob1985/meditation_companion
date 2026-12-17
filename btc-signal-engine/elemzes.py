@@ -145,6 +145,17 @@ def main():
         print("   FlowX kiegészítő adat hiba:", type(ex).__name__, ex)
     print()
 
+    print("4a) FLOWX MÉLYELEMZÉS (funding tőzsdénként, CVD spot/perp tőzsdénként, likvidációk, hőtérkép 24h változás, orderbook-falak, ETF alaponként, profil)")
+    try:
+        import io, contextlib, flowx_deep
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            flowx_deep.main()
+        print("\n".join("   " + l for l in buf.getvalue().splitlines()[1:]))
+    except Exception as ex:
+        print("   FlowX mélyelemzés hiba:", ex)
+    print()
+
     print("4b) SMC-SZERKEZET (4H, OKX perp, swing L=3) – BOS/CHoCH, érvényes order blockok")
     d = watch.candles("BTC-USDT-SWAP", "4H", 300); d = d[d.confirm == 1].reset_index(drop=True)
     L = 3; ph = {i + L for i in range(L, len(d) - L) if d.h[i] == d.h[i - L:i + L + 1].max()}
