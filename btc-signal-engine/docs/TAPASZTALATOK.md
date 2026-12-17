@@ -1,0 +1,89 @@
+# TAPASZTALATOK – bizonyított / feltételezés / sikertelen / tesztelendő / saját hibák
+
+> Döntéshez gyors áttekintés. A részletes számok és a módszer: `STATE.md` 1. pont (sorszám: [S1.x] = a táblázat sora).
+> Új eredmény → ide 1 sor (a megfelelő kategóriába) + STATE.md 1. pont részletesen. Ne töröljünk, ha valami kategóriát vált, helyezzük át dátummal.
+
+## A) BIZONYÍTOTT (mért, beépítve)
+
+| Mi | Szám | Hol használjuk |
+|---|---|---|
+| Letörés a 60 napos mélynél (S4) | n=11, 8 cél, +1,2R | watch.py |
+| 7 napos mély letörése (S5) a 60n mély alatt / >12% fölötte | n=19 +0,89R / n=21 +0,52R | watch.py, `regime_band [0,12]` |
+| Visszateszt-short (S6) <5% / >12% | n=18 +0,44R / +0,19R | watch.py |
+| 7 napos csúcs söprése, >12% (S7) | n=25 +0,32R | watch.py |
+| Dwell flip↓ / reject↓ napin (S8/S9) | n=23 +0,58R / n=136 +0,18R | watch.py |
+| 2 napos csúcs söprése 1H, >12% (S10) | n=28 +0,18R (gyenge) | watch.py, fél méret |
+| Felpattanás-long EMA20 fölött, medve (L3) | n=13 +0,38R / n=26 +0,34R | watch.py, 1–2x |
+| Short-tiltósáv: medvében 5–12% a 60n mélytől | söprés-short −0,69R, S5 −0,47R, S7 −0,62R | minden short (kivéve S8/S9) |
+| ETF 5 napos összeg < −1 Mrd$ | +10 nap −6,7%, 28% fel (n=75), trendfüggő | info-sor |
+| 20W MA alatt >20% → shortnál gyengébb él | +0,11R vs +0,29R | short fél méret |
+| Volatilitás → tőkeáttétel | ATR 6,5–10%: 10x 7 napon belül 21–33% likvidáció | max 100 ÷ (2 × ATR%) |
+| Nagy lenti likviditás-medence elérése | 180 nap: 73%, de szinte soha nem ELSŐ | hosszú távú célzóna, nem rövid távú irány |
+
+## B) FELTÉTELEZÉS (használjuk infóként, de NINCS mérve → döntést nem adhat)
+
+| Mi | Miért figyeljük | Mérés feltétele |
+|---|---|---|
+| FlowX likvidációs hőtérkép, gyűrűk (±2/3/5/8/10%) | HOL reagálhat az ár; Chento ezt nézi | hőtérkép-napló dec. 16-tól → ~6 hét |
+| Hyperliquid smart money (≥1M$ nyereség) | profik pozíciója | napló dec. 6-tól → validálás ~2027 jan. közepe |
+| SMC (BOS / CHoCH, order block) | struktúra, pl. „4H záró 46 150 fölött = CHoCH↑” | nincs mérve → csak info |
+| Funding, OI-változás, orderbook-falak | túlzsúfoltság, falak | FlowX-napló |
+| Elnyelés-detektor (CVD vs ár) | nov. 23: 1 eset | nincs elég eset |
+| Sáv közepe = nincs belépés (Chento) | részben fedi a regime-szűrő | backteszt kell |
+| Követés hiánya egy elutasító gyertya után = elnyelés | Chento, dec. 14. | backteszt kell |
+| Nasdaq/S&P emelkedése alatt a BTC nem esik tovább | dec. 14–15-én NEM jött be (n=1) | Yahoo-adattal mérhető |
+| Szűk sáv → nagy kitörés, ellene ne | Chento | backteszt kell |
+
+## C) SIKERTELEN (lemérve, NINCS él → nem használjuk döntésre)
+
+| Mi | Eredmény |
+|---|---|
+| Kompozit irány (engine/signal.py) | OOS 45,7–47,3% pontosság |
+| SWING réteg | −5,2…−7,8% |
+| Liquidity gravity A | anti-jel (23–24%) |
+| Likviditás-aszimmetria mint irány („fent több → oda megy”) | 38% fel vs 51% alapráta |
+| Tömeg L/S (OKX) mint kapu | újramérve gyenge, instabil → csak info / fél méret |
+| Coinbase-prémium | nem monoton, a félidők ellentmondanak |
+| AVWAP a 60n mélytől | 0 él |
+| RSI ≤ 18 long | 2018-ban tovább esett |
+| Hash ribbon vétel | gyengébb az alaprátánál |
+| Trendforduló-long medvében (7 napos csúcs kitörése) | −0,04R / −0,39R |
+| B-terv: lesöprés-long az éves mélynél | +0,08R, 10/10 a mély alá megy |
+| „Short fent, long lent” sáv-fade összességében | long −0,13R, a túloldal célja −0,5R |
+| NY-nyitás fade 15 és 30 perc (Chento) | n=1030, 50–52%, érmefeldobás |
+| FlowX pénzáramlás méretosztályonként + CVD | |t| < 1,4 minden kombinációban |
+| Dwell 4H-n | ~0 él |
+| Cipher B / WaveTrend pontok, pénzáramlás | 0 él |
+
+## D) TESZTELENDŐ (sorrend = prioritás)
+
+1. **Stop a legközelebbi nagy likvidációs csomó MÖGÉ** a fix % helyett (dec. 16: a 44 109-es S5-stop közvetlenül a 44,0k-s, 195M$-os short-csomó alatt volt → kiütötte). Adat: proxy-likviditás (engine/liquidity.py) a múltra, FlowX-napló előre.
+2. **Runner / trailing stop** S4/S5/S6-ra (R:R 1:4 felé; most minden fix 2R).
+3. **„LIMIT SHORT előkészítés” riasztás** (a 2 napos csúcson előre, >12%-os sávban: +0,21R, n=44 vs S10 +0,16R, n=33; az 5–12%-os sávban mindkettő negatív). A különbség kicsi → **a felhasználó döntésére vár** (dec. 16-án felajánlva).
+4. Smart money + FlowX-napló validálás (~2027 jan. közepe).
+5. Likviditás-gyűrűk a hőtérkép-naplóból.
+6. Sáv közepe, követés hiánya, szűk sáv kitörése, Nasdaq-kapcsolat (B pont).
+7. FlowX `order-flow/history`, `footprint/history` paraméterei.
+
+## E) SAJÁT HIBÁIM → SZABÁLY (hibanapló)
+
+| Dátum | Mi történt | Ok | Szabály (CLAUDE.md 3. pont) |
+|---|---|---|---|
+| nov. 24. | Az AVWAP alá esést medvés jelként kezeltem | mérés nélküli jel a döntésben | #3: csak validált setup dönt |
+| nov. 24., 26. | Belépés, amikor a feltétel már nem állt (L/S 2,8, ill. 2,57 a 2,6 helyett); a stop két csomó közé esett | „majdnem jó” | „majdnem” = nem; stop a csomó mögé |
+| dec. 3. | Egy kézi futás Telegram-üzenetet küldött | hiányzott a `--no-notify` | #6 |
+| dec. 3–5. | Az S6 élesben soha nem jelezhetett (60 gyertyát kért, 62 kellett); a felhasználó nem kapott jelet („dühös vagyok”) | nem volt adatőr és regressziós teszt | #10: adatőr, `watch_selftest.py`, visszajátszás |
+| dec. 3. | Pontatlan megfogalmazás („fogalmazz pontosan”) | hiányzó kötelező mezők | KOMMUNIKACIO 4. pont |
+| dec. 9. | A felhasználó jel nélkül, 10x-szel shortolt egy korábbi mondatomra hivatkozva (49 569); a CHoCH↑ már megvolt, a max 6x lett volna | a válaszaimból nem volt egyértelmű, hogy nincs jel | #1: TEENDŐ-sor |
+| dec. 10. | A FlowX-adatok egy része kimaradt egy „minden adat” elemzésből | nem volt kötelező adatlista | #4, WF1 lista |
+| dec. 13. | Ugyanaz az S10 háromszor riasztott → 3 belépés | a 0,998-as tolerancia miatt több gyertyán is teljesült | #7: duplikáció-szűrő |
+| dec. 16. | Az S5 pontosan a 5,0%-os határon jelzett → stop (−1R) | a „<5%” él a 60n mély alatti esetekből jött; a határeseteket nem bontottam | #9: `regime_band`, a határt jelezni kell; D1 teszt |
+| dec. 16. | A likvidációs series/events mezőneveit rosszul olvastam (üres eredmény); a flowx_log nem került commitba | nem volt józansági próba, és nem ellenőriztem a git logot | #5, #11 |
+| dec. 17. | A FlowX `cvdPerps`-t óránkéntinek olvastam, pedig halmozott → rossz számokat közöltem | mezőjelentés ellenőrzése nélkül | #5 |
+| folyamatos | Kontextusvesztés a hosszú beszélgetésben; a felhasználónak kellett emlékeztetnie | a szabályok a beszélgetésben éltek, nem a repóban | ez a dokumentumrendszer + WF8 |
+
+## F) A FELHASZNÁLÓ TRADE-JEINEK TANULSÁGAI (részletek: STATE.md 3. pont)
+
+- Jelre, határon belül, fix stoppal: dec. 13. S10 → +0,8R (a maradék); dec. 16. S5 → −1R (a jel a terv része volt, a szabályt utána szigorítottuk).
+- Jel nélkül, nagy tőkeáttétellel: dec. 9. (10x, CHoCH↑ ellen) → veszteség. Nov. 26.: belépés, miután a feltétel megszűnt → stop.
+- Idő hiánya (dec. 3.: „nem volt időm”) → a jó jelek egy része kimarad. Erre a D3 (előre kihelyezett limit) lehet válasz, ha mérve megéri.

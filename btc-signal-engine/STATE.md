@@ -1,8 +1,19 @@
 # ÁLLAPOT, TANULSÁGOK, NYITOTT TEENDŐK (élő dokumentum)
 
-> Utolsó frissítés: **2026-11-24 délután (magyar idő)** — a „hiányzó láncszemek” beépítése után. Minden új session ELŐSZÖR ezt olvassa,
-> utána a HANDOVER.md-t. Minden munkamenet végén frissíteni + commitolni.
+> **Olvasási sorrend (dec. 17-től): `CLAUDE.md` → `docs/KOMMUNIKACIO.md` → `docs/ALLANDO.md` → ez a fájl (0. és 3. pont) → `docs/TAPASZTALATOK.md` → a feladat munkafolyamata (`docs/munkafolyamatok/`).**
+> Ez a fájl: aktuális állapot (0.), részletes mérési napló (1.), trade-napló (3.), történeti piaci jegyzetek (4., archívum).
 > A felhasználó kérése: **csak adat alapján** dolgozzunk, ne az ő véleménye alapján.
+
+## 0. AKTUÁLIS (minden munkamenet végén frissíteni – WF8)
+
+**Frissítve: 2026-12-17 14:15 HU (13:15 UTC)**
+- Ár ~45 547 (OKX perp, 14:00 HU). Regime: BEAR; a 60 napos mély 40 787 → +11,7% (a short-tiltósáv 42 826–45 681; a felső határ 45 681).
+- A felhasználó pozíciója: **nincs** (a dec. 16-i S5 short stoppal zárult, 44 109).
+- Élő trigger: **S10** – Hh = 46 150 (OKX, dec. 15. 12:00 UTC-s 1H gyertya). Söprés: > 46 196; belépő: 1H záró vissza 46 150 alá (az előző záró ≥ 46 058). Hh kb. 19:00 UTC-kor (20:00 HU) gördül ~45 977-re, ha nincs új csúcs. Info (nem mért): 4H záró > 46 150 = CHoCH↑.
+- Kontextus (dec. 17. 12:53 HU, info): ETF 5 nap −1 059M$ (validált medvés sáv), funding mind a 10 tőzsdén pozitív, smart money −299M$ short, ±2%: fent 629M$ / lent 101M$ likviditás, eladási falak 46 000–46 390.
+- Futó figyelő: `s10_watch.py` (scratchpad; utódja `tools/level_watch.py`), dec. 17. 11:58 UTC-től max 2 óra. Óránkénti Telegram-routine él.
+- **Döntésre vár (felhasználó):** „LIMIT SHORT előkészítés” riasztás (TAPASZTALATOK D3).
+- Nyitott munkák: TAPASZTALATOK D) lista.
 
 ## 1. Mit validáltunk (ami működik és ami NEM)
 
@@ -74,7 +85,7 @@
 | 2026-12-13 | SHORT (S10-jel, 10:00 HU) | 48 089 (átlag, kb. 13:45 HU) | 25% ~47 530 (dec. 13.) · többlet: stop ~48 000 (dec. 13., a felhasználó szerint beállítva?) · maradék **~47 000 (dec. 14., kb. 13:00 HU)** | ? | maradék +2,3% (~+0,8R a 49 450-es stophoz) | A jel belépője 48 231 volt; a 48 089 épp a 48 086-os határ fölött van. Javasolt stop 49 450 (a 48,73–49,39k-s short-likvidációs csomó mögött), T1 47 012 (fele zár, stop belépőre), T2 45 793. FÉL méret. **A watch.py hibája miatt ugyanaz az S10 háromszor riasztott → 3 belépés (javítva dec. 13-án).** |
 | 2026-12-16 | SHORT (S5-jel, 17:03 HU) | ~42 800 | **stop 44 109** (dec. 16. ~22:00 HU) | ? | −1R (−3,0%) | A jel belépője 42 824 volt, pontosan 5,0%-kal a 60n mély fölött. Utólagos mérés: az S5 éle a 60n mély ALATT van (n=19, +0,89R), a 0–5%-os sávban gyenge (n=13, +0,15R, 62% stop; 4–6%: n=6, −0,50R). **Javítva: az S5 mostantól csak a 60n mély alatt vagy >12%-kal fölötte jelez** (`regime_band: [0, 12]`). Utána az ár 45 369-ig ment. |
 
-## 4. Piaci állapot és tervek (2026-11-24 11:40)
+## 4. Piaci jegyzetek és régi tervek (ARCHÍVUM, 2026-11-24 → 12-16; az aktuális állapot a 0. pontban)
 
 - Ár ~59 800. Éves mély **55 134** (nov. 21). ATH 126 200 (2025-10-06), −52%. Heti regime BEAR.
 - L/S 2,52 · OI 24h −3,3% · Coinbase-prémium −78 $ · USDT.D risk-off · Nasdaq futures esnek.

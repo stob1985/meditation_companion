@@ -1,0 +1,81 @@
+# ÁLLANDÓ TÉNYEK – setupok, szabályok, adatforrások, infrastruktúra
+
+> Ritkán változik. Ha változik (új setup, új végpont, új routine), itt is frissíteni kell, ugyanabban a commitban.
+> Részletes mérések: `STATE.md` 1. pont. Utolsó átnézés: 2026-12-17.
+
+## 1. Idő és ár
+
+- Magyar idő télen = UTC+1. **Minden időpontnál írd oda, melyik.** A routine UTC-ben fut (`3 * * * *` = magyar idő szerint minden óra :03).
+- Alapár: **OKX BTC-USDT-SWAP** (perp). A felhasználó tőzsdéje és a Binance ára eltérhet (dec. 7.: az S6 T1 a Binance-en teljesült, az OKX-en nem).
+- Napi záró: a motorban OKX 16:00 UTC (17:00 HU), TradingView-n 00:00 UTC (01:00 HU). A 4H gyertyák 00/04/08/12/16/20 UTC-kor zárnak.
+- A watch.py csak **lezárt** gyertyát néz.
+
+## 2. Regime és méret
+
+| Szabály | Érték | Forrás |
+|---|---|---|
+| Regime | heti trend alapján BEAR / nem BEAR (watch.py) | – |
+| Short tiltósáv medvében | belépő **5–12%-kal** a 60 napos mély fölött → nincs short (S5: **0–12%**) | söprés-short 5–12%: −0,69R (n=13); S5 0–5%: +0,15R, 4–6%: −0,50R |
+| Kivétel | S8/S9 (`skip_regime`) | dwell flip/reject a sávban is pozitív |
+| 20W MA | ha az ár >20%-kal alatta → **short FÉL méret** (0,5–1% kockázat) | shortok < −20%: +0,11R vs −20…0%: +0,29R |
+| Max tőkeáttétel | **100 ÷ (2 × napi ATR%)**; több napos tartásnál ≤ 5x | ATR 6,5–10%: 10x mellett 7 napon belül 21–33% likvidáció |
+| Kockázat/trade | számla 1–2% (fél méret: 0,5–1%) | PLAYBOOK |
+| Kezelés | T1-nél 50% zárás + stop break-evenre, T2-nél a maradék. A stop fix | – |
+| Hedge | csak validált lábbal, összkockázat ≤ 2R, ritkán; `hedge_calc.py` | dec. 7. |
+| Esemény-ablak | lejárat/FOMC ± N óra → nincs „tökéletes” belépő (`watch_levels.yaml: events`) | – |
+
+## 3. Validált setupok (a watch.py csak ezekre küld „tökéletes” riasztást)
+
+| Kód | Irány | Trigger (lezárt gyertya) | Stop / cél | Mért él (OKX, medve) | Megjegyzés |
+|---|---|---|---|---|---|
+| **S4** | short | 4H záró < 60 napos mély × 1,0085 | +4% / −4%, −8% | n=11, 8 cél, **+1,2R** | 10 napos szünet két jel között |
+| **S5** | short | 4H záró a 7 napos mély alatt | +3% / −3%, −6% | 60n mély alatt n=19 **+0,89R** · >12% n=21 +0,52R | `regime_band [0,12]`; 24 órás szünet |
+| **S6** | short | visszateszt a letört 7 napos mélyre, majd 4H záró ismét alatta (3 napon belül) | max(csúcs, szint) +1% / 1R, 2R | <5%: n=18 +0,44R · >12%: +0,19R | 5–12% tiltva |
+| **S7** | short | 4H a 7 napos csúcs fölé szúr, majd alatta zár | söprés fölött / 2R | >12%: n=25 **+0,32R** | csak >12% |
+| **S8** | short | napi záró egy dwell-blokk alá billen (flip↓) | blokk túloldala / 2R | n=23 **+0,58R** | regime-szűrő nélkül, 2–3x |
+| **S9** | short | napi gyertya alulról belekap egy dwell-blokkba és alatta zár (reject↓) | ~7% / 2R | n=136 +0,18R | regime-szűrő nélkül, 2–3x |
+| **S10** | short | Hh = a lezárt 1H gyertyák [-54:-6] csúcsa; az utolsó 6 gyertya valamelyike > Hh × 1,001; az utolsó záró < Hh, az előző ≥ Hh × 0,998; csak az első ilyen gyertyán jelez | söprés csúcsa + ATR(1H) / 1R, 2R | >12%: n=28 **+0,18R** (gyenge) | 5x, FÉL méret |
+| **L3** | long | első napi záró az EMA20 fölött (előtte ≥8/10 nap alatta) | 10 napos mély × 0,99 / 2R vagy EMA10-trail | n=13 +0,38R / n=26 +0,34R | 1–2x, a stop ~12% |
+| L4 | long | ≥40% esés, ≥10% felpattanás, majd első visszatérés a mély +3%-áig | ~7,8% | **KÍSÉRLETI**, n=5, +0,8R | 1x, fél méret |
+| S1, S3 | short | régi szint-setupok (62,3k / 65,5k), jelenleg messze vannak | – | söprés-short >12%: +0,18R | – |
+| L2 | long | kitörés + visszateszt | – | **NEM validált** → soha nem „tökéletes” | – |
+
+Kötelező a „tökéletes” jelhez: R:R ≥ 2, nincs ellentétes nyitott pozíció, nincs esemény-ablak, validált setup, regime-sáv rendben. Info (méretet felezhet): OKX L/S, Coinbase-prémium, 20W MA.
+
+## 4. Adatforrások (mi működik a felhőből)
+
+| Forrás | Mire | Állapot / buktató |
+|---|---|---|
+| OKX nyilvános API | gyertyák, OI, L/S, funding, taker, likvidációk | fő forrás, működik |
+| data-api.binance.vision | Binance spot gyertyák | működik |
+| data.binance.vision | Binance futures napi archívum (múltbeli napok) | működik |
+| fapi.binance.com | Binance futures élő | **451, blokkolva** |
+| Bybit, farside.co.uk | – | 403 a felhőből |
+| FlowX `https://app.flowx.trade` (nyilvános, belépés nélkül) | lásd lent | működik |
+| Deribit | opciók, lejáratok | `engine/options.py` |
+| Hyperliquid | smart money kohorsz | `engine/hlwhales.py`, FlowX |
+
+**FlowX végpontok** (`engine/flowx.py`, `flowx_snap.py`, `flowx_deep.py`):
+- `/api/market-data/snapshot`, `/api/market-data/header?exchange=average&symbol=BTCUSDT`, `/api/market-data/venue-volumes?symbol=BTCUSDT`
+- `/api/funding/snapshots?symbol=BTCUSDT`, `/api/funding/history?symbol=BTCUSDT&range=1w`
+- `/api/liq-heatmap/BTCUSDT?format=compact&range={1h|24h|7d}&resolution=900s` (frames)
+- `/api/liquidations/market?interval=86400`, `/exchange?symbol=BTCUSDT&interval=86400`, `/events`, `/series` (series kulcsok: `time`, `buyVolume`, `sellVolume`; events: `ts`, `s`, `e`, `p`, `v`, `side`)
+- `/api/etf-flows?asset=all` (alaponkénti `funds`)
+- `/api/hyperliquid/cohorts/pnl-exceptional/positioning` (az egyetlen ismert érvényes kohorsz), `/api/hyperliquid/market-positioning`
+- `/api/ohlc?symbol=BTCUSDT&interval=…&exchange=…&limit=…&marketType=perp[&before=]`: buy/sellVolume, perp/spot bontás, liqBuy/Sell, whale/mid/retail Buy/Sell (csak Binance, 2026-08-31 óta). **A `cvd`, `cvdPerps`, `cvdSpot` HALMOZOTT** → óránkénti delta = buy − sell.
+- `/api/market-intel/orderbook-heatmap?symbol=BTCUSDT&interval=300&limit=N&end=<unix>&format=columnar`: `columnsData` (time/price/intensity/side; side 0 = bid, 1 = ask), USD ≈ intensity × `intensityScaleUsd`, csak Binance.
+- `/api/proxy`: csak Binance depth limit=1000.
+- Nem működik (paraméter ismeretlen): `order-flow/history`, `footprint/history` (400).
+
+## 5. Infrastruktúra
+
+| Elem | Részlet |
+|---|---|
+| Óránkénti figyelő | routine `trig_01V1CZ4p1Z8BTX73CNbhpA1y`, cron `3 * * * *` UTC, minden futás friss session, `watch.py`, push + e-mail értesítés. Reggel 08:03 HU: Telegram-életjel („✅ Figyelő él”) |
+| Naplózó | `trig_01MDt5RwRjovixUS2imShLDc`, 4 óránként, állandó session `session_01HH1UqLKd8WsnZhmvXB3hta`. `hl_log.py` → `data/hl_smart.csv`, `data/flowx_log.csv`, `flowx_snap.py` → `data/snap/<nap>/<ÓÓPP>.json.gz`, `data/flowx_ohlc_binance_1h.csv`; a hl_log maga commitol. A routine promptja innen nem módosítható |
+| Telegram | @Btcriasztasbot, chat id 1710773583; token csak a környezeti változóban |
+| Kézi futtatás | `python3 watch.py --no-notify` · minta: `WATCH_SAMPLE=S1 python3 watch.py` · visszajátszás: `WATCH_NOW="YYYY-MM-DD HH:MM" python3 watch.py --no-notify` (az idő **UTC**; a L/S, a Coinbase és az elnyelés ilyenkor ÉLŐ érték, nem korabeli) |
+| Teljes elemzés | `python3 elemzes.py` (benne: 4a) FlowX mélyelemzés = `flowx_deep.py`) |
+| Élő szintfigyelő | `python3 tools/level_watch.py` (lásd WF3) |
+| Regressziós teszt | `python3 watch_selftest.py` (~2–3 perc, minden sor OK kell) |
+| Szintek, setupok | `watch_levels.yaml`; a routine mindig a branch legfrissebb állapotát olvassa |

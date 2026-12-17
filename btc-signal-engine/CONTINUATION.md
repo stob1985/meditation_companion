@@ -1,5 +1,8 @@
 # FOLYTATÁS — hogyan viszem tovább egy új ablakban
 
+> **ELAVULT INDÍTÓ (dec. 17.):** az alábbi szöveg 2026 júliusi. Pl. a „tömeg L/S a legmegbízhatóbb” állítás azóta megdőlt.
+> Új ablakban ELEGENDŐ ennyi: *„Olvasd el a btc-signal-engine/CLAUDE.md-t, és aszerint dolgozz.”* (Claude Code-ban a gyökér CLAUDE.md automatikusan betöltődik.)
+
 A **kód és a tudásbázis a GitHub-on van** (nem vész el). Az új Claude-ablak üresen
 indul, de **1 üzenettel képbe hozható**. Csináld ezt:
 

@@ -4,7 +4,7 @@
 > megértse és integrálja ezt a rendszert. Minden, ami a rendszer működéséhez és
 > továbbfejlesztéséhez kell, itt van összefoglalva.
 
-> **Először a STATE.md-t olvasd** (élő állapot: validált eredmények, szabályok, trade-napló, tervek, nyitott teendők).
+> **Először a CLAUDE.md-t olvasd (szabályok, munkafolyamatok), utána a STATE.md-t** (élő állapot: validált eredmények, szabályok, trade-napló, tervek, nyitott teendők).
 
 ## 0. Hol van a projekt
 
