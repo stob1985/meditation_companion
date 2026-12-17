@@ -87,6 +87,7 @@
 | dec. 16. | A likvidációs series/events mezőneveit rosszul olvastam (üres eredmény); a flowx_log nem került commitba | nem volt józansági próba, és nem ellenőriztem a git logot | #5, #11 |
 | dec. 17. | A FlowX `cvdPerps`-t óránkéntinek olvastam, pedig halmozott → rossz számokat közöltem | mezőjelentés ellenőrzése nélkül | #5 |
 | dec. 17. | Pozíciókezelési válaszban a watch.py csak OKX-OI-ból becsült likviditását (±2% 0/7M$, „42k 28M$”) adtam meg, a FlowX minden-tőzsdés hőtérképe helyett (±2% fent 34 / lent 275M$, 42k 343M$). A felhasználónak kellett szólnia | gyors válasz a teljes WF1-adatkör nélkül | #4: likviditási számot CSAK a FlowX-hőtérképből (elemzes.py 2) / flowx_deep 5) közlünk; a watch.py OKX-becslése mellett mindig ott a jelölés „csak OKX-becslés” |
+| dec. 17. | A 18:37-es helyzetképhez az elemzes.py kimenetéből csak a sorok egy részét olvastam be (a FlowX 1–9 blokk: forgalom, funding tőzsdénként, CVD, valós likvidáció, hőtérkép-változás, orderbook-falak, ETF alaponként, profil/VWAP kimaradt), a makrót (Nasdaq/S&P) nem kértem le. A felhasználónak kellett szólnia | gyorsítás sed-sorrészekkel | WF1 Tiltott: csak teljes fájlolvasás; a makró bekerült az elemzes.py 5) blokkjába |
 | folyamatos | Kontextusvesztés a hosszú beszélgetésben; a felhasználónak kellett emlékeztetnie | a szabályok a beszélgetésben éltek, nem a repóban | ez a dokumentumrendszer + WF8 |
 
 ## F) A FELHASZNÁLÓ TRADE-JEINEK TANULSÁGAI (részletek: STATE.md 3. pont)

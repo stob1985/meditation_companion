@@ -201,6 +201,14 @@ def main():
     print(f"   következő New York-i nyitás: {hu:%m-%d %H:%M} HU · Chento szerint 15–30 perc után fordul – MÉRVE NINCS ÉL (2023–26, n=1030), ne kereskedj rá")
     print("   nyitás előtti 1–1,5 óra: nagy szereplők pozicionálnak (Chento)")
     print("   hét napja: Chento szerint a szerda/csütörtök a hét közepi fordulat, a H/P kerülendő – MÉRVE NINCS ÉL (OKX napi 2018–26, n=466; 2025-10 óta a szerda inkább folytat)")
+    try:
+        from engine import macro
+        fu = macro.futures_now() or {}
+        s = " · ".join(f"{k} {v['last']:.1f} ({v['chg24']:+.2f}% 24h)" for k, v in fu.items())
+        print(f"   makró (Chento: Nasdaq/S&P-korreláció, DXY↑ medvés – NEM validált): {s or 'nem jött adat'}"
+              + ("" if "DXY" in fu else " · DXY: nincs adat"))
+    except Exception as e:
+        print(f"   makró: HIBA ({type(e).__name__}) – a Nasdaq/S&P adat nem jött le")
     print()
     print("0b) FLOWX ÚJDONSÁG-ELLENŐRZÉS (új végpont / menüpont a nyilvános oldalakon; 6 óránként frissül)")
     try:

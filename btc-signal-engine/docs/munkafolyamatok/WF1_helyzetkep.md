@@ -39,6 +39,8 @@
 - Belépési javaslat jel nélkül („szerintem innen jó short”).
 - Egy forrás kihagyása szó nélkül; becsült szám valósként.
 - A FlowX `cvd*` mezők óránkénti deltaként olvasása.
+- **Az elemzes.py kimenetéből csak részletet beolvasni** (sed/head sorrész). A kimenetet fájlba írjuk, és a TELJES fájlt olvassuk be. Dec. 17.: a 36–93. sor (FlowX 1–9) kimaradt → hiányos válasz.
+- A watch.py OKX-becslésű likviditását a FlowX-hőtérkép helyett közölni.
 
 ## Kimenet
 TEENDŐ-sor → 2–4 mondat lényeg → „Mi kell a belépőhöz” (setup, trigger, stop, célok) → adattáblázat forrással → nem mért vagy nem elérhető elemek.
