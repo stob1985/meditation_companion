@@ -65,7 +65,11 @@ Kötelező a „tökéletes” jelhez: R:R ≥ 2, nincs ellentétes nyitott poz�
 - `/api/ohlc?symbol=BTCUSDT&interval=…&exchange=…&limit=…&marketType=perp[&before=]`: buy/sellVolume, perp/spot bontás, liqBuy/Sell, whale/mid/retail Buy/Sell (csak Binance, 2026-08-31 óta). **A `cvd`, `cvdPerps`, `cvdSpot` HALMOZOTT** → óránkénti delta = buy − sell.
 - `/api/market-intel/orderbook-heatmap?symbol=BTCUSDT&interval=300&limit=N&end=<unix>&format=columnar`: `columnsData` (time/price/intensity/side; side 0 = bid, 1 = ask), USD ≈ intensity × `intensityScaleUsd`, csak Binance.
 - `/api/proxy`: csak Binance depth limit=1000.
-- Nem működik (paraméter ismeretlen): `order-flow/history`, `footprint/history` (400).
+- `/api/order-flow/history?symbol=BTCUSDT&exchanges=binance,bybit,okx,coinbase,hyperliquid,bitget&from=<unix s>&to=<unix s>`: **legfeljebb 15 perc**, sorozat tőzsdénként és piactípusonként, másodperces vödrök `[t, vétel$, eladás$, db]` (flowx_deep 10).
+- `/api/footprint/history?symbol=BTCUSDT&interval=3600&marketType=perp&exchanges=binance,bybit,okx&step=0.5&end=<unix s, órára kerekítve>&limit=N`: csak `step=0.5` jó; szint `[i, vétel BTC, eladás BTC, vétel$, eladás$]`, ár = i × step; csak néhány óra visszamenőleg (`coverageStart`) (flowx_deep 11).
+- legacy.flowx.trade: ugyanazok + `/api/prices`, `/api/liquidations?symbol=BTCUSDT&limit=&recentLimit=` (perces vödrök).
+- Gazdasági naptár: bejelentkezés kell → nem használjuk.
+- Új funkciók keresése: `python3 tools/flowx_discover.py [--force]`, ismert lista: `docs/flowx_api_ismert.txt`.
 
 ## 5. Infrastruktúra
 
@@ -77,5 +81,6 @@ Kötelező a „tökéletes” jelhez: R:R ≥ 2, nincs ellentétes nyitott poz�
 | Kézi futtatás | `python3 watch.py --no-notify` · minta: `WATCH_SAMPLE=S1 python3 watch.py` · visszajátszás: `WATCH_NOW="YYYY-MM-DD HH:MM" python3 watch.py --no-notify` (az idő **UTC**; a L/S, a Coinbase és az elnyelés ilyenkor ÉLŐ érték, nem korabeli) |
 | Teljes elemzés | `python3 elemzes.py` (benne: 4a) FlowX mélyelemzés = `flowx_deep.py`) |
 | Élő szintfigyelő | `python3 tools/level_watch.py` (lásd WF3) |
+| FlowX-újdonság | `python3 tools/flowx_discover.py` (az elemzes.py 0b) blokkja hívja, 6 órás gyorsítótár) |
 | Regressziós teszt | `python3 watch_selftest.py` (~2–3 perc, minden sor OK kell) |
 | Szintek, setupok | `watch_levels.yaml`; a routine mindig a branch legfrissebb állapotát olvassa |

@@ -1,0 +1,65 @@
+# CHENTO + FLOWX MESTERLISTA – minden, amit Chento tanított vagy a FlowX-ben használ
+
+> **Kötelező minden helyzetképnél (WF1) és minden új tananyagnál (WF6).** Minden sor vagy benne van a kimenetben (`elemzes.py` / `flowx_deep.py`), vagy a „Hol” oszlop megmondja, miért nincs.
+> Új Chento-állítás → új sor (WF6). Új FlowX-funkció → a `tools/flowx_discover.py` jelzi (az `elemzes.py` 0b) blokkja 6 óránként lefuttatja) → vizsgálat → új sor + `docs/flowx_api_ismert.txt`.
+> Státusz: ✅ validált (döntésbe mehet) · ℹ️ info (nincs mérve, csak kontextus) · ❌ lemérve, nincs él · 🔎 tesztelendő · ⛔ nem elérhető.
+
+## 1. Piaci adatok (FlowX és saját források)
+
+| # | Chento / FlowX elem | Hol látjuk | Státusz |
+|---|---|---|---|
+| 1 | Dwell-blokkok és -szintek (idő az áron), flip = long, reject = short | elemzes 1), S8/S9 | ✅ napi short (S8 +0,58R, S9 +0,18R) · ❌ 4H · ❌ long oldal |
+| 2 | Likvidációs hőtérkép, minden tőzsde (18+ tőzsde OI + pozíciótörténet + könyv alapján) | elemzes 2), flowx_deep 5) | ℹ️ HOL reagálhat az ár, nem MERRE (az aszimmetria ❌ mint irány) |
+| 3 | Sávgyűrűk ±2/3/5/8/10% („hol a fal”) | elemzes 2) | ℹ️ 🔎 napló dec. 16-tól |
+| 4 | 24h vs 7 napos hőtérkép-nézet | flowx_deep 12) | ℹ️ |
+| 5 | Hőtérkép 24h változás (épült / elfogyott) | flowx_deep 5) | ℹ️ |
+| 6 | Valós likvidáció vs. ármozgás („4% fel, csak 200M short likv. = gyenge squeeze”) | elemzes 3), flowx_deep 4) | ℹ️ 🔎 |
+| 7 | Likvidációs kaszkád, legnagyobb egyedi likvidációk | flowx_deep 4) | ℹ️ |
+| 8 | CVD spot/perp, összesítve és tőzsdénként („minden tőzsde lefelé nyom”, „OKX és Binance együtt mozog”) | flowx_deep 3) (óra/4h/24h), 10) (15 perc) | ❌ előrejelzőként (|t|<1,4) · ℹ️ leírásra |
+| 9 | Pénzáramlás méretosztályonként (bálna / közép / kisbefektető) | flowx_deep 3) (Binance), flowx_snap (felület) | ❌ előrejelzőként · ℹ️ |
+| 10 | Order feed / nagy agresszív tételek („43M$ vevő a Binance-en”) | flowx_deep 10) (15 perc, 1 mp-es tételek, tőzsdénként) | ℹ️ (dec. 17-től) |
+| 11 | Elnyelés és volumen a kulcsszinten (footprint) | flowx_deep 11) (Binance+Bybit+OKX perp, 1H árszintenként) + elnyelés-detektor | ℹ️ 🔎 (dec. 17-től; csak néhány óra visszamenőleg) |
+| 12 | Orderbook-falak | flowx_deep 6) | ℹ️ |
+| 13 | Funding tőzsdénként (spot vs futures különbség) | flowx_deep 2) | ℹ️ |
+| 14 | Tőzsdeminőség: OI/forgalom < 20% → B-book / wash | flowx_deep 1) (forgalom-megoszlás) | ℹ️ részben (tőzsdénkénti OI nincs a nyilvános végpontokban) |
+| 15 | ETF-áramlás (alaponként is) | flowx_deep 7), watch.py info-sor | ✅ 5 nap < −1 Mrd$ → +10 nap −6,7% (trendfüggő) |
+| 16 | Hyperliquid smart money (pnl-exceptional) | flowx_deep 8), hl_log napló | ℹ️ 🔎 validálás ~2027 jan. közepe |
+| 17 | Volumenprofil (POC/VAH/VAL), VWAP, előző nap/hét H/L | flowx_deep 9) | ℹ️ |
+| 18 | Gazdasági naptár (FlowX menüpont) | ⛔ bejelentkezés kell → az eseményeket kézzel vesszük fel (`watch_levels.yaml: events`) | ⛔ |
+| 19 | Legacy felület (legacy.flowx.trade) | ugyanazok a végpontok (+ /api/prices, /api/liquidations) | ℹ️ |
+
+## 2. Időzítés és makró
+
+| # | Állítás | Hol | Státusz |
+|---|---|---|---|
+| 20 | NY-nyitás: 15/30 perc után fordul | elemzes 5) | ❌ (n=1030) |
+| 21 | Hét napja: szerda/csütörtök fordulónap, K–Sze–Cs a legtisztább, H/P kerülendő (dec. 17.) | elemzes 5), `tools/bt_napok.py` | ❌ (n=466: 50%; 2025-10 óta a szerda 33%-ban fordul, inkább folytat; a hatékonyság H–P 0,42–0,46, egyforma) |
+| 22 | Nasdaq/S&P-vel erős a korreláció; a DXY emelkedése medvés | `engine/macro.py` (Yahoo) | 🔎 nincs mérve; dec. 14–15-én nem jött be |
+| 23 | FOMC / lejárat körül nincs belépő | watch.py esemény-ablak | ✅ szabály |
+
+## 3. Kockázat, kezelés, gondolkodás
+
+| # | Elv | Nálunk | Státusz |
+|---|---|---|---|
+| 24 | Kockázat → stop → tőkeáttétel; a pozíció bírja a napi mozgás 2×-ét | max = 100 ÷ (2 × napi ATR%) | ✅ |
+| 25 | A stophoz nem nyúlunk; a profitot részletekben veszi ki | T1 50% + BE, T2 | ✅ szabály |
+| 26 | Domináns pozíció + kisebb hedge-létra, BE-stoppal | `hedge_calc.py`, csak validált lábbal | ✅ szabály (ritkán) |
+| 27 | Hedge-belépőhöz nem kell megerősítés, egyszerű (nem hedge) pozícióhoz kell (dec. 17.) | nálunk minden belépő megerősített (lezárt gyertya) | ℹ️ összhangban |
+| 28 | Ha az ár sokáig megy a szintig → több likviditás épül → nagyobb a nyomás → fél kockázat (dec. 17.) | – | 🔎 tesztelendő („lassú odaérés → áttörés”) |
+| 29 | Megerősített áttörés: többnyire a 2. visszateszt után (dec. 17.) | S6 = 1. visszateszt | 🔎 |
+| 30 | Kulcsszint fölött záró (elfogadás) kell a longhoz (dec. 17.: 44,2–44,3k) | L3 = EMA20 fölötti napi záró | ℹ️ |
+| 31 | Három számla: 2–3% „elveszíthető”, 5–10% aktív/intraday, a többi swing 1–3x-os tőkeáttétellel; a nyereség a fő számlára megy (dec. 17.) | gondolkodásmód → PLAYBOOK | ℹ️ a felhasználó döntése |
+| 32 | A mélypont folyamat; a mély közelében hedge-elt long, hogy ne maradjon ki | L4 kísérleti; medvében a long-belépőknek nincs mért éle | 🔎 |
+| 33 | A sáv közepe no-trade | részben a regime-szűrő | 🔎 |
+| 34 | Követés hiánya egy elutasító gyertya után = elnyelés | – | 🔎 |
+| 35 | Szűk sáv → nagy kitörés, ellene ne | – | 🔎 |
+| 36 | Egy setupot ne egy hívás alapján ítélj meg, hanem elég adat és backteszt alapján (dec. 17.) | ez a módszerünk (WF4) | ✅ |
+| 37 | Bosszú-kereskedés: ha „muszáj” érzés van → ki | CLAUDE.md: jel nélkül nincs belépés | ✅ szabály |
+| 38 | Kockázatkezelés > minden („ha ezt tudod, már nyereséges vagy”) | fix kockázat/trade | ✅ |
+
+## 4. Teendő minden helyzetképnél (WF1 3. lépés)
+
+- [ ] Az `elemzes.py` lefutott, és a 0b) FlowX-újdonság sor rendben van (vagy az új elemet megvizsgáltam).
+- [ ] Az 1–19. sor adatai benne vannak a válaszban (vagy jelölve, mi hiányzik).
+- [ ] A 20–23. sor: van-e esemény vagy NY-nyitás a következő órákban (és hogy ezek ❌ / ✅).
+- [ ] A 🔎-sorokhoz megfigyelés (pl. elnyelés a footprintben a kulcsszinten) → csak „info / NEM validált” címkével.

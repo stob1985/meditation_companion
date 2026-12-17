@@ -183,10 +183,11 @@ def main():
         print(f"   CHoCH↑-hoz 4H záró kell {fmt(d.h[lastH])} fölött (utolsó swing-csúcs)")
     print()
 
-    print("4c) CHENTO SZINTJEI (stream, dec. 7. – az ő diszkrecionális szintjei, NEM validált)")
-    print("   lent: 45k (likviditás-söprés → magasabb mély 4H-n), 40,7k (ha elvész: „sötét tél”, 30-as szint)")
-    print("   fent: 50k kulcsszint · 52,4k (stop a short-hedge-nek) · 53k (a legnagyobb rés 57k-ig; ott 30–35% a mélytől)")
-    print("   módszere: tartott szintek az 5 perces charton + likviditás; hedge kulcsszinten, stop break-evenre")
+    print("4c) CHENTO SZINTJEI ÉS POZÍCIÓI (stream, az ő diszkrecionális szintjei, NEM validált – info)")
+    print("   dec. 17. (szerda): kulcsszint 44,2–44,3k – long csak elfogadás (záró) fölötte + elnyelés/volumen esetén · hedge-long limit 42,9k (Coinbase-en teljesült, utána BE-zárást javasolt)")
+    print("   lent: 43k („zóna”), 40,7k a következő, ha nem fordul gyorsan · 30,8k „a végső kulcsszint” · max pain forgatókönyve felfelé: 57k")
+    print("   pozíciói: fő long 41,6–41,8k · fő short-hedge 50,6k · nézete: hosszabb, kínzó oldalazás a sávban, mielőtt fordul")
+    print("   dec. 7.: lent 45k / 40,7k, fent 50k / 52,4k / 53k · módszere: dwell-szintek + likviditás; hedge kulcsszinten, stop break-evenre")
     print()
 
     print("5) IDŐZÍTÉS")
@@ -199,7 +200,18 @@ def main():
     hu = op.astimezone(ZoneInfo("Europe/Budapest"))
     print(f"   következő New York-i nyitás: {hu:%m-%d %H:%M} HU · Chento szerint 15–30 perc után fordul – MÉRVE NINCS ÉL (2023–26, n=1030), ne kereskedj rá")
     print("   nyitás előtti 1–1,5 óra: nagy szereplők pozicionálnak (Chento)")
+    print("   hét napja: Chento szerint a szerda/csütörtök a hét közepi fordulat, a H/P kerülendő – MÉRVE NINCS ÉL (OKX napi 2018–26, n=466; 2025-10 óta a szerda inkább folytat)")
     print()
+    print("0b) FLOWX ÚJDONSÁG-ELLENŐRZÉS (új végpont / menüpont a nyilvános oldalakon; 6 óránként frissül)")
+    try:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools"))
+        import flowx_discover
+        flowx_discover.main()
+    except Exception as e:
+        print("   hiba:", str(e)[:150])
+    print("   Chento/FlowX-lista: docs/CHENTO_FLOWX.md – minden elem a fenti blokkokban van, vagy ott jelölve, miért nincs")
+    print()
+
     print("6) VALIDÁLT SETUPOK (watch.py) – ezekre van Telegram-riasztás")
     os.environ["WATCH_NO_NOTIFY"] = "1"
     import io, contextlib

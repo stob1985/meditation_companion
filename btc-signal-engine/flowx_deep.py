@@ -10,6 +10,11 @@
 7) ETF alaponként (IBIT, FBTC, GBTC …) az utolsó napokban
 8) Hyperliquid: smart money (pnl-exceptional) és minden tárca
 9) Volumenprofil (7 nap, 1H): POC / VAH / VAL; napi VWAP; előző nap / hét csúcs-mély
+10) Order-flow az utolsó 15 percben tőzsdénként (ki nyomja most: Binance / OKX / Bybit / Coinbase / Hyperliquid / Bitget,
+    spot vs perp) + a legnagyobb 1 másodperces agresszív vételek/eladások (Chento: „43M$ vevő lépett be a Binance-en”)
+11) Footprint (Binance+Bybit+OKX perp, 1H, árszintenként vétel/eladás): POC, delta, hol volt a legtöbb eladás/vétel
+    (Chento: „a kulcsszinten elnyelést és volument akarok látni”) – csak az utolsó néhány óra érhető el
+12) Likvidációs hőtérkép 24h vs 7 nap nézet ±5/8/10% (Chento mindkettőt nézi)
 FONTOS (mérve, STATE.md): a pénzáramlás / CVD önmagában NEM jelez előre (dec. 16.). Ezek leíró adatok:
 megmutatják, mi történik és hol vannak a szintek – a belépőt a validált setupok adják.
 """
@@ -164,11 +169,63 @@ def profile():
     print(f"   napi VWAP {K(vw)} (az ár {'fölötte' if px > vw else 'alatta'}) · tegnap csúcs/mély {K(yd.high.max())}/{K(yd.low.min())} · 7 nap csúcs/mély {K(hi)}/{K(lo)}")
 
 
+def orderflow15():
+    import requests
+    now = int(time.time()) // 60 * 60
+    j = requests.get(f"{fx.B}/api/order-flow/history?symbol=BTCUSDT&exchanges=binance,bybit,okx,coinbase,hyperliquid,bitget&from={now - 900}&to={now}",
+                     timeout=30, headers={"User-Agent": "Mozilla/5.0"}).json()
+    rows, big = [], []
+    for s in j["series"]:
+        b = s["buckets"]
+        if not b:
+            continue
+        bu, se = sum(x[1] for x in b), sum(x[2] for x in b)
+        rows.append((s["exchange"], s["marketType"], bu, se))
+        big += [(x[1], "VÉTEL", s["exchange"], s["marketType"], x[0]) for x in b] + [(x[2], "ELADÁS", s["exchange"], s["marketType"], x[0]) for x in b]
+    tb, ts = sum(r[2] for r in rows), sum(r[3] for r in rows)
+    print(f"   15 perc ({time.strftime('%H:%M', time.gmtime(now - 900 + 3600))}–{time.strftime('%H:%M', time.gmtime(now + 3600))} HU), agresszív vétel/eladás: összesen {tb / 1e6:.0f}/{ts / 1e6:.0f}M$ → nettó {M(tb - ts)}")
+    print("   " + " · ".join(f"{e} {m} {M(b - s)}" for e, m, b, s in sorted(rows, key=lambda r: -(r[2] + r[3]))[:8]))
+    big.sort(reverse=True)
+    print("   legnagyobb 1 mp-es tételek: " + " · ".join(f"{v / 1e6:.1f}M$ {k} {e} {m} {time.strftime('%H:%M:%S', time.gmtime(t + 3600))}" for v, k, e, m, t in big[:5]))
+
+
+def footprint():
+    import requests
+    h = int(time.time()) // 3600 * 3600
+    j = requests.get(f"{fx.B}/api/footprint/history?symbol=BTCUSDT&interval=3600&marketType=perp&exchanges=binance,bybit,okx&step=0.5&end={h}&limit=4",
+                     timeout=30, headers={"User-Agent": "Mozilla/5.0"}).json()
+    st = j["step"]
+    for b in j["bars"][-4:]:
+        L = pd.DataFrame(b["levels"], columns=["i", "bq", "sq", "bu", "su"]); L["p"] = (L.i * st // 50) * 50
+        G = L.groupby("p")[["bu", "su"]].sum(); G["v"] = G.bu + G.su; G["d"] = G.bu - G.su
+        poc = G.v.idxmax(); hs, hb = G.su.idxmax(), G.bu.idxmax()
+        print(f"   {time.strftime('%H:%M', time.gmtime(b['time'] + 3600))} HU{' (folyamatban)' if b.get('partial') else ''}: sáv {K(G.index.min())}–{K(G.index.max() + 50)} · POC {K(poc)} · delta {M(G.d.sum())}"
+              f" · legtöbb eladás {K(hs)} ({G.su[hs] / 1e6:.0f}M$) · legtöbb vétel {K(hb)} ({G.bu[hb] / 1e6:.0f}M$)")
+    print(f"   (elérhető: {time.strftime('%m-%d %H:%M', time.gmtime(j['coverageStart'] + 3600))} HU-tól; elnyelés-gyanú = nagy eladás a mélynél, de a következő óra nem megy lejjebb – NEM validált)")
+
+
+def heat7d():
+    out = []
+    for rg in ("24h", "7d"):
+        j = fx._j(f"/api/liq-heatmap/BTCUSDT?format=compact&range={rg}&resolution=900s", 120)
+        px, fr = float(j["latestPrice"]), j["frames"][-1]
+        cells = []
+        for p in (5, 8, 10):
+            u = sum(b["estLiqUsd"] for b in fr["buckets"] if b["side"] == "short" and px < b["priceBucket"] <= px * (1 + p / 100))
+            d = sum(b["estLiqUsd"] for b in fr["buckets"] if b["side"] == "long" and px * (1 - p / 100) <= b["priceBucket"] < px)
+            cells.append(f"±{p}% fent {u / 1e6:.0f} / lent {d / 1e6:.0f}M$")
+        out.append(f"   {rg:>3} nézet: " + " · ".join(cells))
+    print("\n".join(out))
+    print("   (mindkét nézet a hőtérkép LEGUTOLSÓ keretéből számol; ha egyformák, a FlowX most ugyanazt adja – a felület 7 napos nézete másképp is összesíthet, ezt nem tudtam ellenőrizni)")
+
+
 def main():
     print(f"=== FLOWX MÉLYELEMZÉS · {time.strftime('%Y-%m-%d %H:%M', time.localtime())} ===")
     for t, f in (("1) ÁR, FORGALOM, KI VEZET", header), ("2) FUNDING TŐZSDÉNKÉNT", funding), ("3) CVD – AGRESSZÍV VÉTEL/ELADÁS (leíró, nincs előrejelző éle)", cvd),
                  ("4) VALÓS LIKVIDÁCIÓK", liqs), ("5) LIKVIDÁCIÓS HŐTÉRKÉP + 24 ÓRÁS VÁLTOZÁS", heatmap), ("6) ORDERBOOK-FALAK (Binance)", orderbook),
-                 ("7) ETF ALAPONKÉNT", etf), ("8) HYPERLIQUID", hl), ("9) VOLUMENPROFIL / VWAP / SZINTEK", profile)):
+                 ("7) ETF ALAPONKÉNT", etf), ("8) HYPERLIQUID", hl), ("9) VOLUMENPROFIL / VWAP / SZINTEK", profile),
+                 ("10) ORDER-FLOW AZ UTOLSÓ 15 PERCBEN (ki nyomja most)", orderflow15), ("11) FOOTPRINT – ÁRSZINTENKÉNTI VÉTEL/ELADÁS (1H)", footprint),
+                 ("12) LIKVIDÁCIÓ 24h vs 7 NAP NÉZET (Chento)", heat7d)):
         sec(t); safe(f)
 
 

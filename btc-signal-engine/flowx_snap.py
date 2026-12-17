@@ -87,6 +87,37 @@ def main():
         out["liq_heatmap_24h_first"] = dict(h24, frames=h24["frames"][:1])
     except Exception as e:
         out["errors"]["liq_heatmap_24h_first"] = str(e)[:200]
+    # dec. 17.: footprint (utolsó 4 lezárt 1H, Binance+Bybit+OKX perp, 50$-os sávokba összevonva) és
+    # order-flow (utolsó 15 perc, percenként, tőzsdénként) – a FlowX ezekből csak néhány órát ad visszamenőleg → előre naplózzuk
+    try:
+        import requests
+        UA = {"User-Agent": "Mozilla/5.0"}
+        h = int(time.time()) // 3600 * 3600
+        fp = requests.get(f"{fx.B}/api/footprint/history?symbol=BTCUSDT&interval=3600&marketType=perp&exchanges=binance,bybit,okx&step=0.5&end={h}&limit=4",
+                          timeout=40, headers=UA).json()
+        bars = []
+        for b in fp["bars"]:
+            agg = {}
+            for i, bq, sq, bu, su in b["levels"]:
+                k = int(i * fp["step"] // 50 * 50); a = agg.setdefault(k, [0.0, 0.0]); a[0] += bu; a[1] += su
+            bars.append({"time": b["time"], "partial": b.get("partial"), "levels50": [[k, round(v[0]), round(v[1])] for k, v in sorted(agg.items())]})
+        out["footprint_1h"] = {"step_agg": 50, "coverageStart": fp.get("coverageStart"), "bars": bars}
+    except Exception as e:
+        out["errors"]["footprint_1h"] = str(e)[:200]
+    try:
+        m = int(time.time()) // 60 * 60
+        of = requests.get(f"{fx.B}/api/order-flow/history?symbol=BTCUSDT&exchanges=binance,bybit,okx,coinbase,hyperliquid,bitget&from={m - 900}&to={m}",
+                          timeout=40, headers=UA).json()
+        ser = []
+        for s in of["series"]:
+            pm = {}
+            for t, bu, su, n in s["buckets"]:
+                a = pm.setdefault(t // 60 * 60, [0.0, 0.0, 0, 0.0]); a[0] += bu; a[1] += su; a[2] += n; a[3] = max(a[3], bu, su)
+            ser.append({"exchange": s["exchange"], "marketType": s["marketType"], "coverage": s["coverage"],
+                        "per_min": [[t, round(v[0]), round(v[1]), v[2], round(v[3])] for t, v in sorted(pm.items())]})
+        out["order_flow_15m"] = {"from": m - 900, "to": m, "cols": ["t", "vetel$", "eladas$", "db", "max_1mp$"], "series": ser}
+    except Exception as e:
+        out["errors"]["order_flow_15m"] = str(e)[:200]
     # pénzáramlás (bálna / közepes / kisbefektető) a FlowX felületéről – 24h és 4h
     try:
         r = subprocess.run(["node", os.path.join(HERE, "tools", "flowx_moneyflow.js")],

@@ -12,7 +12,8 @@
 - Élő trigger: **S10** – Hh = 46 150 (OKX, dec. 15. 12:00 UTC-s 1H gyertya). Söprés: > 46 196; belépő: 1H záró vissza 46 150 alá (az előző záró ≥ 46 058). Hh kb. 19:00 UTC-kor (20:00 HU) gördül ~45 977-re, ha nincs új csúcs. Info (nem mért): 4H záró > 46 150 = CHoCH↑.
 - Kontextus (dec. 17. 12:53 HU, info): ETF 5 nap −1 059M$ (validált medvés sáv), funding mind a 10 tőzsdén pozitív, smart money −299M$ short, ±2%: fent 629M$ / lent 101M$ likviditás, eladási falak 46 000–46 390.
 - Futó figyelő: `s10_watch.py` (scratchpad; utódja `tools/level_watch.py`), dec. 17. 11:58 UTC-től max 2 óra. Óránkénti Telegram-routine él.
-- **Döntésre vár (felhasználó):** „LIMIT SHORT előkészítés” riasztás (TAPASZTALATOK D3).
+- **Döntés (dec. 17.):** a „LIMIT SHORT előkészítés” riasztás NEM kell, marad csak az S10.
+- Dec. 17.: a FlowX footprint és order-flow beépítve (flowx_deep 10–12, flowx_snap naplózza); új-funkció kereső: tools/flowx_discover.py (elemzes 0b); mesterlista: docs/CHENTO_FLOWX.md.
 - Nyitott munkák: TAPASZTALATOK D) lista.
 
 ## 1. Mit validáltunk (ami működik és ami NEM)
@@ -57,6 +58,7 @@
 | **S5 (7 napos mély letörése) finomabb bontásban** (OKX 4H 2021-12 → 2026-12, medve; dec. 17.) | 60n mély alatt: n=19, 63% 2R, **+0,89R** · 0–5%: n=13, 38% 2R, **+0,15R** · 4–6%: n=6, **−0,50R** · 5–12%: n=19, −0,47R · >12%: n=21, +0,52R | A korábbi „<5%: +0,60R” szinte teljesen a 60n mély alatti esetekből jött → **S5 regime-sáv: 0–12% tiltva** (dec. 16-i vesztes trade után) |
 | **NY-nyitás fade, 30 perces változat (Chento, dec. 14.: „30 perc után vakon az ellenkezője”)** (Binance 5m, 2023–2026, 1030 nap) | fade 60p: 52%, +1,8 bp (t 0,88) · 2h: 50% · zárásig: 50%, −4,7 bp · 2026, nagy nyitómozgás: zárásig fade −32 bp, 46% (n=134) | **NINCS él** (érmefeldobás; 2026-ban inkább folytatódik) |
 | **Dwell flip/reject (Chento fő szabálya)** (OKX napi 2018–2026, 200 napos dwell, stop a blokk túloldalán, 2R) | **flip↓ short n=23 +0,58R** (medve +0,90, bika +0,40) · **reject↓ short n=136 +0,18R** (5–12%-os medve-sávban +0,44R) · flip↑ long +0,10R · reject↑ long −0,10R · 4H mind ~0 | ✅ **S8 (flip↓), S9 (reject↓)** a watcherben, regime-szűrő nélkül |
+| **Hét napja (Chento, dec. 17.: szerda = hét közepi fordulat, K–Sze–Cs a legtisztább, H/P kerülendő)** (OKX napi UTC, 2018-01 → 2026-12-16, n=466/nap; `tools/bt_napok.py`) | a nap iránya ellentétes az előző 2 napéval: H 51% · K 57% · **Sze 50%** · Cs 52% · P 48% · Szo 49% · V 55%; medvében Sze 46%; **2025-10 óta Sze 33%** (n=64). Sze+Cs vs H+K: 50% (medve 47%), fade −0,18%/hét, t −0,75. Hatékonyság (|C−O|/sáv) H–P 0,42–0,46, hétvége 0,36–0,42 | **NINCS él** – az állítás nem igazolható, a szerda inkább folytat |
 | Hálaadás (8 év) | 3/8 év ≥2× range, mind esés (−6…−9%); 2022–25: mindkét nap a szokásosnál nyugodtabb | nem konzisztens |
 
 ## 2. Szabályok (a hibákból)

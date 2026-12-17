@@ -33,6 +33,9 @@
 | Követés hiánya egy elutasító gyertya után = elnyelés | Chento, dec. 14. | backteszt kell |
 | Nasdaq/S&P emelkedése alatt a BTC nem esik tovább | dec. 14–15-én NEM jött be (n=1) | Yahoo-adattal mérhető |
 | Szűk sáv → nagy kitörés, ellene ne | Chento | backteszt kell |
+| Order-flow 15 perc + nagy tételek, footprint (elnyelés a szinten) | Chento: „elnyelést és volument akarok látni” | dec. 17-től látjuk; a footprint csak pár órára visszamenőleg → előre naplózni kell |
+| Lassú odaérés a szinthez → áttörés valószínűbb, fél kockázat | Chento, dec. 17. | mérhető OKX 1H-n |
+| Megerősített áttörés = 2. visszateszt | Chento, dec. 17. | mérhető (S6-variáns) |
 
 ## C) SIKERTELEN (lemérve, NINCS él → nem használjuk döntésre)
 
@@ -54,16 +57,19 @@
 | FlowX pénzáramlás méretosztályonként + CVD | |t| < 1,4 minden kombinációban |
 | Dwell 4H-n | ~0 él |
 | Cipher B / WaveTrend pontok, pénzáramlás | 0 él |
+| Hét napja (Chento, dec. 17.: szerda = fordulat, H/P kerülendő) | OKX napi 2018–26: a szerda 50%-ban fordul (n=466), Sze+Cs vs H+K 50%, fade −0,18% (t −0,75); 2025-10 óta a szerda 33% (inkább folytat); a hatékonyság H–P 0,42–0,46 |
 
 ## D) TESZTELENDŐ (sorrend = prioritás)
 
 1. **Stop a legközelebbi nagy likvidációs csomó MÖGÉ** a fix % helyett (dec. 16: a 44 109-es S5-stop közvetlenül a 44,0k-s, 195M$-os short-csomó alatt volt → kiütötte). Adat: proxy-likviditás (engine/liquidity.py) a múltra, FlowX-napló előre.
 2. **Runner / trailing stop** S4/S5/S6-ra (R:R 1:4 felé; most minden fix 2R).
-3. **„LIMIT SHORT előkészítés” riasztás** (a 2 napos csúcson előre, >12%-os sávban: +0,21R, n=44 vs S10 +0,16R, n=33; az 5–12%-os sávban mindkettő negatív). A különbség kicsi → **a felhasználó döntésére vár** (dec. 16-án felajánlva).
+3. ~~„LIMIT SHORT előkészítés” riasztás~~ **dec. 17.: a felhasználó döntése – NEM kell, marad csak az S10.** (a 2 napos csúcson előre, >12%-os sávban: +0,21R, n=44 vs S10 +0,16R, n=33; az 5–12%-os sávban mindkettő negatív). A különbség kicsi → **a felhasználó döntésére vár** (dec. 16-án felajánlva).
 4. Smart money + FlowX-napló validálás (~2027 jan. közepe).
 5. Likviditás-gyűrűk a hőtérkép-naplóból.
 6. Sáv közepe, követés hiánya, szűk sáv kitörése, Nasdaq-kapcsolat (B pont).
-7. FlowX `order-flow/history`, `footprint/history` paraméterei.
+7. ~~FlowX `order-flow/history`, `footprint/history` paraméterei~~ → kész (dec. 17.), flowx_deep 10–11.
+8. Lassú odaérés → áttörés; 2. visszateszt mint megerősítés (Chento, dec. 17.).
+9. Footprint/order-flow naplózása a flowx_snap-ba (csak néhány óra érhető el visszamenőleg).
 
 ## E) SAJÁT HIBÁIM → SZABÁLY (hibanapló)
 

@@ -22,6 +22,11 @@
    - Hyperliquid smart money
    - L/S, Coinbase-prémium (info)
    - esemény-ablak (lejárat, FOMC, CPI)
+   - order-flow az utolsó 15 percben tőzsdénként + nagy tételek (flowx_deep 10)
+   - footprint: elnyelés/volumen a kulcsszinteken (flowx_deep 11)
+   - hőtérkép 24h vs 7 nap (flowx_deep 12)
+   - Chento legutóbbi szintjei és pozíciói (elemzes 4c, info)
+3b. **Menj végig a `docs/CHENTO_FLOWX.md` mesterlistán** (4. pont ellenőrzőlista). Ha a 0b) sor új FlowX-elemet jelez: vizsgáld meg (WF6), és ha hasznos, építsd be még ebben a munkamenetben.
 4. Vesd össze: a validált setup mit mond (döntés), a kontextus mit mond (info). Ha ellentmondanak, a setup dönt, az ellentmondást megemlíted.
 5. Írd meg a választ a KOMMUNIKACIO.md szerint.
 6. Ha új, tartós tény derült ki (pl. szintváltozás, új esemény): STATE.md 0. pont + commit.
@@ -41,6 +46,7 @@ TEENDŐ-sor → 2–4 mondat lényeg → „Mi kell a belépőhöz” (setup, tr
 ## Ellenőrzőlista
 - [ ] A watch.py és az elemzes.py ebben a válaszban futott (nem egy korábbi kimenet).
 - [ ] A kötelező adatlista minden eleme szerepel, vagy jelölve, hogy hiányzik.
+- [ ] A CHENTO_FLOWX mesterlista ellenőrizve; a FlowX-újdonság sor rendben (vagy az új elem megvizsgálva).
 - [ ] A regime-sáv és a 20W MA hatása a méretre ki van írva.
 - [ ] Validált és info szét van választva.
 - [ ] Időpontok: magyar idő, és ahol kell, UTC is.

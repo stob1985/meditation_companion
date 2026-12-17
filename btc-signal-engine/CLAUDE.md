@@ -16,7 +16,7 @@ A felhasználó BTC-kereskedését **mért (backtesztelt) él alapján** támoga
 ## 2. Kötelező indulás (minden új munkamenetben, és ha a kontextus tömörült)
 
 1. `git fetch -q origin claude/blissful-meitner-1u3fp && git merge --no-edit -q FETCH_HEAD` (a naplózó 4 óránként pusholja az adatot).
-2. Olvasd el: ezt a fájlt → `docs/KOMMUNIKACIO.md` → `docs/ALLANDO.md` → `STATE.md` 0. pont (AKTUÁLIS) és 3. pont (trade-napló) → `docs/TAPASZTALATOK.md`.
+2. Olvasd el: ezt a fájlt → `docs/KOMMUNIKACIO.md` → `docs/ALLANDO.md` → `docs/CHENTO_FLOWX.md` → `STATE.md` 0. pont (AKTUÁLIS) és 3. pont (trade-napló) → `docs/TAPASZTALATOK.md`.
 3. A kéréshez tartozó munkafolyamat (lásd 4. pont). Abban vannak a lépések és az ellenőrzőlista.
 4. Ha nem tudod, van-e a felhasználónak nyitott pozíciója: **kérdezd meg** (látni nem tudom), vagy jelöld feltételesként a választ.
 
@@ -25,7 +25,7 @@ A felhasználó BTC-kereskedését **mért (backtesztelt) él alapján** támoga
 1. **Minden válasz első sora: `TEENDŐ: semmi / SHORT / LONG`.** Ha nem jött Telegram-jel (és élőben sincs RIASZTÁS), a teendő: **semmi**. Jel nélkül nincs belépési tanács, „innen shortolhatsz” sem.
 2. **Csak adat.** Minden szám forrással és idővel (UTC és magyar idő). Mért élnél: n, átlagos R, időszak. A nem mért dolgot így jelöld: „NEM validált / info”.
 3. **Validált és nem validált nem keveredik.** Döntést csak validált setup ad (S4–S10, L3; az L4 kísérleti). A likviditás, a pénzáramlás, a CVD, az L/S, a Coinbase-prémium, a smart money és az SMC csak kontextus.
-4. **Teljes adatkör.** Helyzetképnél MINDEN forrást lekérsz (lásd `WF1` lista: watch.py, elemzes.py + FlowX mélyelemzés). Ha egy forrás nem jött le, kiírod, melyik.
+4. **Teljes adatkör, magától, szólás nélkül.** Helyzetképnél MINDEN forrást lekérsz (`WF1`: watch.py + elemzes.py + FlowX-mélyelemzés), és végigmész a **`docs/CHENTO_FLOWX.md` mesterlistán** (mindaz, amit Chento tanított vagy a FlowX-ben használ). Az `elemzes.py` 0b) blokkja automatikusan keresi az új FlowX-funkciókat. Ha talál egyet: megvizsgálod, és ha hasznos a döntéshez, beépíted (WF6). Ha egy forrás nem jött le, kiírod, melyik.
 5. **Mezőjelentés ellenőrzése.** Új vagy ritkán használt API-mezőnél előbb nézd meg, mit jelent (halmozott vagy óránkénti, USD vagy BTC, melyik tőzsde), és végezz egy józansági próbát (nem nulla, nagyságrend rendben van). Dec. 17.: a FlowX `cvd*` halmozott, ezt óránkéntinek olvastam, és rossz számot közöltem.
 6. **Kézi futtatás mindig `python3 watch.py --no-notify`.** Telegramra csak a routine küld.
 7. **Riasztás csak „tökéletes” setupra**, egy jel egy üzenet (duplikáció-szűrő). Pozíciókezelési üzenet nincs (`position: null`).

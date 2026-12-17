@@ -1,0 +1,39 @@
+# Ismert FlowX-elemek (tools/flowx_discover.py ezzel veti össze). Új elem felvétele után írd mellé, mire jó és hol használjuk.
+# Felderítve: 2026-12-17. "*" a végén = előtag.
+/api/market-data/snapshot        # flowx_snap, flowx_deep 1)
+/api/market-data/header          # flowx_deep 1)
+/api/market-data/venue-volumes   # flowx_deep 1)
+/api/funding/snapshots           # flowx_deep 2)
+/api/funding/history             # flowx_deep 2)
+/api/ohlc                        # CVD, méretosztályok, likv. (flowx_deep 3), napló
+/api/liquidations                # legacy: perces likvidációs vödrök (buyVol/sellVol/count) – info
+/api/liquidations/*              # market / exchange / events / series – flowx_deep 4)
+/api/liq-heatmap                 # flowx_deep 5) és 12), elemzes 2)
+/api/liq-heatmap/*
+/api/market-intel/orderbook-heatmap  # flowx_deep 6)
+/api/etf-flows                   # flowx_deep 7), etf-jel (validált)
+/api/hyperliquid/*               # flowx_deep 8), hl_log
+/api/proxy                       # Binance depth limit=1000
+/api/order-flow/history          # flowx_deep 10) – max 15 perc, másodperces vödrök [t, vétel$, eladás$, db]
+/api/footprint/history           # flowx_deep 11) – step=0.5 (index×step = ár), szint: [i, vétel BTC, eladás BTC, vétel$, eladás$]
+/api/markets                     # piaci katalógus (szimbólumok) – nem kell
+/api/prices                      # legacy: tőzsdénkénti ár – nem kell (OKX az alap)
+nav:my-terminal
+nav:market-data                  # aliasok: market-maker-intel, etf-flows
+nav:liquidations
+nav:economic-calendar            # BEJELENTKEZÉS kell → nem használjuk; események kézzel a watch_levels.yaml-ban
+nav:affiliate-program
+nav:settings
+# dec. 17. vizsgálva – nem használható nyilvánosan / nem releváns:
+nav:account
+nav:admin-affiliates
+nav:admin-analytics
+nav:admin-test-data
+nav:changelog                    # a terminált tölti be, külön változásnapló nincs
+nav:desktop-terminal
+nav:mobile-terminal
+nav:legacy-launch                # legacy.flowx.trade (Chento használja): ugyanazok a végpontok + /api/prices, /api/liquidations
+nav:performance                  # 404
+nav:top-traders                  # 404 („Whales” → Hyperliquid, már bent van)
+nav:privacy
+nav:terms

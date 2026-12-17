@@ -80,6 +80,22 @@ Dec. 11.: 20W MA 72 692, az ár −35% → shortnál fél méret. (50W 73 045 ·
 | **Stop vs. profit** | „A stopot hagyom ütni – a rossz az rossz. A profitot viselkedés alapján részletekben veszem ki.” | ✅ nálunk: T1-nél 50% + stop break-evenre, T2-nél a maradék |
 | **Elveszíthető pénz** | „Csak olyan pénzzel kereskedj, amit nyugodtan elveszíthetsz – különben a stressz rossz döntésekhez vezet” | ✅ kockázat/trade a számla 0,5–2%-a |
 
+### Dec. 17-i stream (szerda) – új tanulságok
+| Elv | Chento | Nálunk |
+|---|---|---|
+| **Három számla** | 2–3% „elveszíthető” (hetente feltölti), 5–10% aktív/intraday („challenge”), a többi a fő swing-számla 1–3x-os tőkeáttétellel, DCA-val és hedge-dzsel. A kis számla nyereségét hetente átteszi a főbe. Spotot nem tart, 99%-ban stablecoinban van | ℹ️ gondolkodásmód, nem mérhető; a felhasználó döntése. Nálunk: fix kockázat/trade, a validált jelek a fő döntés |
+| **Hét napja** | „A szerda a hét közepi fordulat, K–Sze–Cs a legtisztább, a hétfőt (hírek) és a pénteket kerüld” | ❌ **lemérve, nincs él** (OKX napi 2018–26): a szerda 50%-ban fordul az előző 2 naphoz képest (n=466), medvében 46%, **2025-10 óta 33%** (inkább folytat); a Sze+Cs a H+K ellen 50%, fade −0,18% (t −0,75). A napi hatékonyság H–P 0,42–0,46, egyforma. `tools/bt_napok.py` |
+| **Kulcsszint elfogadása** | 44,2–44,3k: „long csak, ha fölötte elfogadás van, és elnyelést meg volument látok a szinten” | ℹ️ a footprint (árszintenkénti vétel/eladás) mostantól a flowx_deep 11) blokkjában van; a szabály nincs mérve |
+| **Likviditás ±5/8/10%, 24h és 7 nap** | „−5%-nál 1,2 Mrd, +5%-nál csak 649M → lent sokkal több; 8%-nál egyforma” → a tömeg agresszíven longol | ℹ️ flowx_deep 12) (24h és 7 nap); az aszimmetria iránynak ❌ |
+| **Minden tőzsde nyom** | „Spot CVD aggregált: minden tőzsde lefelé nyom” · „OKX elad – az OKX és a Binance együtt mozog, ha eladnak, a pincében szedjük fel” | ❌ előrejelzőként (CVD |t|<1,4); ℹ️ leírásra: flowx_deep 3) és 10) (15 perc, tőzsdénként, nagy tételek) |
+| **Hedge vs egyszerű pozíció** | „Hedge-belépőhöz nem kell megerősítés, egyszerű pozícióhoz kell” · „Ha sokáig tart odaérni a szintig, több likviditás épül → egyszerű pozíciónál fél kockázat” | 🔎 „lassú odaérés → áttörés” tesztelendő (TAPASZTALATOK D8) |
+| **Megerősített áttörés** | „Többnyire a 2. visszateszt után” | 🔎 tesztelendő (az S6 az 1. visszateszt) |
+| **Nasdaq/S&P, dollár** | „Erősen korrelál, ha a NAS és az S&P esik, a BTC követi”; erős dollár = medvés. Ma: Nasdaq +1,5%, a BTC mégis a mélyhez nyomott | 🔎 nincs mérve; n=1 ellenpélda ma is |
+| **Szintjei (dec. 17.)** | Long-limit 42,9k (hedge, Coinbase-en teljesült, utána „menj ki break-evenen” – túl lassan ért oda, nem jött zöld volumen); 40,7k a következő; 30,8k „végső kulcsszint”; max pain felfelé 57k; nézete: hosszú, kínzó oldalazás a sávban | ℹ️ elemzes 4c) |
+| **Konzisztencia** | „Egy setupot nem egy hívás alapján ítélsz meg, hanem elég adat és backteszt után” | ✅ ez a módszerünk (WF4) |
+| **Bosszú-kereskedés** | „Ha úgy érzed, muszáj → azonnal ki” | ✅ szabály: jel nélkül nincs belépés |
+| **FlowX** | 18+ tőzsde OI-ja, pozíciótörténete és könyve → hőtérkép · a legacy.flowx.trade-et is használja | ℹ️ a legacy ugyanazokat a végpontokat adja; a footprint és az order-flow nyilvánosan elérhető (dec. 17-től bent van); a gazdasági naptár bejelentkezést kér (⛔) |
+
 ## 2. Eszközök – mit néznek ők, és mit mond az adat
 
 | Eszköz | Profi használat | Mért eredmény | Szerep |
