@@ -247,12 +247,13 @@ def main():
         M.append((state != against, f"elnyelés-detektor: {state} (nem ellene)" if state != against
                   else f"elnyelés-detektor: {state} – ELLENE"))
         dist = (entry / low60 - 1) * 100   # a belépési ár távolsága a 60 napos mélytől
-        mr = bear and 5 <= dist <= 12 and not st.get("skip_regime")
+        rb = st.get("regime_band", [5, 12])   # medvében ebben a sávban (a 60n mélytől, %) a short tilos
+        mr = bear and rb[0] <= dist <= rb[1] and not st.get("skip_regime")
         if side == "short" and st.get("skip_regime"):
             M.append((True, f"regime-szűrő nem vonatkozik erre a setupra (a mérés szerint az 5–12%-os sávban is pozitív); belépő {dist:.1f}%"))
         elif side == "short":
             M.append((not mr, f"regime: a belépő {dist:.1f}%-kal a 60n mély fölött"
-                      + (" – medvében itt 77% előbb +5% (ELLENE)" if mr else "")))
+                      + (f" – medvében a {rb[0]}–{rb[1]}%-os sáv ELLENE (mérve)" if mr else "")))
         else:
             M.append((True, f"regime: {'medve' if bear else 'nem medve'}, a belépő {dist:.1f}%-kal a 60n mély fölött"))
         perfect = all(o for o, _ in K) and all(o for o, _ in M)

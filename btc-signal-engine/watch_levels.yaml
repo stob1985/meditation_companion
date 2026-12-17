@@ -25,10 +25,11 @@ setups:
     stop: 63300           # a 62,5k-s csomó (31M$) fölött
     targets: [59000, 57500]
   S5:
-    stats: "30 eset, 53% érte el a 2R-t (+0,60R átlag), medve 2021–2026"
+    stats: "medve 2021–2026: a 60n mély ALATT n=19, 63% 2R, +0,89R · >12% fölött n=21, +0,52R · 0–5%: n=13, 62% stop, +0,15R · 5–12%: −0,47R"
     side: short
-    desc: "sáv-letörés: 4H záró a 7 napos mély alatt (medve; a regime-szűrő az 5–12%-os sávot tiltja)"
+    desc: "sáv-letörés: 4H záró a 7 napos mély alatt (medve; csak a 60n mély alatt vagy >12%-kal fölötte)"
     type: break_lo7_4h
+    regime_band: [0, 12]   # dec. 17.: a 0–5%-os sáv gyenge (+0,15R, n=13; 4–6%: −0,50R, n=6) → a dec. 16-i 42 824-es S5 (5,0%) stoppal zárt
     stop_pct: 3           # backtest (OKX 4H 2021-11–2026-12, medve): <5% a 60n mély fölött n=30 → 53% 2R, +0,60R;
     target_pcts: [3, 6]   #   >12%: n=21, +0,52R;  5–12%: n=19, −0,47R (ezt a checklist regime-pontja kiszűri)
   S6:
