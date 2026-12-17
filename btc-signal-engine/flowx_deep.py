@@ -62,9 +62,11 @@ def ohlc(ex, iv=3600, n=24, mt="perp"):
 
 def cvd():
     a = ohlc("average", 3600, 25).iloc[:-1]   # csak lezárt órák
+    # FIGYELEM: a cvd/cvdPerps/cvdSpot mező HALMOZOTT (a lekérés elejétől) → óránkénti delta = vétel − eladás
+    ap, asp = a.buyVolumePerp - a.sellVolumePerp, a.buyVolumeSpot - a.sellVolumeSpot
     print("   összesített (minden tőzsde):  " + " · ".join(
-        f"{h}h perp {M(a.cvdPerps.tail(h).sum())} / spot {M(a.cvdSpot.tail(h).sum())} (ár {(a.close.iloc[-1] / a.open.iloc[-h] - 1) * 100:+.1f}%)" for h in (1, 4, 12, 24)))
-    for ex in ("Binance", "Bybit", "OKX", "Coinbase"):
+        f"{h}h perp {M(ap.tail(h).sum())} / spot {M(asp.tail(h).sum())} (ár {(a.close.iloc[-1] / a.open.iloc[-h] - 1) * 100:+.1f}%)" for h in (1, 4, 12, 24)))
+    for ex in ("Binance", "Bybit", "OKX", "Bitget", "Hyperliquid", "Coinbase"):
         try:
             d = ohlc(ex, 3600, 25).iloc[:-1]
             p = (d.buyVolumePerp - d.sellVolumePerp); s = (d.buyVolumeSpot - d.sellVolumeSpot)
