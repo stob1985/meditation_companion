@@ -68,15 +68,16 @@ def run(need_choch, gap=0.022, stop_pct=0.017):
 
 
 GAP = float(sys.argv[1]) if len(sys.argv) > 1 else 0.022
+STOP = float(sys.argv[2]) if len(sys.argv) > 2 else 0.017
 print(f'limit-távolság: +{GAP * 100:.1f}%')
 for nc in (True, False):
-    t = run(nc, gap=GAP)
+    t = run(nc, gap=GAP, stop_pct=STOP)
     print(f"\n=== {'A: + CHoCH↑ 24 órán belül' if nc else 'B: CHoCH-feltétel nélkül'} · medve, >12%, 24h ≥ +3% · n={len(t)} helyzet ({t.t.min():%Y-%m} → {t.t.max():%Y-%m}) ===")
     if t.empty: continue
     f = t[t.fill]
     print(f"  a +{GAP * 100:.1f}%-os limit teljesült: {len(f)}/{len(t)} ({len(f) / len(t) * 100:.0f}%)")
     if len(f):
-        print(f"  LIMIT SHORT (+{GAP * 100:.1f}%, stop +1,7%): átlag {f.rL.mean():+.2f}R · stop {(f.rL <= -1).mean() * 100:.0f}% · T1 elérve {(f.rL >= 0.5).mean() * 100:.0f}% · T2 {(f.rL >= 1.5).mean() * 100:.0f}%")
+        print(f"  LIMIT SHORT (+{GAP * 100:.1f}%, stop +{STOP * 100:.1f}%): átlag {f.rL.mean():+.2f}R · stop {(f.rL <= -1).mean() * 100:.0f}% · T1 elérve {(f.rL >= 0.5).mean() * 100:.0f}% · T2 {(f.rL >= 1.5).mean() * 100:.0f}%")
     print(f"  AZONNALI SHORT (viszonyítás): átlag {t.rM.mean():+.2f}R · stop {(t.rM <= -1).mean() * 100:.0f}%")
     print(f"  3 napos max. felfelé kitérés: medián {t.mfe3.median() * 100:+.1f}% · ≥+2,2%: {(t.mfe3 >= 0.022).mean() * 100:.0f}% · ≥+4%: {(t.mfe3 >= 0.04).mean() * 100:.0f}%")
     for _, r in t.tail(8).iterrows():
