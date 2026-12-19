@@ -91,6 +91,7 @@ Dec. 11.: 20W MA 72 692, az ár −35% → shortnál fél méret. (50W 73 045 ·
 | **Hedge vs egyszerű pozíció** | „Hedge-belépőhöz nem kell megerősítés, egyszerű pozícióhoz kell” · „Ha sokáig tart odaérni a szintig, több likviditás épül → egyszerű pozíciónál fél kockázat” | 🔎 „lassú odaérés → áttörés” tesztelendő (TAPASZTALATOK D8) |
 | **Megerősített áttörés** | „Többnyire a 2. visszateszt után” | 🔎 tesztelendő (az S6 az 1. visszateszt) |
 | **Nasdaq/S&P, dollár** | „Erősen korrelál, ha a NAS és az S&P esik, a BTC követi”; erős dollár = medvés. Ma: Nasdaq +1,5%, a BTC mégis a mélyhez nyomott | 🔎 nincs mérve; n=1 ellenpélda ma is |
+| **Dec. 19. (a felhasználó közlése)** | Short 47,8k (stop, cél, hedge-e: nem ismert). Lemérve analóg helyzetekben (medve, >12%, 24h ≥ +3%, limit +1,8%-kal az ár fölött, stop +1,7%): CHoCH↑ után n=30, +0,17R, 47% stop; CHoCH nélkül n=95, +0,05R → **gyenge, nem validált**. |
 | **Szintjei (dec. 17.)** | Long-limit 42,9k (hedge, Coinbase-en teljesült, utána „menj ki break-evenen” – túl lassan ért oda, nem jött zöld volumen); 40,7k a következő; 30,8k „végső kulcsszint”; max pain felfelé 57k; nézete: hosszú, kínzó oldalazás a sávban | ℹ️ elemzes 4c) |
 | **Konzisztencia** | „Egy setupot nem egy hívás alapján ítélsz meg, hanem elég adat és backteszt után” | ✅ ez a módszerünk (WF4) |
 | **Bosszú-kereskedés** | „Ha úgy érzed, muszáj → azonnal ki” | ✅ szabály: jel nélkül nincs belépés |
