@@ -6,14 +6,18 @@
 
 ## 0. AKTUÁLIS (minden munkamenet végén frissíteni – WF8)
 
-**Frissítve: 2026-12-17 14:15 HU (13:15 UTC)**
-- Ár ~45 547 (OKX perp, 14:00 HU). Regime: BEAR; a 60 napos mély 40 787 → +11,7% (a short-tiltósáv 42 826–45 681; a felső határ 45 681).
-- A felhasználó pozíciója: **nincs** (a dec. 16-i S5 short stoppal zárult, 44 109).
-- Élő trigger: **S10** – Hh = 46 150 (OKX, dec. 15. 12:00 UTC-s 1H gyertya). Söprés: > 46 196; belépő: 1H záró vissza 46 150 alá (az előző záró ≥ 46 058). Hh kb. 19:00 UTC-kor (20:00 HU) gördül ~45 977-re, ha nincs új csúcs. Info (nem mért): 4H záró > 46 150 = CHoCH↑.
-- Kontextus (dec. 17. 12:53 HU, info): ETF 5 nap −1 059M$ (validált medvés sáv), funding mind a 10 tőzsdén pozitív, smart money −299M$ short, ±2%: fent 629M$ / lent 101M$ likviditás, eladási falak 46 000–46 390.
-- Futó figyelő: `s10_watch.py` (scratchpad; utódja `tools/level_watch.py`), dec. 17. 11:58 UTC-től max 2 óra. Óránkénti Telegram-routine él.
+**Frissítve: 2026-12-19 07:50 HU (06:50 UTC)**
+- Ár ~47 040 (OKX perp). Regime: BEAR; a 60 napos mély 40 787 (dec. 5., 2027-02-03-ig a 60 napban) → +15,3%. Short-tiltósáv 42 826–45 682 (5–12%).
+- A felhasználó pozíciója: **nincs** (a dec. 17-i S10 jelre nem lépett be; a jel papíron +0,5R).
+- **Élő trigger-szintek (OKX, lezárt gyertya, a watch.py számolja):**
+  - S10: dec. 19. 09:00 HU-tól Hh = 47 273 (dec. 19. 01:00 UTC-s 1H, kb. dec. 21. 01:00 UTC-ig a 48 órás ablakban). Söprés > 47 320 (6 órán belül), majd első 1H záró < 47 273, előző záró ≥ 47 178. Stop: 6 órás csúcs + 1H ATR. FÉL méret, ≤5x.
+  - S7: 7n csúcs 48 734 (dec. 20. 04:00 UTC-ig, utána 48 630). Előző 4H záró ≥ csúcs×0,995 (~48 490), majd 4H csúcs fölé szúr és alatta zár. Stop: 3 db 4H csúcs ×1,005.
+  - L3 (long): napi záró (01:00 HU) az EMA20 (~49 570, napi) fölött; 10/10 nap alatta volt. Stop ~42 086 (11n mély ×0,99), 1–2x.
+  - S4: 4H záró < 41 134 (60n mély +0,85%). S5: csak a 60n mély (40 787) alatt (a 7n mély 42 466 a tiltósávban van). S6: letörés után.
+  - L4 (KÍSÉRLETI): az első érintés ≤ 42 011 (mély +3%) → limit-long, stop 38 748. A zónát dec. 6. óta nem érintette.
+  - S8/S9: a legközelebbi napi dwell-blokk 59 432–60 986 → messze.
+- Óránkénti Telegram-routine él. Következő esemény-ablak: Deribit negyedéves lejárat dec. 25. 08:00 UTC ±3 óra.
 - **Döntés (dec. 17.):** a „LIMIT SHORT előkészítés” riasztás NEM kell, marad csak az S10.
-- Dec. 17.: a FlowX footprint és order-flow beépítve (flowx_deep 10–12, flowx_snap naplózza); új-funkció kereső: tools/flowx_discover.py (elemzes 0b); mesterlista: docs/CHENTO_FLOWX.md.
 - Nyitott munkák: TAPASZTALATOK D) lista.
 
 ## 1. Mit validáltunk (ami működik és ami NEM)
