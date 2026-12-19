@@ -45,6 +45,7 @@
 | SWING réteg | −5,2…−7,8% |
 | Liquidity gravity A | anti-jel (23–24%) |
 | Limit-belépő „kicsivel a likvidációs csomó alá” (dec. 19., `tools/bt_liq_limit.py`, PROXY-térkép, OKX 4H 2020-05–2026-12; a legerősebb live csomó 1–6%-ra, stop csomó ± ATR, T1 1R + BE, T2 2R) | SHORT medve >12%: +0,13 / +0,14 / +0,13R (n=91–97, eltolás 0,2 / 0,5 / 1%) → stabil, de gyenge, nem jobb az S10-nél (+0,18R) és az S7-nél (+0,32R); medve 5–12%: −0,13 / −0,12 / +0,07R. LONG medve: −0,03 / +0,17 / +0,10R → az eltolástól függ (instabil), 0–5%: −0,10 / +0,13 / −0,26R. Összesen short −0,05…+0,04R, long +0,05…+0,13R. A FlowX-hőtérképnek csak ~17 napos előzménye van, valódi FlowX-szel nem mérhető. **Nem validált → Telegram-jel nincs.** |
+| Limit short +2,2%-kal az ár fölött (a felhasználó 48,1k-s ötlete, dec. 19., `tools/bt_short_analog.py`; OKX 4H 2021–2026, medve, >12%, 24h ≥ +3%, stop +1,7%) | +CHoCH↑ 24 órán belül: n=51, a limit 51%-ban teljesült, akkor +0,13R, 50% stop · CHoCH-feltétel nélkül: n=153, 54% teljesült, +0,14R, 45% stop. Azonnali short ugyanott: −0,08 / −0,14R. Ilyen helyzetben 3 napon belül az ár 71%-ban +2,2%-ot, 43–46%-ban +4%-ot is emelkedett. **Gyenge → nem validált.** |
 | Likviditás-aszimmetria mint irány („fent több → oda megy”) | 38% fel vs 51% alapráta |
 | Tömeg L/S (OKX) mint kapu | újramérve gyenge, instabil → csak info / fél méret |
 | Coinbase-prémium | nem monoton, a félidők ellentmondanak |
