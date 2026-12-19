@@ -9,7 +9,7 @@
 | # | Chento / FlowX elem | Hol látjuk | Státusz |
 |---|---|---|---|
 | 1 | Dwell-blokkok és -szintek (idő az áron), flip = long, reject = short | elemzes 1), S8/S9 | ✅ napi short (S8 +0,58R, S9 +0,18R) · ❌ 4H · ❌ long oldal |
-| 2 | Likvidációs hőtérkép, minden tőzsde (18+ tőzsde OI + pozíciótörténet + könyv alapján) | elemzes 2), flowx_deep 5) | ℹ️ HOL reagálhat az ár, nem MERRE (az aszimmetria ❌ mint irány) |
+| 2 | Likvidációs hőtérkép, minden tőzsde (18+ tőzsde OI + pozíciótörténet + könyv alapján) | elemzes 2), flowx_deep 5) – a TELJES tartomány is (dec. 19.; a nyilvános API ~±25%-ot ad, 5x a legkisebb modellezett tőkeáttétel) | ℹ️ HOL reagálhat az ár, nem MERRE (az aszimmetria ❌ mint irány) |
 | 3 | Sávgyűrűk ±2/3/5/8/10% („hol a fal”) | elemzes 2) | ℹ️ 🔎 napló dec. 16-tól |
 | 4 | 24h vs 7 napos hőtérkép-nézet | flowx_deep 12) | ℹ️ |
 | 5 | Hőtérkép 24h változás (épült / elfogyott) | flowx_deep 5) | ℹ️ |
