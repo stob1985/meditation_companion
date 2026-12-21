@@ -15,15 +15,16 @@ events:                  # esemény-ablak: ±window_h órán belül nincs "tök�
 lookback_bars: 6         # ennyi lezárt 1H gyertyán belül kell a zónaérintésnek lennie
 
 setups:
-  S1:
-    stats: "söprés-short >12%-kal a 60n mély fölött: 28 eset, +0,18R (gyenge)"
-    side: short
-    desc: "söprés a 62,5k-s short-csomóba (62 300+), 1H záró vissza 62 000 alá"
-    type: reject_down     # érintés (high >= touch), majd első záró < close_below
-    touch: 62300
-    close_below: 62000    # >12%-kal a 60n mély fölött → a regime-szűrő engedi (alatta a shortok 85%-a stopot kapott)
-    stop: 63300           # a 62,5k-s csomó (31M$) fölött
-    targets: [59000, 57500]
+  # ↓ S1 KIKAPCSOLVA (dec. 21., a felhasználó kérése: a régi szinteket töröljük; statikus szint 61,7–65,5k, messze, gyenge/nem validált)
+  # S1:
+  #   stats: "söprés-short >12%-kal a 60n mély fölött: 28 eset, +0,18R (gyenge)"
+  #   side: short
+  #   desc: "söprés a 62,5k-s short-csomóba (62 300+), 1H záró vissza 62 000 alá"
+  #   type: reject_down     # érintés (high >= touch), majd első záró < close_below
+  #   touch: 62300
+  #   close_below: 62000    # >12%-kal a 60n mély fölött → a regime-szűrő engedi (alatta a shortok 85%-a stopot kapott)
+  #   stop: 63300           # a 62,5k-s csomó (31M$) fölött
+  #   targets: [59000, 57500]
   S5:
     stats: "medve 2021–2026: a 60n mély ALATT n=19, 63% 2R, +0,89R · >12% fölött n=21, +0,52R · 0–5%: n=13, 62% stop, +0,15R · 5–12%: −0,47R"
     side: short
@@ -73,15 +74,16 @@ setups:
     above_low_pct: 0.85
     stop_pct: 4           # backtest (OKX 4H 2021-11–2026-12, medve, n=11): stop +4% / cél −8% → 8 cél, 3 stop
     target_pcts: [4, 8]   # T1 −4% (50% zárás + BE), T2 −8%
-  S3:
-    stats: "söprés-short >12%-kal a 60n mély fölött: 28 eset, +0,18R (gyenge)"
-    side: short
-    desc: "nagy short-zóna 65 500–66 800 (OI 65,5–66,5k ~113M$, motor 66 696, 5 tőzsde 66 836), elutasítás"
-    type: reject_down
-    touch: 65500
-    close_below: 65500
-    stop: 67700           # a motor short-zónájának teteje (67 613) fölött
-    targets: [62000, 59000]
+  # ↓ S3 KIKAPCSOLVA (dec. 21., a felhasználó kérése: a régi szinteket töröljük; statikus szint 61,7–65,5k, messze, gyenge/nem validált)
+  # S3:
+  #   stats: "söprés-short >12%-kal a 60n mély fölött: 28 eset, +0,18R (gyenge)"
+  #   side: short
+  #   desc: "nagy short-zóna 65 500–66 800 (OI 65,5–66,5k ~113M$, motor 66 696, 5 tőzsde 66 836), elutasítás"
+  #   type: reject_down
+  #   touch: 65500
+  #   close_below: 65500
+  #   stop: 67700           # a motor short-zónájának teteje (67 613) fölött
+  #   targets: [62000, 59000]
   # L1:
   #   stats: "külön nem validált (szint-belépő)"
   #   side: long
@@ -106,16 +108,17 @@ setups:
     experimental: true
     leverage: "1x, FÉL méret (kísérleti; a stop ~7,8%)"
     stats: "KÍSÉRLETI, n=5 (2017–2022): 3× 2R, 2× stop, +0,8R átlag. Ide illik az FTX (2022) és a 2018. dec. visszateszt is"
-  L2:
-    stats: "NEM validált"
-    side: long
-    desc: "kitörés 61 700 fölé + visszateszt (NEM validált, fél méret)"
-    type: breakout_retest
-    level: 61700
-    retest_low: 61600
-    stop: 60800
-    targets: [64500, 66700]
-    validated: false      # kitörés-belépőt nem teszteltünk → soha nem lehet "tökéletes"
+  # ↓ L2 KIKAPCSOLVA (dec. 21., a felhasználó kérése: a régi szinteket töröljük; statikus szint 61,7–65,5k, messze, gyenge/nem validált)
+  # L2:
+  #   stats: "NEM validált"
+  #   side: long
+  #   desc: "kitörés 61 700 fölé + visszateszt (NEM validált, fél méret)"
+  #   type: breakout_retest
+  #   level: 61700
+  #   retest_low: 61600
+  #   stop: 60800
+  #   targets: [64500, 66700]
+  #   validated: false      # kitörés-belépőt nem teszteltünk → soha nem lehet "tökéletes"
 
 position: null           # a felhasználó kérése (nov. 27.): CSAK ideális belépőre jöjjön riasztás,
                          # pozíciókezelési üzenet (kiszállás/stop/T1) nem. Nyitott pozíció esetén is null marad.
