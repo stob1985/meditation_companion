@@ -6,3 +6,4 @@ venv/
 .DS_Store
 *.log
 data/okx_4h_hist.csv
+data/tg_offset.txt
