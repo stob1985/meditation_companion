@@ -232,6 +232,11 @@ def main():
                         else f"nyitott {pos['side'].upper()} mellett kísérleti setup nem lehet hedge-láb")))
         ev = [n for t, w, n in events if abs((now - t.tz_localize("UTC")).total_seconds()) <= w * 3600]
         K.append((not ev, "nincs esemény-ablak" if not ev else f"esemény-ablak: {', '.join(ev)}"))
+        # dec. 21.: a felhasználó döntése – Telegram CSAK A-szintű setupra (S4, S5, S8: mért átlag ≥ +0,5R).
+        # A B/C-szintű árfeltétel a kézi futásban látszik („NEM tökéletes: …-szintű”), de push nem megy.
+        tier = str(st.get("tier", "A"))
+        K.append((tier == "A", "A-szintű setup (mért átlag ≥ +0,5R)" if tier == "A"
+                  else f"{tier}-szintű setup – Telegram kikapcsolva (dec. 21.: csak A-szint)"))
         if st.get("experimental"):
             K.append((True, "🧪 KÍSÉRLETI setup (kis minta) – fél méret, 1x"))
         else:

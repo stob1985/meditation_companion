@@ -26,6 +26,8 @@
 
 ## 3. Validált setupok (a watch.py csak ezekre küld „tökéletes” riasztást)
 
+> **Dec. 21.: Telegram csak A-szintre** – A: S4, S5, S8 (mért átlag ≥ +0,5R) · B: S7, L3 (+0,3–0,4R) · C: S6, S9, S10, L4 (≤ +0,2R vagy kísérleti). A szint a `watch_levels.yaml` `tier` mezőjében van.
+
 | Kód | Irány | Trigger (lezárt gyertya) | Stop / cél | Mért él (OKX, medve) | Megjegyzés |
 |---|---|---|---|---|---|
 | **S4** | short | 4H záró < 60 napos mély × 1,0085 | +4% / −4%, −8% | n=11, 8 cél, **+1,2R** | 10 napos szünet két jel között |

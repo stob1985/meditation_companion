@@ -26,6 +26,7 @@ setups:
   #   stop: 63300           # a 62,5k-s csomó (31M$) fölött
   #   targets: [59000, 57500]
   S5:
+    tier: A             # dec. 21.: Telegram CSAK A-szintre (a felhasználó döntése; A = mért átlag ≥ +0,5R)
     stats: "medve 2021–2026: a 60n mély ALATT n=19, 63% 2R, +0,89R · >12% fölött n=21, +0,52R · 0–5%: n=13, 62% stop, +0,15R · 5–12%: −0,47R"
     side: short
     desc: "sáv-letörés: 4H záró a 7 napos mély alatt (medve; csak a 60n mély alatt vagy >12%-kal fölötte)"
@@ -34,6 +35,7 @@ setups:
     stop_pct: 3           # backtest (OKX 4H 2021-11–2026-12, medve): <5% a 60n mély fölött n=30 → 53% 2R, +0,60R;
     target_pcts: [3, 6]   #   >12%: n=21, +0,52R;  5–12%: n=19, −0,47R (ezt a checklist regime-pontja kiszűri)
   S6:
+    tier: C             # dec. 21.: Telegram CSAK A-szintre (a felhasználó döntése; A = mért átlag ≥ +0,5R)
     stats: "medve 2021–2026: <5%-kal a 60n mély fölött 18 eset +0,44R · >12%-nál 16 eset +0,19R (gyengébb) · 5–12% kiszűrve"
     side: short
     desc: "visszateszt-short: a letört 7 napos mélyig visszamegy, majd 4H záró ismét alatta (3 napon belül)"
@@ -42,11 +44,13 @@ setups:
     targets: [54000, 52500]   # csak a MINTA-hoz; élesben 1R / 2R
     # backtest (OKX 4H 2021-11–2026-12, medve): <5% n=18 +0,44R · 5–12% −0,31R (regime-szűrő tiltja) · >12% +0,19R
   S7:
+    tier: B             # dec. 21.: Telegram CSAK A-szintre (a felhasználó döntése; A = mért átlag ≥ +0,5R)
     side: short
     desc: "csúcs-söprés short: 4H a 7 napos csúcs fölé szúr, majd alatta zár (csak >12%-kal a 60n mély fölött)"
     type: sweep_hi7_4h
     stats: "OKX 4H 2021–2026, medve, >12%-kal a 60n mély fölött: 25 eset, +0,32R (2R-cél); 5–12%-nál −0,62R → kiszűrve"
   S8:
+    tier: A             # dec. 21.: Telegram CSAK A-szintre (a felhasználó döntése; A = mért átlag ≥ +0,5R)
     side: short
     desc: "dwell flip↓ (Chento): a napi záró egy dwell-blokk alá billen"
     type: dwell_flip_dn_1d
@@ -54,6 +58,7 @@ setups:
     leverage: "2–3x (a stop ~6–7%)"
     stats: "OKX napi 2018–2026: 23 eset, 52% érte el a 2R-t, +0,58R átlag (medve +0,90R, bika +0,40R)"
   S9:
+    tier: C             # dec. 21.: Telegram CSAK A-szintre (a felhasználó döntése; A = mért átlag ≥ +0,5R)
     side: short
     desc: "dwell reject↓ (Chento): a napi gyertya alulról belekap egy dwell-blokkba és alatta zár"
     type: dwell_reject_dn_1d
@@ -61,12 +66,14 @@ setups:
     leverage: "2–3x (a stop ~7%)"
     stats: "OKX napi 2018–2026: 136 eset, +0,18R átlag (gyenge, de nagy minta; bika +0,27R, medve +0,06R)"
   S10:
+    tier: C             # dec. 21.: Telegram CSAK A-szintre (a felhasználó döntése; A = mért átlag ≥ +0,5R)
     side: short
     desc: "2 napos csúcs söprése, majd 1H záró vissza alá (csak >12%-kal a 60n mély fölött)"
     type: sweep_hi2d_1h
     leverage: "5x, FÉL méret (gyenge él)"
     stats: "OKX 1H 2024-11–2026-11, medve: >12%-nál 28 eset, +0,18R (GYENGE); 5–12%-nál −0,69R → kiszűrve"
   S4:
+    tier: A             # dec. 21.: Telegram CSAK A-szintre (a felhasználó döntése; A = mért átlag ≥ +0,5R)
     stats: "11 esetből 8 cél, 3 stop (+1,2R átlag), medve 2021–2026"
     side: short
     desc: "letörés a 60 napos mélynél: 4H záró a mély +0,85% alatt (medve-regime)"
@@ -96,12 +103,14 @@ setups:
   #   targets: [58800, 60650]
   # ↑ L1 KIKAPCSOLVA (dec. 3.): az ár a zóna ALÁ esett; egy felfelé áttörés hamis long-jelet adna
   L3:
+    tier: B             # dec. 21.: Telegram CSAK A-szintre (a felhasználó döntése; A = mért átlag ≥ +0,5R)
     side: long
     desc: "felpattanás-long medvében: első napi záró az EMA20 fölött (előtte ≥8/10 nap alatta)"
     type: ema20_reclaim_1d
     leverage: "1–2x (a stop ~12%-ra van!)"
     stats: "OKX napi 2018–2026, medve: fix 2R n=13, 46% nyerő, +0,38R; EMA10-trail n=26, +0,34R (sok kis veszteség, néhány nagy nyerő: +39%, +29%, +15%)"
   L4:
+    tier: C             # dec. 21.: Telegram CSAK A-szintre (a felhasználó döntése; A = mért átlag ≥ +0,5R)
     side: long
     desc: "kapitulációs visszateszt-long: ≥40% esés után ≥10% felpattanás, majd első visszatérés a mély +3%-áig"
     type: capit_retest
