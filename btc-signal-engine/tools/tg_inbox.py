@@ -15,6 +15,7 @@ import requests
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OFF = os.path.join(HERE, "data", "tg_offset.txt")
+MEDIA = os.environ.get("TG_MEDIA_DIR", os.path.join(HERE, "data", "tg_media"))   # gitignore-olt
 TOK = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 CID = os.environ.get("TELEGRAM_CHAT_ID", "")
 API = f"https://api.telegram.org/bot{TOK}"
@@ -41,6 +42,16 @@ def poll(timeout=25):
         if str(m.get("chat", {}).get("id")) != str(CID):
             continue                                  # idegen chat → eldobjuk
         txt = m.get("text") or m.get("caption") or ("[kép]" if m.get("photo") else "[nem szöveges üzenet]")
+        if m.get("photo") or (m.get("document") or {}).get("mime_type", "").startswith("image/"):
+            fid = m["photo"][-1]["file_id"] if m.get("photo") else m["document"]["file_id"]
+            try:   # a képet letöltjük, hogy a munkamenet megnézhesse (az URL-ben a token van → nem írjuk ki)
+                fp = requests.get(f"{API}/getFile", params={"file_id": fid}, timeout=20).json()["result"]["file_path"]
+                os.makedirs(MEDIA, exist_ok=True)
+                dst = os.path.join(MEDIA, f"tg_{u['update_id']}{os.path.splitext(fp)[1] or '.jpg'}")
+                open(dst, "wb").write(requests.get(f"https://api.telegram.org/file/bot{TOK}/{fp}", timeout=60).content)
+                txt += f" [KÉP mentve: {dst}]"
+            except Exception as e:
+                txt += f" [kép letöltési hiba: {type(e).__name__}]"
         t = time.strftime("%m-%d %H:%M", time.gmtime(m.get("date", time.time()) + 3600))
         out.append(f"TELEGRAM ÜZENET ({t} HU): {txt}")
     return out

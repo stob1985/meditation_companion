@@ -7,3 +7,4 @@ venv/
 *.log
 data/okx_4h_hist.csv
 data/tg_offset.txt
+data/tg_media/
