@@ -6,18 +6,12 @@
 
 ## 0. AKTUÁLIS (minden munkamenet végén frissíteni – WF8)
 
-**Frissítve: 2026-12-19 07:50 HU (06:50 UTC)**
-- Ár ~47 040 (OKX perp). Regime: BEAR; a 60 napos mély 40 787 (dec. 5., 2027-02-03-ig a 60 napban) → +15,3%. Short-tiltósáv 42 826–45 682 (5–12%).
-- A felhasználó pozíciója: **nincs** (a dec. 17-i S10 jelre nem lépett be; a jel papíron +0,5R).
-- **Élő trigger-szintek (OKX, lezárt gyertya, a watch.py számolja):**
-  - S10: dec. 19. 09:00 HU-tól Hh = 47 273 (dec. 19. 01:00 UTC-s 1H, kb. dec. 21. 01:00 UTC-ig a 48 órás ablakban). Söprés > 47 320 (6 órán belül), majd első 1H záró < 47 273, előző záró ≥ 47 178. Stop: 6 órás csúcs + 1H ATR. FÉL méret, ≤5x.
-  - S7: 7n csúcs 48 734 (dec. 20. 04:00 UTC-ig, utána 48 630). Előző 4H záró ≥ csúcs×0,995 (~48 490), majd 4H csúcs fölé szúr és alatta zár. Stop: 3 db 4H csúcs ×1,005.
-  - L3 (long): napi záró (01:00 HU) az EMA20 (~49 570, napi) fölött; 10/10 nap alatta volt. Stop ~42 086 (11n mély ×0,99), 1–2x.
-  - S4: 4H záró < 41 134 (60n mély +0,85%). S5: csak a 60n mély (40 787) alatt (a 7n mély 42 466 a tiltósávban van). S6: letörés után.
-  - L4 (KÍSÉRLETI): az első érintés ≤ 42 011 (mély +3%) → limit-long, stop 38 748. A zónát dec. 6. óta nem érintette.
-  - S8/S9: a legközelebbi napi dwell-blokk 59 432–60 986 → messze.
-- Óránkénti Telegram-routine él. Következő esemény-ablak: Deribit negyedéves lejárat dec. 25. 08:00 UTC ±3 óra.
-- **Döntés (dec. 17.):** a „LIMIT SHORT előkészítés” riasztás NEM kell, marad csak az S10.
+**Frissítve: 2026-12-21 07:40 HU (06:40 UTC)**
+- Ár ~45 950 (OKX perp). Regime: BEAR; 60n mély 40 787 → +12,7%. **A 12%-os határ 45 682** (alatta 42 826-ig short-tiltás, kivéve S8/S9).
+- A felhasználó pozíciója: **nincs** (a dec. 19-i S10 shortot – belépő 47 101 – lezárta, árak nem közöltek).
+- Élő trigger-szintek: S10 Hh 47 488 (dec. 20. 13:00 UTC, kb. dec. 22. 13:00 UTC-ig) → söprés > 47 535, majd 1H záró < 47 488 (előző ≥ 47 393). S7: 7n csúcs 47 642, előző 4H záró ≥ 47 403, majd 4H a csúcs fölé szúr és alatta zár. L3: napi záró > EMA20 ~49 056. S4 41 134 · S5 csak 40 787 alatt · L4 (kísérleti) ≤ 42 011 · S8/S9 59k fölött.
+- Javaslat függőben: Telegram csak A-szintre (S4, S5, S8) – a felhasználó még nem döntött.
+- Óránkénti Telegram-routine él. Esemény-ablak: Deribit negyedéves lejárat dec. 25. 08:00 UTC ±3 óra.
 - Nyitott munkák: TAPASZTALATOK D) lista.
 
 ## 1. Mit validáltunk (ami működik és ami NEM)
@@ -92,7 +86,7 @@
 | 2026-12-16 | SHORT (S5-jel, 17:03 HU) | ~42 800 | **stop 44 109** (dec. 16. ~22:00 HU) | ? | −1R (−3,0%) | A jel belépője 42 824 volt, pontosan 5,0%-kal a 60n mély fölött. Utólagos mérés: az S5 éle a 60n mély ALATT van (n=19, +0,89R), a 0–5%-os sávban gyenge (n=13, +0,15R, 62% stop; 4–6%: n=6, −0,50R). **Javítva: az S5 mostantól csak a 60n mély alatt vagy >12%-kal fölötte jelez** (`regime_band: [0, 12]`). Utána az ár 45 369-ig ment. |
 | 2026-12-17 | SHORT | 46 200 (kb. 16:00 HU), 1 BTC | **stop a belépőn: 46 200** (18:00–19:00 HU-s gyertya, csúcs 46 388); hogy T1-nél zárt-e felet: nem közölt | 5x | ~0 (+ az esetleges fél-zárás nyeresége) | **NEM jelből.** A söprés megvolt (15:54 HU, 1m csúcs 46 233; a 15–16 h-s 1H gyertya csúcsa 46 300), de az S10-hez egy 1H záró ≥ 46 058 kellett volna, majd vissza 46 150 alá: a 15:00 HU-s záró 45 988 volt → nem volt jel. Belépéskor +13,3% a 60n mély fölött (sávon kívül), 16:25-kor már +11,2% (tiltósávban). S10-analóg kezelés: stop 46 786 (csúcs 46 300 + 1H ATR 486), R = 586 $/BTC, T1 45 614 (16:25-ig elérve, mély 45 250), T2 45 028. A számla mérete ismeretlen → a fél méret (0,5–1% kockázat) nem ellenőrizhető. |
 | 2026-12-17 | SHORT (**S10-JEL**) | jel 21:01 HU (20:01 UTC), belépő ~45 870 (a 20–21 h-s HU 1H záró); hogy a felhasználó belépett-e: még nem közölt | stop 47 032 (2,5%), T1 44 708, T2 43 546 | max 5x (napi ATR 8,7% → 5,7x, ≤5x) | **terv szerint +0,5R** (T1 44 708 elérve dec. 17. 23:00 UTC-s gyertyában → fele zárva, stop BE 45 870; a BE dec. 18. 16:00 UTC-s gyertyában ütött, csúcs 46 000). Legmélyebb pont 43 806 (dec. 18. 13:00 UTC), a T2 (43 546) 260 $-ral elmaradt. Az eredeti stopot (47 032) dec. 19. 01:00 UTC-kor ütötte volna. **A felhasználó NEM lépett be** (dec. 19-én közölte) → valós eredmény 0, a jel papíron +0,5R. | **Validált jel** (watch.py + visszajátszás WATCH_NOW 20:01 UTC megerősítette). Söprés: 2 napos csúcs 45 948 fölé, csúcs 46 485 (18:00 UTC-s gyertya), záró vissza 45 870. FÉL méret (20W MA alatt −38,7%, L/S 2,20). Regime: +12,5% a 60n mély (40 787) fölött. FlowX hőtérkép (21:02 HU): fent 46,5k 505M, 47,0k 334M → a stop a 47,0k-s csomó szélén (D1-figyelmeztetés, nem mért). |
-| 2026-12-19 | SHORT (**S10-JEL**) | jel 10:00 HU (09:00 UTC-s 1H záró), belépő ~47 006; söprés a 47 273-as 2 napos csúcs fölé (csúcs 47 470); **a felhasználó belépője 47 101**, a felét már lezárta (dec. 20-án közölte; a zárás ára és a méret nem közölt; a 47,8k-s limit nem teljesülhetett, a csúcs 47 449 volt) | stop 47 971 (2,1%), T1 46 042, T2 45 077 | max 5x, FÉL méret | nyitott (dec. 20. 10:27 HU: ár 46 484; mély 46 082 dec. 20. 03:00 UTC – a T1 40 $-ral elmaradt; stop nem érintve) | Validált jel (watch.py 10:21/10:22 HU). Ellene (kontextus): 4H CHoCH↑ (46 485), bálna +534M$/24h, OI +3,5%/6h. A stop a FlowX 48,0k-s csomó (197M$) és a FlowX-SMC 47,9–48,2k-s OB közvetlen közelében (D1-figyelmeztetés, nem mért). S10-újramérés T1+BE kezeléssel (OKX 1H 2024-10–2026-12, ár < 20W MA, >12%): n=66, +0,37R, 29% stop; ha a jel előtti 24h ≥ +3% (most +5,4%): n=17, +0,18R, 35% stop. |
+| 2026-12-19 | SHORT (**S10-JEL**) | jel 10:00 HU (09:00 UTC-s 1H záró), belépő ~47 006; söprés a 47 273-as 2 napos csúcs fölé (csúcs 47 470); **a felhasználó belépője 47 101**, a felét már lezárta (dec. 20-án közölte; a zárás ára és a méret nem közölt; a 47,8k-s limit nem teljesülhetett, a csúcs 47 449 volt) | stop 47 971 (2,1%), T1 46 042, T2 45 077 | max 5x, FÉL méret | **lezárva** (dec. 21-én közölte: minden pozíció zárva; a zárási árak nem közöltek). Terv szerinti lefutás: T1 46 042 elérve dec. 20. 14:00 UTC → fele +1R, stop BE; a BE nem ütött (utána max 46 999), a T2 (45 077) nem jött el (mély 45 300, dec. 21. 04:00 UTC). | Validált jel (watch.py 10:21/10:22 HU). Ellene (kontextus): 4H CHoCH↑ (46 485), bálna +534M$/24h, OI +3,5%/6h. A stop a FlowX 48,0k-s csomó (197M$) és a FlowX-SMC 47,9–48,2k-s OB közvetlen közelében (D1-figyelmeztetés, nem mért). S10-újramérés T1+BE kezeléssel (OKX 1H 2024-10–2026-12, ár < 20W MA, >12%): n=66, +0,37R, 29% stop; ha a jel előtti 24h ≥ +3% (most +5,4%): n=17, +0,18R, 35% stop. |
 
 ## 4. Piaci jegyzetek és régi tervek (ARCHÍVUM, 2026-11-24 → 12-16; az aktuális állapot a 0. pontban)
 
