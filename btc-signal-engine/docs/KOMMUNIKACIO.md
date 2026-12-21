@@ -40,3 +40,7 @@ Nyitott pozíciónál: a likvidációs ár és a stop sorrendje (a stop legyen e
 | 🔴 SHORT NYITÁS MOST / 🟢 LONG NYITÁS MOST | belépési jel | a megadott belépő, stop és méret szerint |
 
 A telefonon megjelenő Claude-értesítés az óránkénti futás sajátja, nem kereskedési jel.
+
+
+## Telegram-válaszok (dec. 21., a felhasználó kérése: „Csak a pontos belépőket írd meg”)
+- Telegramon rövid válasz: TEENDŐ-sor, majd csak a pontos belépők (trigger, stop, T1, T2, méret). Kontextus és hosszú elemzés csak, ha kifejezetten kéri.
