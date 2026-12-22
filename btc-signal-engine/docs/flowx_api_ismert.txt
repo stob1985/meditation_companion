@@ -37,3 +37,4 @@ nav:performance                  # 404
 nav:top-traders                  # 404 („Whales” → Hyperliquid, már bent van)
 nav:privacy
 nav:terms
+/api/terminal/presence   # dec. 22.: nyilvánosan HTML-t ad (SPA), nincs piaci adat – valószínűleg a terminál online-jelenléte; nem hasznos a döntéshez

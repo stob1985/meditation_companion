@@ -18,6 +18,7 @@
   "/api/order-flow/history",
   "/api/prices",
   "/api/proxy",
+  "/api/terminal/presence",
   "/api/v1/account/balance",
   "/api/v1/account/batch-leverage-info",
   "/api/v1/account/margin-mode",
@@ -34,6 +35,7 @@
   "/api/v1/private/order/cancel",
   "/api/v1/private/order/change_limit_order",
   "/api/v1/private/order/create",
+  "/api/v1/private/order/deal_details",
   "/api/v1/private/order/list/history_orders",
   "/api/v1/private/order/list/open_orders",
   "/api/v1/private/position/change_leverage",
@@ -50,6 +52,7 @@
   "/api/v1/trade/cancel-order",
   "/api/v1/trade/cancel-tpsl",
   "/api/v1/trade/close-position",
+  "/api/v1/trade/fills-history",
   "/api/v1/trade/order",
   "/api/v1/trade/order-detail",
   "/api/v1/trade/order-tpsl",
@@ -89,6 +92,7 @@
   "/api/v3/brokerage/orders/close_position",
   "/api/v3/brokerage/orders/edit",
   "/api/v3/brokerage/orders/historical/batch",
+  "/api/v3/brokerage/orders/historical/fills",
   "/api/v3/brokerage/products",
   "/api/v3/market/coins",
   "/api/v3/market/instruments",
@@ -118,6 +122,7 @@
   "app.flowx.trade/api/markets",
   "app.flowx.trade/api/ohlc",
   "app.flowx.trade/api/proxy",
+  "app.flowx.trade/api/terminal/presence",
   "app.flowx.trade/api/venue-socket/kucoin",
   "app.flowx.trade/api/venue-socket/phemex/spot-scales",
   "legacy.flowx.trade/api/liquidations",
@@ -144,5 +149,5 @@
   "terms",
   "top-traders"
  ],
- "ts": "2026-12-21 06:38 UTC"
+ "ts": "2026-12-22 04:45 UTC"
 }
