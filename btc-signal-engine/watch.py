@@ -234,9 +234,12 @@ def main():
         K.append((not ev, "nincs esemény-ablak" if not ev else f"esemény-ablak: {', '.join(ev)}"))
         # dec. 21.: a felhasználó döntése – Telegram CSAK A-szintű setupra (S4, S5, S8: mért átlag ≥ +0,5R).
         # A B/C-szintű árfeltétel a kézi futásban látszik („NEM tökéletes: …-szintű”), de push nem megy.
+        # dec. 22.: a felhasználó kérése – „minden szintről jöjjön riasztás” → alert_tiers: [A, B, C] (watch_levels.yaml)
         tier = str(st.get("tier", "A"))
-        K.append((tier == "A", "A-szintű setup (mért átlag ≥ +0,5R)" if tier == "A"
-                  else f"{tier}-szintű setup – Telegram kikapcsolva (dec. 21.: csak A-szint)"))
+        at = [str(x) for x in cfg.get("alert_tiers", ["A"])]
+        tier_txt = {"A": "A-szint (mért átlag ≥ +0,5R)", "B": "B-szint (+0,3–0,4R, gyengébb él)",
+                    "C": "C-szint (≤ +0,2R vagy kísérleti – leggyengébb él)"}.get(tier, tier)
+        K.append((tier in at, tier_txt if tier in at else f"{tier_txt} – Telegram kikapcsolva (alert_tiers: {', '.join(at)})"))
         if st.get("experimental"):
             K.append((True, "🧪 KÍSÉRLETI setup (kis minta) – fél méret, 1x"))
         else:

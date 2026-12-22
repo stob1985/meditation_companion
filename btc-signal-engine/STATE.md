@@ -12,6 +12,7 @@
 - Élő trigger-szintek: S10 Hh 47 488 (dec. 20. 13:00 UTC, kb. dec. 22. 13:00 UTC-ig) → söprés > 47 535, majd 1H záró < 47 488 (előző ≥ 47 393). S7: 7n csúcs 47 642, előző 4H záró ≥ 47 403, majd 4H a csúcs fölé szúr és alatta zár. L3: napi záró > EMA20 ~49 056. S4 41 134 · S5 csak 40 787 alatt · L4 (kísérleti) ≤ 42 011 · S8/S9 59k fölött.
 - **Dec. 21.: a régi statikus szintek törölve** (S1 62,3k, S3 65,5k, L2 61,7k kikapcsolva a watch_levels.yaml-ban; a 47,8k/48,1k ötletek lejártak). Selftest OK. Új, FlowX-alapú zónatérkép: lásd a dec. 21-i választ (a zónák csak HOL-t mutatnak; belépőt csak validált trigger ad).
 - **Dec. 21. – a felhasználó döntése: Telegram CSAK A-szintű setupra (S4, S5, S8).** B (S7, L3) és C (S6, S9, S10, L4) árfeltétele csak a kézi futásban látszik („NEM tökéletes: …-szintű”). `tier` mező a watch_levels.yaml-ban, kapu a watch.py checklistjében. Selftest 10/10 OK.
+- **Dec. 22. 06:27 HU – a felhasználó (Telegramon): „minden szintről jöjjön riasztás”** → `alert_tiers: [A, B, C]`; a szint az üzenetben. Selftest OK, S7-visszajátszás (2026-08-07) ✅ TÖKÉLETES, B-szint.
 - Óránkénti Telegram-routine él. Esemény-ablak: Deribit negyedéves lejárat dec. 25. 08:00 UTC ±3 óra.
 - Nyitott munkák: TAPASZTALATOK D) lista.
 
