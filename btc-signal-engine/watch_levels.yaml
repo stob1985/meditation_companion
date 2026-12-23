@@ -28,7 +28,7 @@ setups:
   #   targets: [59000, 57500]
   S5:
     tier: A             # dec. 21.: Telegram CSAK A-szintre (a felhasználó döntése; A = mért átlag ≥ +0,5R)
-    stats: "medve 2021–2026: a 60n mély ALATT n=19, 63% 2R, +0,89R · >12% fölött n=21, +0,52R · 0–5%: n=13, 62% stop, +0,15R · 5–12%: −0,47R"
+    stats: "ÚJRAMÉRVE dec. 23. (2020-10–2026-12, medve, költséggel): a 60n mély ALATT n=6–7, +0,9…+1,5R (kis minta) · >12% fölött n=23–26, −0,25…+0,09R → ott NINCS ÉL"
     side: short
     desc: "sáv-letörés: 4H záró a 7 napos mély alatt (medve; csak a 60n mély alatt vagy >12%-kal fölötte)"
     type: break_lo7_4h
@@ -45,11 +45,11 @@ setups:
     targets: [54000, 52500]   # csak a MINTA-hoz; élesben 1R / 2R
     # backtest (OKX 4H 2021-11–2026-12, medve): <5% n=18 +0,44R · 5–12% −0,31R (regime-szűrő tiltja) · >12% +0,19R
   S7:
-    tier: B             # dec. 21.: Telegram CSAK A-szintre (a felhasználó döntése; A = mért átlag ≥ +0,5R)
+    tier: C             # dec. 23.: B-ről vissza – az újramérésben (tools/bt_audit.py, 2020–2026) NINCS éle
     side: short
     desc: "csúcs-söprés short: 4H a 7 napos csúcs fölé szúr, majd alatta zár (csak >12%-kal a 60n mély fölött)"
     type: sweep_hi7_4h
-    stats: "OKX 4H 2021–2026, medve, >12%-kal a 60n mély fölött: 25 eset, +0,32R (2R-cél); 5–12%-nál −0,62R → kiszűrve"
+    stats: "ÚJRAMÉRVE dec. 23. (OKX 4H 2020-10–2026-12, medve, >12%, költséggel): n=30, −0,10…−0,17R → NINCS ÉL (a régi mérés: 25 eset, +0,32R)"
   S8:
     tier: A             # dec. 21.: Telegram CSAK A-szintre (a felhasználó döntése; A = mért átlag ≥ +0,5R)
     side: short
@@ -72,10 +72,10 @@ setups:
     desc: "2 napos csúcs söprése, majd 1H záró vissza alá (csak >12%-kal a 60n mély fölött)"
     type: sweep_hi2d_1h
     leverage: "5x, FÉL méret (gyenge él)"
-    stats: "OKX 1H 2024-11–2026-11, medve: >12%-nál 28 eset, +0,18R (GYENGE); 5–12%-nál −0,69R → kiszűrve"
+    stats: "ÚJRAMÉRVE dec. 23. (OKX 1H 2020-10–2026-12, medve, költséggel): n=144–162, +0,08…+0,17R (±0,1), stop 41–55% → GYENGE"
   S4:
     tier: A             # dec. 21.: Telegram CSAK A-szintre (a felhasználó döntése; A = mért átlag ≥ +0,5R)
-    stats: "11 esetből 8 cél, 3 stop (+1,2R átlag), medve 2021–2026"
+    stats: "ÚJRAMÉRVE dec. 23. (2020-10–2026-12, medve, költséggel): n=13–15, +0,3…+0,8R (±0,3–0,4); 2024 okt. óta −0,2…+0,3R (n=6–7) → gyengül"
     side: short
     desc: "letörés a 60 napos mélynél: 4H záró a mély +0,85% alatt (medve-regime)"
     type: break_low_4h

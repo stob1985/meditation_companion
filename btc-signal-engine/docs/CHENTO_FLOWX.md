@@ -57,6 +57,19 @@
 | 37 | Bosszú-kereskedés: ha „muszáj” érzés van → ki | CLAUDE.md: jel nélkül nincs belépés | ✅ szabály |
 | 38 | Kockázatkezelés > minden („ha ezt tudod, már nyereséges vagy”) | fix kockázat/trade | ✅ |
 
+## 3b. Dec. 22-i stream (NY-nyitás előtt/alatt, a 45,4k→49,6k kilövés ELŐTT; méréshez: `tools/bt_kimaradt.py`)
+
+| # | Állítás | Mérés / hol | Státusz |
+|---|---|---|---|
+| 39 | Ázsia adja az irányt, London ellene megy, NY folytatja Ázsiát | n=629 nap (2020–26): +0,05%, 50% | ❌ |
+| 40 | Csúcs → visszaesés → alacsonyabb csúcs, nincs folytatás → short | n=890: −0,06R; 20W MA alatt >12%: +0,02R (n=207) | ❌ (ebben a formában) |
+| 41 | „Ha a Nasdaq esik és a BTC nem hajlandó esni, kilő” | NQ ≤ −0,5% (14–17 UTC) és BTC ≥ 0: n=23, +24h +0,48% (61% fel, t 1,5); minden nap −0,06% | 🔎 az irány stimmel, kevés eset |
+| 42 | A „fent/lent több a likviditás” nem irány („market doesn't care”) | egyezik a mérésünkkel (2. sor) | ❌ mint irány |
+| 43 | A trendvonal nem él, csak a vízszintes szint | nem mértük | 🔎 |
+| 44 | OI esik az árral együtt = zárás/profitkivétel, nem gyengeség | nem mértük | 🔎 |
+| 45 | Hedge csak nyereséges első lábra; ha az első láb veszít, ne hedge-elj | kockázati elv | ℹ️ |
+| 46 | FlowX-ben először: pénzáramlás, CVD, forgalom, és ezek eltérése | flowx_deep 3), 9) | ❌ előrejelzőként · ℹ️ |
+
 ## 4. Teendő minden helyzetképnél (WF1 3. lépés)
 
 - [ ] Az `elemzes.py` lefutott, és a 0b) FlowX-újdonság sor rendben van (vagy az új elemet megvizsgáltam).
