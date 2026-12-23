@@ -6,11 +6,10 @@
 
 ## 0. AKTUÁLIS (minden munkamenet végén frissíteni – WF8)
 
-**Frissítve: 2026-12-23 06:50 HU (05:50 UTC)**
-- Ár ~47 050 (OKX perp). Regime: BEAR; 60n mély 40 787 → +15,4%; short-tiltósáv 42 826–45 682.
-- A felhasználó pozíciója: nem ismert (dec. 21-én minden zárva volt).
-- Dec. 22. este: 45,4k → 49 578 (22:00 UTC-s 1H gyertya), majd vissza 47k-ra. Jel nem volt: S10 – a záró 6 órán belül nem esett a söpört csúcs alá; S7 – a 4H záró (48 025) a csúcs fölött maradt; L3 – napi záró 48 035 < EMA20 48 613.
-- Élő trigger-szintek: S10 Hh 49 578 → söprés > 49 628, majd 1H záró < 49 578 (előző ≥ 49 479). S7: előző 4H záró ≥ 49 330, majd 4H 49 578 fölé szúr és alatta zár. L3: napi záró > EMA20 (48 613). S4 41 134 · S5 40 787 alatt · L4 ≤ 42 011.
+**Frissítve: 2026-12-23 07:05 HU (06:05 UTC)** – a korábbi szintek és jelek elengedve (a felhasználó kérése), újraszámolva: `python3 tools/szintek.py`
+- Ár 47 114 (OKX perp). Regime: BEAR; 60n mély 40 787 → +15,5%; short-tiltósáv 42 826–45 682. A felhasználó pozíciója: nem ismert.
+- **S10** söprés > 49 627, majd 1H záró < 49 578 (előző ≥ 49 479); kb. dec. 25. 05:00 HU-ig, ha nincs új csúcs · **L3** napi záró > ~48 613, stop 42 086 · **S4** 4H záró < 41 134 · **S5** 4H záró < 40 787 · **L4** ≤ 42 011, stop 38 748 · S8/S9 59k fölött.
+- **Kikapcsolva (nincs mért él): S7 (`validated: false`), S5 a 60n mély fölött (`regime_band: [0, 999]`).**
 - **Dec. 23. önellenőrzés:** nov. 1. óta 59 db ≥4%-os láb volt; a 29 lefelé lábból 5-nél jött short-jel a láb első felében, a 30 felfelé lábra érdemi long-setup nincs. S7 és S5 >12%: újramérve nincs él. Részletek: TAPASZTALATOK C), `tools/bt_audit.py`, `tools/bt_kimaradt.py`.
 - **Dec. 21.: a régi statikus szintek törölve** (S1 62,3k, S3 65,5k, L2 61,7k kikapcsolva a watch_levels.yaml-ban; a 47,8k/48,1k ötletek lejártak). Selftest OK. Új, FlowX-alapú zónatérkép: lásd a dec. 21-i választ (a zónák csak HOL-t mutatnak; belépőt csak validált trigger ad).
 - **Dec. 21. – a felhasználó döntése: Telegram CSAK A-szintű setupra (S4, S5, S8).** B (S7, L3) és C (S6, S9, S10, L4) árfeltétele csak a kézi futásban látszik („NEM tökéletes: …-szintű”). `tier` mező a watch_levels.yaml-ban, kapu a watch.py checklistjében. Selftest 10/10 OK.

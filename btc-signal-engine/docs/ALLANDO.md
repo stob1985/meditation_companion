@@ -28,7 +28,7 @@
 
 > **Szintek:** A: S4, S5, S8 (mért átlag ≥ +0,5R) · B: L3 (+0,3–0,4R) · C: S6, S7, S9, S10, L4 (≤ +0,2R vagy kísérleti). **Dec. 22.-től Telegram mindhárom szintről** (`alert_tiers: [A, B, C]`); a szint az üzenetben látszik.
 >
-> **⚠ Dec. 23-i újramérés (hosszabb idősor, költséggel) felülírja a táblázatot:** S7: nincs él · S5: csak a 60n mély alatt (n=6–7) · S4: +0,3…+0,8R, gyengül · S10: +0,08…+0,17R. S6, S8, S9, L3 még nincs újramérve.
+> **⚠ Dec. 23-i újramérés (hosszabb idősor, költséggel) felülírja a táblázatot:** S7: nincs él → **kikapcsolva** · S5: csak a 60n mély alatt jelez (n=6–7) · S4: +0,3…+0,8R, gyengül · S10: +0,08…+0,17R. S6, S8, S9, L3 még nincs újramérve.
 
 | Kód | Irány | Trigger (lezárt gyertya) | Stop / cél | Mért él (OKX, medve) | Megjegyzés |
 |---|---|---|---|---|---|
