@@ -6,10 +6,11 @@
 
 ## 0. AKTUÁLIS (minden munkamenet végén frissíteni – WF8)
 
-**Frissítve: 2026-12-21 07:40 HU (06:40 UTC)**
-- Ár ~45 950 (OKX perp). Regime: BEAR; 60n mély 40 787 → +12,7%. **A 12%-os határ 45 682** (alatta 42 826-ig short-tiltás, kivéve S8/S9).
-- A felhasználó pozíciója: **nincs** (a dec. 19-i S10 shortot – belépő 47 101 – lezárta, árak nem közöltek).
-- Élő trigger-szintek: S10 Hh 47 488 (dec. 20. 13:00 UTC, kb. dec. 22. 13:00 UTC-ig) → söprés > 47 535, majd 1H záró < 47 488 (előző ≥ 47 393). S7: 7n csúcs 47 642, előző 4H záró ≥ 47 403, majd 4H a csúcs fölé szúr és alatta zár. L3: napi záró > EMA20 ~49 056. S4 41 134 · S5 csak 40 787 alatt · L4 (kísérleti) ≤ 42 011 · S8/S9 59k fölött.
+**Frissítve: 2026-12-23 06:50 HU (05:50 UTC)**
+- Ár ~47 050 (OKX perp). Regime: BEAR; 60n mély 40 787 → +15,4%; short-tiltósáv 42 826–45 682.
+- A felhasználó pozíciója: nem ismert (dec. 21-én minden zárva volt).
+- Dec. 22. este: 45,4k → 49 578 (22:00 UTC-s 1H gyertya), majd vissza 47k-ra. Jel nem volt: S10 – a záró 6 órán belül nem esett a söpört csúcs alá; S7 – a 4H záró (48 025) a csúcs fölött maradt; L3 – napi záró 48 035 < EMA20 48 613.
+- Élő trigger-szintek: S10 Hh 49 578 → söprés > 49 628, majd 1H záró < 49 578 (előző ≥ 49 479). S7: előző 4H záró ≥ 49 330, majd 4H 49 578 fölé szúr és alatta zár. L3: napi záró > EMA20 (48 613). S4 41 134 · S5 40 787 alatt · L4 ≤ 42 011.
 - **Dec. 21.: a régi statikus szintek törölve** (S1 62,3k, S3 65,5k, L2 61,7k kikapcsolva a watch_levels.yaml-ban; a 47,8k/48,1k ötletek lejártak). Selftest OK. Új, FlowX-alapú zónatérkép: lásd a dec. 21-i választ (a zónák csak HOL-t mutatnak; belépőt csak validált trigger ad).
 - **Dec. 21. – a felhasználó döntése: Telegram CSAK A-szintű setupra (S4, S5, S8).** B (S7, L3) és C (S6, S9, S10, L4) árfeltétele csak a kézi futásban látszik („NEM tökéletes: …-szintű”). `tier` mező a watch_levels.yaml-ban, kapu a watch.py checklistjében. Selftest 10/10 OK.
 - **Dec. 22. 06:27 HU – a felhasználó (Telegramon): „minden szintről jöjjön riasztás”** → `alert_tiers: [A, B, C]`; a szint az üzenetben. Selftest OK, S7-visszajátszás (2026-08-07) ✅ TÖKÉLETES, B-szint.

@@ -114,16 +114,18 @@ def heatmap():
     # dec. 19.: a teljes tartomány is kell (a felhasználó a távoli szinteket is nézi) – nem csak a legközelebbi 8 sáv
     lo_b = min(b["priceBucket"] for b in f1["buckets"]); hi_b = max(b["priceBucket"] for b in f1["buckets"])
     print(f"   TELJES tartomány (a FlowX most {K(lo_b)}–{K(hi_b)} között ad adatot; a modell legkisebb tőkeáttétele 5x, ezért ennél távolabbi szint nincs benne)")
-    print("     fent ≥40M$ (24h vált.): " + " · ".join(f"{k / 1000:.1f}k {v / 1e6:.0f}M ({(v - u0.get(k, 0)) / 1e6:+.0f})" for k, v in sorted(u1.items()) if v >= 40e6))
-    print("     lent ≥40M$ (24h vált.): " + " · ".join(f"{k / 1000:.1f}k {v / 1e6:.0f}M ({(v - d0.get(k, 0)) / 1e6:+.0f})" for k, v in sorted(d1.items(), reverse=True) if v >= 40e6))
+    print("     fent ≥40M$ (24h vált.): " + " · ".join(f"{k / 1000:.1f}k {v / 1e6:.0f}M ({(v - u0.get(k, 0)) / 1e6:+.0f})" for k, v in sorted(u1.items()) if v >= 40e6 and k + 500 > px))
+    print("     lent ≥40M$ (24h vált.): " + " · ".join(f"{k / 1000:.1f}k {v / 1e6:.0f}M ({(v - d0.get(k, 0)) / 1e6:+.0f})" for k, v in sorted(d1.items(), reverse=True) if v >= 40e6 and k < px))
     zu = [(int(px // 1000 * 1000) + 3000 * i, int(px // 1000 * 1000) + 3000 * (i + 1)) for i in range(4)]
     zd = [(int(px // 1000 * 1000) - 3000 * (i + 1), int(px // 1000 * 1000) - 3000 * i) for i in range(4)]
     print("     3000$-os zónák fent: " + " · ".join(f"{a / 1000:.0f}–{b / 1000:.0f}k {sum(v for k, v in u1.items() if a <= k < b) / 1e6:.0f}M" for a, b in zu)
           + " | lent: " + " · ".join(f"{a / 1000:.0f}–{b / 1000:.0f}k {sum(v for k, v in d1.items() if a <= k < b) / 1e6:.0f}M" for a, b in zd)
           + "  (0M = likviditás-üresség)")
-    tu1, td1 = sum(v for k, v in u1.items() if k < px * 1.05), sum(v for k, v in d1.items() if k > px * 0.95)
-    tu0, td0 = sum(v for k, v in u0.items() if k < px * 1.05), sum(v for k, v in d0.items() if k > px * 0.95)
-    print(f"   ±5% összesen most fent/lent {tu1 / 1e6:.0f}/{td1 / 1e6:.0f}M$ (24h előtt {tu0 / 1e6:.0f}/{td0 / 1e6:.0f}M$)")
+    # dec. 23.: csak a jó oldali sávok (fent = ár fölött, lent = ár alatt); a régi sor az ár túloldalán lévőket is beszámolta,
+    # és a 24 órával korábbi keretet a MOSTANI árhoz mérte -> az az összevetés félrevezető volt, kivéve
+    tu = sum(b["estLiqUsd"] for b in f1["buckets"] if b["side"] == "short" and px < b["priceBucket"] <= px * 1.05)
+    td = sum(b["estLiqUsd"] for b in f1["buckets"] if b["side"] == "long" and px * 0.95 <= b["priceBucket"] < px)
+    print(f"   ±5% összesen most fent/lent {tu / 1e6:.0f}/{td / 1e6:.0f}M$")
 
 
 def orderbook():

@@ -82,3 +82,7 @@ if __name__ == "__main__":
         while True:
             for l in poll(25):
                 print(l.replace("\n", " ⏎ "), flush=True)
+                try:   # dec. 23.: azonnali visszaigazolás a botból (a munkamenet késve is ébredhet: 06:15 -> 06:42)
+                    send("✔ Megkaptam. A válasz általában pár perc, de akár fél óra is lehet.")
+                except Exception as e:
+                    print(f"[tg_inbox] visszaigazolási hiba: {type(e).__name__}", file=sys.stderr, flush=True)
