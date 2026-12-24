@@ -13,7 +13,7 @@
 
 ## 2. Állapot (dec. 24. 21:03 HU, OKX perp)
 - Ár 48 334, nincs riasztás. Medve, 60n mély 40 787 (+18,5%), short-tiltósáv 42 826–45 682. Szintek mindig frissen: `python3 tools/szintek.py`.
-- **S10 short-jel ma 19:00-kor (HU):** 1H záró 49 571, belépő-határ 49 422, stop 50 464, T1 48 678, T2 47 785. 19:03–20:00 között a legmagasabb ár 49 398 volt (OKX 1 perces), tehát **a határon belül nem lehetett belépni**. T1-et 19:23-kor érte el. Az első Telegram-üzenetemben hibás határ állt (49 120), kb. 10 másodperc múlva javítottam 49 422-re. A felhasználó 22:01-kor írta: „Mar zartam” → **most nincs nyitott pozíciója** (belépő, kiszállás, méret nem közölt, megkérdezve).
+- **S10 short-jel ma 19:00-kor (HU):** 1H záró 49 571, belépő-határ 49 422, stop 50 464, T1 48 678, T2 47 785. 19:03–20:00 között a legmagasabb ár 49 398 volt (OKX 1 perces), tehát **a határon belül nem lehetett belépni**. T1-et 19:23-kor érte el. Az első Telegram-üzenetemben hibás határ állt (49 120), kb. 10 másodperc múlva javítottam 49 422-re. A felhasználó 22:01-kor írta: „Mar zartam” → **most nincs nyitott pozíciója** (dec. 24. 22:01 HU; belépő, kiszállás, méret nem közölt, megkérdezve).
 - **L3 long:** napi záró (01:00 HU) kb. 48 465 fölött, stop 42 086, max 1–2x; gyenge (+0,25R, n=35, nem jobb a véletlennél).
 - Esemény-ablak: dec. 25. 08:00 UTC (09:00 HU) Deribit negyedéves lejárat, ±3 óráig nincs riasztás. Utána a `watch_levels.yaml` következő eseményét be kell írni.
 
