@@ -13,12 +13,12 @@
 
 ## 2. Állapot (dec. 24. 21:03 HU, OKX perp)
 - Ár 48 334, nincs riasztás. Medve, 60n mély 40 787 (+18,5%), short-tiltósáv 42 826–45 682. Szintek mindig frissen: `python3 tools/szintek.py`.
-- **S10 short-jel ma 19:00-kor (HU):** 1H záró 49 571, belépő-határ 49 422, stop 50 464, T1 48 678, T2 47 785. 19:03–20:00 között a legmagasabb ár 49 398 volt (OKX 1 perces), tehát **a határon belül nem lehetett belépni**. T1-et 19:23-kor érte el. Az első Telegram-üzenetemben hibás határ állt (49 120), kb. 10 másodperc múlva javítottam 49 422-re. **Nem tudjuk, belépett-e a felhasználó** (kérdezd meg: ár, méret, stop).
+- **S10 short-jel ma 19:00-kor (HU):** 1H záró 49 571, belépő-határ 49 422, stop 50 464, T1 48 678, T2 47 785. 19:03–20:00 között a legmagasabb ár 49 398 volt (OKX 1 perces), tehát **a határon belül nem lehetett belépni**. T1-et 19:23-kor érte el. Az első Telegram-üzenetemben hibás határ állt (49 120), kb. 10 másodperc múlva javítottam 49 422-re. A felhasználó 22:01-kor írta: „Mar zartam” → **most nincs nyitott pozíciója** (belépő, kiszállás, méret nem közölt, megkérdezve).
 - **L3 long:** napi záró (01:00 HU) kb. 48 465 fölött, stop 42 086, max 1–2x; gyenge (+0,25R, n=35, nem jobb a véletlennél).
 - Esemény-ablak: dec. 25. 08:00 UTC (09:00 HU) Deribit negyedéves lejárat, ±3 óráig nincs riasztás. Utána a `watch_levels.yaml` következő eseményét be kell írni.
 
 ## 3. Nyitott kérdések a felhasználóhoz
-1. Belépett-e a ma 19:00-s S10 shortba, és van-e bármilyen nyitott pozíciója?
+1. Milyen áron lépett be és zárt dec. 24-én este (a naplóba kell)?
 2. Betegyük-e kísérleti long-riasztásnak a 4H 55 gyertyás csúcstörést (belépő: 4H záró a csúcs fölött; kiszállás: 4H záró a 20 gyertyás mély alatt)? Teljes időszak +3,22%/trade (n=87), 20W MA alatt +0,91% (n=34, nem bizonyított). **Kétszer ajánlottam, nem válaszolt; igen nélkül ne kapcsold be.**
 3. A dec. 24-i angol idézet („Expecting 50+, 51-52k, AFTER a daily close of 48.5k”) forrása. 4. A dec. 19-i short zárási ára. 5. A számla mérete.
 
