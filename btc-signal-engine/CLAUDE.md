@@ -16,7 +16,7 @@ A felhasználó BTC-kereskedését **mért (backtesztelt) él alapján** támoga
 ## 2. Kötelező indulás (minden új munkamenetben, és ha a kontextus tömörült)
 
 1. `git fetch -q origin claude/blissful-meitner-1u3fp && git merge --no-edit -q FETCH_HEAD` (a naplózó 4 óránként pusholja az adatot).
-2. Olvasd el: ezt a fájlt → `docs/KOMMUNIKACIO.md` → `docs/ALLANDO.md` → `docs/CHENTO_FLOWX.md` → `STATE.md` 0. pont (AKTUÁLIS) és 3. pont (trade-napló) → `docs/TAPASZTALATOK.md`.
+2. Olvasd el: ezt a fájlt → `docs/KOMMUNIKACIO.md` → `docs/ALLANDO.md` → `docs/CHENTO_FLOWX.md` → `docs/ATADAS.md` → `STATE.md` 0. pont (AKTUÁLIS) és 3. pont (trade-napló) → `docs/TAPASZTALATOK.md`.
 3. A kéréshez tartozó munkafolyamat (lásd 4. pont). Abban vannak a lépések és az ellenőrzőlista.
 4. Ha nem tudod, van-e a felhasználónak nyitott pozíciója: **kérdezd meg** (látni nem tudom), vagy jelöld feltételesként a választ.
 
