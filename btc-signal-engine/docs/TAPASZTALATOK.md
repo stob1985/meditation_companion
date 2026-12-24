@@ -105,6 +105,7 @@
 | dec. 23. | A dec. 22-i „a likviditás 24 óra alatt megháromszorozódott” állítás hibás alapú volt: a flowx_deep 5) „±5% (24h előtt)” sora az ár túloldali sávjait is beszámolta, és a régi keretet a mostani árhoz mérte | nem ellenőriztem a sor számítását | #5: a sor javítva, az összevetés kivéve |
 | dec. 23. | Az S7-et és az S5 >12%-ot „validáltként” és A/B-szintként közöltem, pedig rövid, költség nélküli mintán nyugodtak | nem volt hosszabb idősoros, költséges ellenőrzés | WF4: a setupot a teljes elérhető idősoron, költséggel, több definícióval is le kell mérni (`tools/bt_audit.py`). S8, S9, L3 még nincs így újramérve |
 | folyamatos | Kontextusvesztés a hosszú beszélgetésben; a felhasználónak kellett emlékeztetnie | a szabályok a beszélgetésben éltek, nem a repóban | ez a dokumentumrendszer + WF8 |
+| dec. 24. | Az S10-jelnél a Telegramon saját számítású belépő-határt írtam (49 120), a rendszeré 49 422 volt, és az ár (49 398) már alatta volt; kb. 10 másodperc múlva javítottam | a kézi `watch.py --no-notify` nem írta ki a határt, fejből pótoltam | a határ mostantól a kimenetben van (`BELÉPŐ-HATÁR` sor); csak onnan másolható, és az árat ehhez kell mérni a TEENDŐ előtt |
 
 ## F) A FELHASZNÁLÓ TRADE-JEINEK TANULSÁGAI (részletek: STATE.md 3. pont)
 

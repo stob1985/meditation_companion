@@ -303,6 +303,7 @@ def main():
             e_lim = max(e_lim, entry * 1.003)
             entry_txt = f"{fmt(entry)} vagy ALACSONYABB   (ne lépj be {fmt(e_lim)} FÖLÖTT)"
             act = "🟢 LONG NYITÁS MOST" + ("  🧪 KÍSÉRLETI" if st.get("experimental") else "")
+        lines.append(f"   BELÉPŐ-HATÁR: {entry_txt} · érvényes {valid_until:%H:%M}-ig (HU)")   # dec. 24.: kézi futásnál is innen vegyük, ne fejből
         pct = lambda x: f"{(x / entry - 1) * 100:+.1f}%"
         msg = "\n".join([
             ("🧪 MINTA – NEM VALÓS JEL\n" if sample == name else "") + f"{act}  ({name})",
