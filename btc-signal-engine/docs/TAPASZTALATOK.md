@@ -5,15 +5,16 @@
 
 ## A) BIZONYÍTOTT (mért, beépítve)
 
+> ⚠ Dec. 23–25.: az újramérés (hosszú idősor, 0,1% költség) felülírja a régi számokat; ami nem ment át, a C) részben van. S6, S8, S9 még NINCS újramérve.
+
 | Mi | Szám | Hol használjuk |
 |---|---|---|
-| Letörés a 60 napos mélynél (S4) | n=11, 8 cél, +1,2R | watch.py |
-| 7 napos mély letörése (S5) a 60n mély alatt / >12% fölötte | n=19 +0,89R / n=21 +0,52R | watch.py, `regime_band [0,12]` |
-| Visszateszt-short (S6) <5% / >12% | n=18 +0,44R / +0,19R | watch.py |
-| 7 napos csúcs söprése, >12% (S7) | n=25 +0,32R | watch.py |
-| Dwell flip↓ / reject↓ napin (S8/S9) | n=23 +0,58R / n=136 +0,18R | watch.py |
-| 2 napos csúcs söprése 1H, >12% (S10) | n=28 +0,18R (gyenge) | watch.py, fél méret |
-| Felpattanás-long EMA20 fölött, medve (L3) | n=13 +0,38R / n=26 +0,34R | watch.py, 1–2x |
+| Letörés a 60 napos mélynél (S4) | újramérve n=13–15, **+0,3…+0,8R**, 2024 okt. óta gyengül (régi: n=11, +1,2R) | watch.py, A-szint |
+| 7 napos mély letörése (S5) CSAK a 60n mély alatt | újramérve n=6–7, **+0,9…+1,5R** (régi: n=19 +0,89R). >12% fölött nincs él → C) | watch.py, `regime_band [0,999]`, A-szint |
+| Visszateszt-short (S6) <5% / >12% | n=18 +0,44R / +0,19R (**nincs újramérve**) | watch.py, C-szint |
+| Dwell flip↓ / reject↓ napin (S8/S9) | n=23 +0,58R / n=136 +0,18R (**nincs újramérve**) | watch.py, A / C-szint |
+| 2 napos csúcs söprése 1H, >12% (S10) | újramérve n=144–162, **+0,08…+0,17R** (gyenge) | watch.py, C-szint, fél méret |
+| Felpattanás-long EMA20 fölött, medve (L3) | újramérve n=35 +0,25R, **de a véletlen medve-long is +0,27R** → a jel nem ad hozzá | watch.py, C-szint, 1–2x |
 | Short-tiltósáv: medvében 5–12% a 60n mélytől | söprés-short −0,69R, S5 −0,47R, S7 −0,62R | minden short (kivéve S8/S9) |
 | ETF 5 napos összeg < −1 Mrd$ | +10 nap −6,7%, 28% fel (n=75), trendfüggő | info-sor |
 | 20W MA alatt >20% → shortnál gyengébb él | +0,11R vs +0,29R | short fél méret |

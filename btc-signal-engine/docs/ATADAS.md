@@ -46,3 +46,24 @@
 - **Mi van meg Chentótól:** minden bemásolt stream kivonata és mérése: PLAYBOOK.md (dec. 3., 7., 8., 10–11-i videók, 14., 17., képek) és `docs/CHENTO_FLOWX.md` (46 pont, benne a dec. 22-i stream).
 - **Mi nincs meg:** a beszélgetés és a stream-átiratok szó szerinti szövege. Ez csak a régi beszélgetésben van („BTC signal engine MVP setup”). Ha szó szerinti idézet kell, ezt mondd meg, és ne találd ki.
 - **A repó nyilvános (public).** Szó szerinti stream-átirat, személyes adat, számlaméret ne kerüljön bele. A felhasználónak jelezve dec. 25-én, a döntés nála van.
+
+## 8. A közös munka teljes története (2026. június → dec. 25.)
+| Időszak | Mi történt | Mi maradt belőle érvényes |
+|---|---|---|
+| jún.–nov. | Napi BTC-jelentés-motor (`run.py`): dwell, becsült likviditás-térkép, esemény-statisztika, VDB, asztro, makró, opciók, bányászat, OI-alapú likvidáció, tömeg-kapu | háttér; a kompozit irány OOS 46–47% → NEM irányjelző |
+| nov. | Hírlevél-PDF (egyszerű, sokképes), angol X-poszt | stílus: **adat alapú**, számokkal; a „nesze semmi” posztot a felhasználó elutasította |
+| nov. vége | TradingView: LiqMap, OF-Suite, majd egyben `pine/btc_suite.pine` | lásd lent |
+| nov. 26. | Óránkénti figyelő + Telegram-bot | ez fut ma is |
+| dec. 2–6. | L/S és Coinbase-prémium leminősítve infóra; S4–S9, L3, L4 bevezetve; regime-tiltósáv 5–12% | `watch_levels.yaml` |
+| dec. 6–8. | FlowX nyilvános API, Hyperliquid smart money, Chento/Cryptophase streamek | `flowx_deep.py`, PLAYBOOK, CHENTO_FLOWX |
+| dec. 9–13. | TEENDŐ-sor, tőkeáttétel-sapka, 20 hetes MA szabály, hedge-kalkulátor, S10 | CLAUDE.md szabályok |
+| dec. 14. | A felhasználó felvetette: a jelzések eladható termékké tehetők | nyitott; hiányzik a cél, a célcsoport, az ár; előbb igazolt eredmény kell |
+| dec. 17. | Szabály- és munkafolyamat-rendszer, FlowX-újdonságkereső, footprint, order-flow | a `docs/` mappa |
+| dec. 19–23. | FlowX-szintek teljes tartományban, kétirányú Telegram, önellenőrzés: S7 ki, S5 szűkítve, L3 leminősítve | TAPASZTALATOK A), C), E) |
+| dec. 24–25. | Trendkövető long mérése, 7 napos csúcs mérése, belépő-határ a kimenetben, átköltözés | ATADAS |
+
+**A felhasználó munkamódja és visszatérő kérései:** rövid, közvetlen magyar üzenetek, sok elütéssel (értelemszerűen olvasd). „most mit látunk” = teljes WF1. „minden adatot” = tényleg mindent, különben szólni fog. Fel szokta tenni: „miért nem előbb?”, „hol a likviditás fent és lent?”, „mikor lépünk be?”. Szereti a likviditás-vadászat gondolatát; a mérés szerint a likviditás azt mutatja, HOL reagálhat az ár, nem azt, MERRE megy. Ezt türelmesen, számmal mondd. Ha igaza volt (dec. 22., long), ismerd el. Gyakran telefonról ír, és nincs mindig ideje belépni.
+
+**TradingView-tudnivalók:** a Pine-kódot innen nem lehet lefordítani, csak a felhasználó tudja kipróbálni; hibánál a hibaüzenet és a sorszám kell. „Your script has 2 declaration statements” = a régi kód is benne maradt (Ctrl+A → Delete, vagy új indikátor-lap). `btc_suite.pine` = `liq_map.pine` + `orderflow_suite.pine` összefésülve: a két forrást módosítsd, és abból készüljön újra. Riasztás: Condition: BTC-Suite → „Any alert() function call”. Orderbook és valós likvidációs feed Pine-ban nincs.
+
+**Egyéb technikai buktatók:** YouTube-felirat a felhőből nem tölthető le (a felhasználó bemásolja) · Binance futures élő (451), Bybit (403), Glassnode és Coinglass nem érhető el · OKX és Binance ára eltér (dec. 7.: a T1 csak a Binance-en teljesült) · e-mailt küldeni nem tudunk · matplotlibben a `$` jelet le kell tiltani (`text.parse_math: False`) · új gépen `python3 -m pip install -r requirements.txt`.

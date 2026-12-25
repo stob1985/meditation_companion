@@ -15,7 +15,7 @@
 | Szabály | Érték | Forrás |
 |---|---|---|
 | Regime | heti trend alapján BEAR / nem BEAR (watch.py) | – |
-| Short tiltósáv medvében | belépő **5–12%-kal** a 60 napos mély fölött → nincs short (S5: **0–12%**) | söprés-short 5–12%: −0,69R (n=13); S5 0–5%: +0,15R, 4–6%: −0,50R |
+| Short tiltósáv medvében | belépő **5–12%-kal** a 60 napos mély fölött → nincs short (az S5 dec. 23. óta csak a 60n mély ALATT jelez) | söprés-short 5–12%: −0,69R (n=13); S5 0–5%: +0,15R, 4–6%: −0,50R |
 | Kivétel | S8/S9 (`skip_regime`) | dwell flip/reject a sávban is pozitív |
 | 20W MA | ha az ár >20%-kal alatta → **short FÉL méret** (0,5–1% kockázat) | shortok < −20%: +0,11R vs −20…0%: +0,29R |
 | Max tőkeáttétel | **100 ÷ (2 × napi ATR%)**; több napos tartásnál ≤ 5x | ATR 6,5–10%: 10x mellett 7 napon belül 21–33% likvidáció |
@@ -82,7 +82,7 @@ Kötelező a „tökéletes” jelhez: R:R ≥ 2, nincs ellentétes nyitott poz�
 | Óránkénti figyelő | routine `trig_01V1CZ4p1Z8BTX73CNbhpA1y`, cron `3 * * * *` UTC, minden futás friss session, `watch.py`, push + e-mail értesítés. Reggel 08:03 HU: Telegram-életjel („✅ Figyelő él”) |
 | Naplózó | `trig_01MDt5RwRjovixUS2imShLDc`, 4 óránként, állandó session `session_01HH1UqLKd8WsnZhmvXB3hta`. `hl_log.py` → `data/hl_smart.csv`, `data/flowx_log.csv`, `flowx_snap.py` → `data/snap/<nap>/<ÓÓPP>.json.gz`, `data/flowx_ohlc_binance_1h.csv`; a hl_log maga commitol. A routine promptja innen nem módosítható |
 | Telegram | @Btcriasztasbot, chat id 1710773583; token csak a környezeti változóban |
-| Kézi futtatás | `python3 watch.py --no-notify` · minta: `WATCH_SAMPLE=S1 python3 watch.py` · visszajátszás: `WATCH_NOW="YYYY-MM-DD HH:MM" python3 watch.py --no-notify` (az idő **UTC**; a L/S, a Coinbase és az elnyelés ilyenkor ÉLŐ érték, nem korabeli) |
+| Kézi futtatás | `python3 watch.py --no-notify` · minta: `WATCH_SAMPLE=S1 python3 watch.py` · visszajátszás: `WATCH_NOW="YYYY-MM-DD HH:MM" python3 watch.py --no-notify` (az idő **UTC**; a L/S, a Coinbase és az elnyelés ilyenkor ÉLŐ érték, nem korabeli). 1H-s setupnál (S10) add meg a `WATCH_UNTIL="YYYY-MM-DD HH:00"`-t is (az utolsó lezárt 1H gyertya NYITÁSA, UTC), különben az 1H adat nem vágódik le |
 | Teljes elemzés | `python3 elemzes.py` (benne: 4a) FlowX mélyelemzés = `flowx_deep.py`) |
 | Élő szintfigyelő | `python3 tools/level_watch.py` (lásd WF3) |
 | FlowX-újdonság | `python3 tools/flowx_discover.py` (az elemzes.py 0b) blokkja hívja, 6 órás gyorsítótár) |
