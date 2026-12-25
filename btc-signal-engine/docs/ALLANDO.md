@@ -1,20 +1,20 @@
 # ÁLLANDÓ TÉNYEK – setupok, szabályok, adatforrások, infrastruktúra
 
 > Ritkán változik. Ha változik (új setup, új végpont, új routine), itt is frissíteni kell, ugyanabban a commitban.
-> Részletes mérések: `STATE.md` 1. pont. Utolsó átnézés: 2026-12-17.
+> Részletes mérések: `STATE.md` 1. pont. Utolsó átnézés: 2026-12-25.
 
 ## 1. Idő és ár
 
 - Magyar idő télen = UTC+1. **Minden időpontnál írd oda, melyik.** A routine UTC-ben fut (`3 * * * *` = magyar idő szerint minden óra :03).
 - Alapár: **OKX BTC-USDT-SWAP** (perp). A felhasználó tőzsdéje és a Binance ára eltérhet (dec. 7.: az S6 T1 a Binance-en teljesült, az OKX-en nem).
-- Napi záró: a motorban OKX 16:00 UTC (17:00 HU), TradingView-n 00:00 UTC (01:00 HU). A 4H gyertyák 00/04/08/12/16/20 UTC-kor zárnak.
+- Napi záró: a **watch.py setupjai (L3, S8, S9) a 00:00 UTC-s (01:00 HU) zárót nézik**, mint a TradingView. Csak a régi napi motor (`run.py`) használ 16:00 UTC-t (17:00 HU). A 4H gyertyák 00/04/08/12/16/20 UTC-kor zárnak.
 - A watch.py csak **lezárt** gyertyát néz.
 
 ## 2. Regime és méret
 
 | Szabály | Érték | Forrás |
 |---|---|---|
-| Regime | heti trend alapján BEAR / nem BEAR (watch.py) | – |
+| Regime | BEAR = napi záró < 200 napos átlag ÉS EMA50 < EMA200 (watch.py) | – |
 | Short tiltósáv medvében | belépő **5–12%-kal** a 60 napos mély fölött → nincs short (az S5 dec. 23. óta csak a 60n mély ALATT jelez) | söprés-short 5–12%: −0,69R (n=13); S5 0–5%: +0,15R, 4–6%: −0,50R |
 | Kivétel | S8/S9 (`skip_regime`) | dwell flip/reject a sávban is pozitív |
 | 20W MA | ha az ár >20%-kal alatta → **short FÉL méret** (0,5–1% kockázat) | shortok < −20%: +0,11R vs −20…0%: +0,29R |
@@ -32,17 +32,17 @@
 
 | Kód | Irány | Trigger (lezárt gyertya) | Stop / cél | Mért él (OKX, medve) | Megjegyzés |
 |---|---|---|---|---|---|
-| **S4** | short | 4H záró < 60 napos mély × 1,0085 | +4% / −4%, −8% | n=11, 8 cél, **+1,2R** | 10 napos szünet két jel között |
-| **S5** | short | 4H záró a 7 napos mély alatt | +3% / −3%, −6% | 60n mély alatt n=19 **+0,89R** · >12% n=21 +0,52R | `regime_band [0,12]`; 24 órás szünet |
-| **S6** | short | visszateszt a letört 7 napos mélyre, majd 4H záró ismét alatta (3 napon belül) | max(csúcs, szint) +1% / 1R, 2R | <5%: n=18 +0,44R · >12%: +0,19R | 5–12% tiltva |
-| **S7** | short | 4H a 7 napos csúcs fölé szúr, majd alatta zár | söprés fölött / 2R | >12%: n=25 **+0,32R** | csak >12% |
-| **S8** | short | napi záró egy dwell-blokk alá billen (flip↓) | blokk túloldala / 2R | n=23 **+0,58R** | regime-szűrő nélkül, 2–3x |
-| **S9** | short | napi gyertya alulról belekap egy dwell-blokkba és alatta zár (reject↓) | ~7% / 2R | n=136 +0,18R | regime-szűrő nélkül, 2–3x |
-| **S10** | short | Hh = a lezárt 1H gyertyák [-54:-6] csúcsa; az utolsó 6 gyertya valamelyike > Hh × 1,001; az utolsó záró < Hh, az előző ≥ Hh × 0,998; csak az első ilyen gyertyán jelez | söprés csúcsa + ATR(1H) / 1R, 2R | >12%: n=28 **+0,18R** (gyenge) | 5x, FÉL méret |
-| **L3** | long | első napi záró az EMA20 fölött (előtte ≥8/10 nap alatta) | 10 napos mély × 0,99 / 2R vagy EMA10-trail | n=13 +0,38R / n=26 +0,34R | 1–2x, a stop ~12% |
+| **S4** | short | 4H záró < 60 napos mély × 1,0085 | +4% / −4%, −8% | újramérve n=13–15, **+0,3…+0,8R**, gyengül | 10 napos szünet két jel között |
+| **S5** | short | 4H záró a 7 napos mély alatt, CSAK ha az ár a 60 napos mély alatt van | +3% / −3%, −6% | újramérve n=6–7, **+0,9…+1,5R** (kis minta) | `regime_band [0,999]`; 24 órás szünet |
+| **S6** | short | visszateszt a letört 7 napos mélyre, majd 4H záró ismét alatta (3 napon belül) | max(csúcs, szint) +1% / 1R, 2R | <5%: n=18 +0,44R · >12%: +0,19R | 5–12% tiltva; **nincs újramérve** |
+| ~~S7~~ | short | 4H a 7 napos csúcs fölé szúr, majd alatta zár | – | újramérve n=30, −0,09…−0,17R | **KIKAPCSOLVA dec. 23. óta** |
+| **S8** | short | napi záró egy dwell-blokk alá billen (flip↓) | blokk túloldala / 2R | n=23 **+0,58R** | regime-szűrő nélkül, 2–3x; **nincs újramérve** |
+| **S9** | short | napi gyertya alulról belekap egy dwell-blokkba és alatta zár (reject↓) | ~7% / 2R | n=136 +0,18R | regime-szűrő nélkül, 2–3x; **nincs újramérve** |
+| **S10** | short | Hh = a lezárt 1H gyertyák [-54:-6] csúcsa; az utolsó 6 gyertya valamelyike > Hh × 1,001; az utolsó záró < Hh, az előző ≥ Hh × 0,998; csak az első ilyen gyertyán jelez | söprés csúcsa + ATR(1H) / 1R, 2R | újramérve n=144–162, **+0,08…+0,17R** (gyenge; a minta a 0–5%-os sávot is tartalmazza) | 5x, FÉL méret; a kód medvében az 5–12%-os sávot tiltja |
+| **L3** | long | első napi záró az EMA20 fölött (előtte ≥8/10 nap alatta) | 10 napos mély × 0,99 / 2R vagy EMA10-trail | újramérve n=35 +0,25R, a véletlen long +0,27R | 1–2x, a stop ~12% |
 | L4 | long | ≥40% esés, ≥10% felpattanás, majd első visszatérés a mély +3%-áig | ~7,8% | **KÍSÉRLETI**, n=5, +0,8R | 1x, fél méret |
-| S1, S3 | short | régi szint-setupok (62,3k / 65,5k), jelenleg messze vannak | – | söprés-short >12%: +0,18R | – |
-| L2 | long | kitörés + visszateszt | – | **NEM validált** → soha nem „tökéletes” | – |
+| ~~S1, S3, L1~~ | – | régi statikus szintek | – | – | **KIKAPCSOLVA** (dec. 3. és 21.) |
+| ~~L2~~ | long | kitörés + visszateszt | – | NEM validált | **KIKAPCSOLVA** |
 
 Kötelező a „tökéletes” jelhez: R:R ≥ 2, nincs ellentétes nyitott pozíció, nincs esemény-ablak, validált setup, regime-sáv rendben. Info (méretet felezhet): OKX L/S, Coinbase-prémium, 20W MA.
 
@@ -80,9 +80,10 @@ Kötelező a „tökéletes” jelhez: R:R ≥ 2, nincs ellentétes nyitott poz�
 | Elem | Részlet |
 |---|---|
 | Óránkénti figyelő | routine `trig_01V1CZ4p1Z8BTX73CNbhpA1y`, cron `3 * * * *` UTC, minden futás friss session, `watch.py`, push + e-mail értesítés. Reggel 08:03 HU: Telegram-életjel („✅ Figyelő él”) |
+| Telegram-postafiók | `trig_01QusVdELmrDJTPimVnhEa16`, óránként xx:03, az ÚJ munkamenetet ébreszti (dec. 25. óta); a régi `trig_017x4AQtSfkvUQd3AnUf79gB` kikapcsolva |
 | Naplózó | `trig_01MDt5RwRjovixUS2imShLDc`, 4 óránként, állandó session `session_01HH1UqLKd8WsnZhmvXB3hta`. `hl_log.py` → `data/hl_smart.csv`, `data/flowx_log.csv`, `flowx_snap.py` → `data/snap/<nap>/<ÓÓPP>.json.gz`, `data/flowx_ohlc_binance_1h.csv`; a hl_log maga commitol. A routine promptja innen nem módosítható |
 | Telegram | @Btcriasztasbot, chat id 1710773583; token csak a környezeti változóban |
-| Kézi futtatás | `python3 watch.py --no-notify` · minta: `WATCH_SAMPLE=S1 python3 watch.py` · visszajátszás: `WATCH_NOW="YYYY-MM-DD HH:MM" python3 watch.py --no-notify` (az idő **UTC**; a L/S, a Coinbase és az elnyelés ilyenkor ÉLŐ érték, nem korabeli). 1H-s setupnál (S10) add meg a `WATCH_UNTIL="YYYY-MM-DD HH:00"`-t is (az utolsó lezárt 1H gyertya NYITÁSA, UTC), különben az 1H adat nem vágódik le |
+| Kézi futtatás | `python3 watch.py --no-notify` · minta: `WATCH_SAMPLE=S1 python3 watch.py` · visszajátszás: `WATCH_NOW="YYYY-MM-DD HH:MM" python3 watch.py --no-notify` (az idő **UTC**; a L/S, a Coinbase és az elnyelés ilyenkor ÉLŐ érték, nem korabeli). 1H-s setupnál (S10) add meg a `WATCH_UNTIL="YYYY-MM-DD HH:00"`-t is (az utolsó lezárt 1H gyertya NYITÁSA, UTC), különben az 1H adat nem vágódik le. **Az 1H visszajátszás csak kb. 38 órára nyúlik vissza** (100 gyertya); régebbi S10-hez: `tools/fetch1h.py` + `tools/bt_audit.py` |
 | Teljes elemzés | `python3 elemzes.py` (benne: 4a) FlowX mélyelemzés = `flowx_deep.py`) |
 | Élő szintfigyelő | `python3 tools/level_watch.py` (lásd WF3) |
 | FlowX-újdonság | `python3 tools/flowx_discover.py` (az elemzes.py 0b) blokkja hívja, 6 órás gyorsítótár) |

@@ -4,7 +4,7 @@
 
 **Bemenet:** a felhasználó adatai (belépő, kiszállás, méret, tőkeáttétel); ami hiányzik, „nem közölt”.
 
-**Eszközök:** `WATCH_NOW` visszajátszás, OKX 1H/4H gyertyák, FlowX likvidációk.
+**Eszközök:** `WATCH_NOW` + `WATCH_UNTIL` visszajátszás, OKX 1H/4H gyertyák, FlowX likvidációk.
 
 **Kimenet:** TEENDŐ-sor → tények táblázatban → szabálykövetés → tanulság (bizonyított / feltételezés) → mi változik (ha változik).
 

@@ -22,7 +22,7 @@
 
 ## Kötelező szabályok
 - Ugyanaz az adatforrás és a gyertyadefiníció, mint élesben (OKX perp, lezárt gyertya).
-- Költség és csúszás nélküli R-ben számolunk, de ezt jelezzük.
+- **Költséggel (0,1% oda-vissza) mérünk**, a teljes elérhető idősoron, és összevetjük egy véletlen belépővel (dec. 23–24-i tanulság).
 - Az eredmény akkor is bekerül a dokumentumokba, ha negatív (a „nincs él” is tudás).
 
 ## Tiltott

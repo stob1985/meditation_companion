@@ -94,7 +94,7 @@ Dec. 11.: 20W MA 72 692, az ár −35% → shortnál fél méret. (50W 73 045 ·
 | **Megerősített áttörés** | „Többnyire a 2. visszateszt után” | 🔎 tesztelendő (az S6 az 1. visszateszt) |
 | **Nasdaq/S&P, dollár** | „Erősen korrelál, ha a NAS és az S&P esik, a BTC követi”; erős dollár = medvés. Ma: Nasdaq +1,5%, a BTC mégis a mélyhez nyomott | 🔎 nincs mérve; n=1 ellenpélda ma is |
 | **Dec. 22. 23:31 (Chento képe, az én olvasatom; ár akkor 48 718)** | Tervezett SHORT: belépő 50 652, stop 51 702 (+2,07%), cél 43 381 (6,9R); az ár 49 578-ig jutott → nem teljesült. Vonalak: 58 421 · 56 951 · 53 911 · 52 411 · 50 647 · 47 860 · 46 362 · 44 275 · 41 967 (piros) · 40 700. **Mérés** (`tools/bt_chento_limit.py`, ≥8%-os kilövés után limit short a csúcs fölött 2,2%-kal): teljesült 38%, 1R+BE/2R kezeléssel n=52 +0,04R; a 6,9R-es céllal n=52 −0,02R, 85% stop → **nincs él** (a vízszintes szint kiválasztását nem tudjuk mérni). |
-| **Dec. 20–21. (Chento képe Telegramon, az én olvasatom)** | SHORT ~46 980, stop ~47 83–47 86k, cél ~41 350 (≈6R) – szinte azonos a dec. 19-i S10-jelünkkel (47 006 / 47 971). LONG 42 904, stop 42 168, cél 47 825 (a dec. 17-i hedge-long). Vonalak: 50 647 · 47 825 · 46 362 · 44 275 · 41 967 · 40 700. **Mérés:** S10 távoli T2-vel nem jobb (2R +0,37R · 3R +0,39R · 4R +0,32R · 6R +0,30R, a 6R-t 3%-ban éri el; n=66). |
+| **Dec. 20–21. (Chento képe Telegramon, az én olvasatom)** | SHORT ~46 980, stop ~47,8–47,9k, cél ~41 350 (≈6R) – szinte azonos a dec. 19-i S10-jelünkkel (47 006 / 47 971). LONG 42 904, stop 42 168, cél 47 825 (a dec. 17-i hedge-long). Vonalak: 50 647 · 47 825 · 46 362 · 44 275 · 41 967 · 40 700. **Mérés:** S10 távoli T2-vel nem jobb (2R +0,37R · 3R +0,39R · 4R +0,32R · 6R +0,30R, a 6R-t 3%-ban éri el; n=66). |
 | **Dec. 19. (a felhasználó közlése)** | Short 47,8k (stop, cél, hedge-e: nem ismert). Lemérve analóg helyzetekben (medve, >12%, 24h ≥ +3%, limit +1,8%-kal az ár fölött, stop +1,7%): CHoCH↑ után n=30, +0,17R, 47% stop; CHoCH nélkül n=95, +0,05R → **gyenge, nem validált**. |
 | **Szintjei (dec. 17.)** | Long-limit 42,9k (hedge, Coinbase-en teljesült, utána „menj ki break-evenen” – túl lassan ért oda, nem jött zöld volumen); 40,7k a következő; 30,8k „végső kulcsszint”; max pain felfelé 57k; nézete: hosszú, kínzó oldalazás a sávban | ℹ️ elemzes 4c) |
 | **Konzisztencia** | „Egy setupot nem egy hívás alapján ítélsz meg, hanem elég adat és backteszt után” | ✅ ez a módszerünk (WF4) |
@@ -110,10 +110,10 @@ Dec. 11.: 20W MA 72 692, az ár −35% → shortnál fél méret. (50W 73 045 ·
 | **Dwell-vonalak (napi)** | „Flip = long, reject = short.” | **flip↓ +0,58R (n=23), reject↓ +0,18R (n=136)**; long-oldal ~0 | ✅ **S8 / S9 short** |
 | Dwell-vonalak (4H) | ugyanaz | ~0 (n=52–313) | ❌ |
 | **Likvidációs csomók** | „Hol a likviditás” → célpont | aszimmetria NEM irányjelző; a nagy medencét 180 napon belül 73%-ban eléri | célzóna, info |
-| **Letörés a 60 napos mélynél** | – | +1,2R (n=11) | ✅ S4 |
-| **7 napos mély letörése / visszateszt** | – | +0,60R / +0,44R (5%-on belül) | ✅ S5 / S6 |
-| **7 napos csúcs söprése** | „Söprés után short” | >12%: +0,32R; 5–12%: −0,62R | ✅ S7 (regime-szűrővel) |
-| **Felpattanás-long (napi EMA20)** | – | +0,34R (n=26), 1–2x | ✅ L3 |
+| **Letörés a 60 napos mélynél** | – | újramérve +0,3…+0,8R (n=13–15) | ✅ S4 |
+| **7 napos mély letörése / visszateszt** | – | S5 csak a 60n mély alatt: +0,9…+1,5R (n=6–7) · S6: +0,44R (nincs újramérve) | ✅ S5 / S6 |
+| ~~7 napos csúcs söprése~~ | „Söprés után short” | újramérve n=30: −0,09…−0,17R | ❌ S7 kikapcsolva |
+| **Felpattanás-long (napi EMA20)** | – | újramérve +0,25R (n=35), a véletlen long +0,27R | ⚠ L3, C-szint |
 | **Kapitulációs visszateszt-long** | Chento 40 850-en vett (a felhasználó közlése, dec. 7.) | +0,8R, de n=5 | 🧪 L4 kísérleti |
 | **NY-nyitás: első 10–15 perc után ellentétes** | „Press the opposite button” | **0 él** (n=138; nagy nyitómozgásnál a fade 38% nyerő) | ❌ |
 | **Money Flow (bálna/közép/retail)** | 1H/4H/24H nyomás | nincs múltbeli adat (FlowX csak élőben) | info |

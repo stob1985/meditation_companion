@@ -1,5 +1,7 @@
 # BTC Signal Engine (MVP)
 
+> ⚠ **RÉGI LEÍRÁS (2026 nyár).** A mai rendszer szabályai: `CLAUDE.md`, leltár: `docs/FEJLESZTESEK.md`. Az itteni élek és a kompozit irány NEM érvényesek döntésre.
+
 Egy kétrészes rendszer, ami a két képernyőképet reprodukálja:
 
 1. **Irány-motor** (1. kép: *P2+VDB v4*) – esemény-alapú valószínűségi modell

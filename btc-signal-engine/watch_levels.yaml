@@ -1,4 +1,4 @@
-# Belépési triggerek a watch.py-hoz (frissítve: 2026-11-30 09:30 HU, STATE.md 4. pont).
+# Belépési triggerek a watch.py-hoz (leírások frissítve: 2026-12-25; élő szintek: python3 tools/szintek.py).
 # Minden szint OKX BTC-USDT-SWAP árakon. A watch.py csak LEZÁRT 1H gyertyákat néz.
 crowd:                   # dec. 2-tól NEM kötelező (újravalidálás: gyenge, trend-függő él) – csak info + méret
   ls_short_min: 2.6      # short: ha L/S <= ennél → FÉL méret
@@ -27,16 +27,16 @@ setups:
   #   stop: 63300           # a 62,5k-s csomó (31M$) fölött
   #   targets: [59000, 57500]
   S5:
-    tier: A             # dec. 21.: Telegram CSAK A-szintre (a felhasználó döntése; A = mért átlag ≥ +0,5R)
+    tier: A             # szint: A ≥ +0,5R (régi vagy újramért átlag) · C = gyenge/kísérleti; Telegram: alert_tiers (dec. 22. óta A+B+C)
     stats: "ÚJRAMÉRVE dec. 23. (2020-10–2026-12, medve, költséggel): a 60n mély ALATT n=6–7, +0,9…+1,5R (kis minta) · >12% fölött n=23–26, −0,25…+0,09R → ott NINCS ÉL"
     side: short
-    desc: "sáv-letörés: 4H záró a 7 napos mély alatt (medve; csak a 60n mély alatt vagy >12%-kal fölötte)"
+    desc: "sáv-letörés: 4H záró a 7 napos mély alatt (medve; csak a 60 napos mély ALATT)"
     type: break_lo7_4h
     regime_band: [0, 999]  # dec. 23.: csak a 60n mély ALATT; >12% fölött az újramérésben nincs éle (a felhasználó: „a korábbi jeleket engedd el”)
-    stop_pct: 3           # backtest (OKX 4H 2021-11–2026-12, medve): <5% a 60n mély fölött n=30 → 53% 2R, +0,60R;
+    stop_pct: 3           # RÉGI backtest (felülírva, lásd stats): <5% a 60n mély fölött n=30 → 53% 2R, +0,60R;
     target_pcts: [3, 6]   #   >12%: n=21, +0,52R;  5–12%: n=19, −0,47R (ezt a checklist regime-pontja kiszűri)
   S6:
-    tier: C             # dec. 21.: Telegram CSAK A-szintre (a felhasználó döntése; A = mért átlag ≥ +0,5R)
+    tier: C             # szint: A ≥ +0,5R (régi vagy újramért átlag) · C = gyenge/kísérleti; Telegram: alert_tiers (dec. 22. óta A+B+C)
     stats: "medve 2021–2026: <5%-kal a 60n mély fölött 18 eset +0,44R · >12%-nál 16 eset +0,19R (gyengébb) · 5–12% kiszűrve"
     side: short
     desc: "visszateszt-short: a letört 7 napos mélyig visszamegy, majd 4H záró ismét alatta (3 napon belül)"
@@ -52,7 +52,7 @@ setups:
     type: sweep_hi7_4h
     stats: "ÚJRAMÉRVE dec. 23. (OKX 4H 2020-10–2026-12, medve, >12%, költséggel): n=30, −0,10…−0,17R → NINCS ÉL (a régi mérés: 25 eset, +0,32R)"
   S8:
-    tier: A             # dec. 21.: Telegram CSAK A-szintre (a felhasználó döntése; A = mért átlag ≥ +0,5R)
+    tier: A             # szint: A ≥ +0,5R (régi vagy újramért átlag) · C = gyenge/kísérleti; Telegram: alert_tiers (dec. 22. óta A+B+C)
     side: short
     desc: "dwell flip↓ (Chento): a napi záró egy dwell-blokk alá billen"
     type: dwell_flip_dn_1d
@@ -60,7 +60,7 @@ setups:
     leverage: "2–3x (a stop ~6–7%)"
     stats: "OKX napi 2018–2026: 23 eset, 52% érte el a 2R-t, +0,58R átlag (medve +0,90R, bika +0,40R)"
   S9:
-    tier: C             # dec. 21.: Telegram CSAK A-szintre (a felhasználó döntése; A = mért átlag ≥ +0,5R)
+    tier: C             # szint: A ≥ +0,5R (régi vagy újramért átlag) · C = gyenge/kísérleti; Telegram: alert_tiers (dec. 22. óta A+B+C)
     side: short
     desc: "dwell reject↓ (Chento): a napi gyertya alulról belekap egy dwell-blokkba és alatta zár"
     type: dwell_reject_dn_1d
@@ -68,14 +68,14 @@ setups:
     leverage: "2–3x (a stop ~7%)"
     stats: "OKX napi 2018–2026: 136 eset, +0,18R átlag (gyenge, de nagy minta; bika +0,27R, medve +0,06R)"
   S10:
-    tier: C             # dec. 21.: Telegram CSAK A-szintre (a felhasználó döntése; A = mért átlag ≥ +0,5R)
+    tier: C             # szint: A ≥ +0,5R (régi vagy újramért átlag) · C = gyenge/kísérleti; Telegram: alert_tiers (dec. 22. óta A+B+C)
     side: short
-    desc: "2 napos csúcs söprése, majd 1H záró vissza alá (csak >12%-kal a 60n mély fölött)"
+    desc: "2 napos csúcs söprése, majd 1H záró vissza alá (medvében az 5–12%-os sáv tiltva a 60n mély fölött)"
     type: sweep_hi2d_1h
     leverage: "5x, FÉL méret (gyenge él)"
     stats: "ÚJRAMÉRVE dec. 23. (OKX 1H 2020-10–2026-12, medve, költséggel): n=144–162, +0,08…+0,17R (±0,1), stop 41–55% → GYENGE"
   S4:
-    tier: A             # dec. 21.: Telegram CSAK A-szintre (a felhasználó döntése; A = mért átlag ≥ +0,5R)
+    tier: A             # szint: A ≥ +0,5R (régi vagy újramért átlag) · C = gyenge/kísérleti; Telegram: alert_tiers (dec. 22. óta A+B+C)
     stats: "ÚJRAMÉRVE dec. 23. (2020-10–2026-12, medve, költséggel): n=13–15, +0,3…+0,8R (±0,3–0,4); 2024 okt. óta −0,2…+0,3R (n=6–7) → gyengül"
     side: short
     desc: "letörés a 60 napos mélynél: 4H záró a mély +0,85% alatt (medve-regime)"
@@ -112,7 +112,7 @@ setups:
     leverage: "1–2x (a stop ~12%-ra van!)"
     stats: "ÚJRAMÉRVE dec. 23. (OKX napi 2018–2026, költséggel): fix 2R n=35, +0,25R (±0,23), 43% nyerő – a véletlen medve-long ugyanígy +0,27R → a jel nem ad hozzá; EMA10-trail +0,20R (±0,27)"
   L4:
-    tier: C             # dec. 21.: Telegram CSAK A-szintre (a felhasználó döntése; A = mért átlag ≥ +0,5R)
+    tier: C             # szint: A ≥ +0,5R (régi vagy újramért átlag) · C = gyenge/kísérleti; Telegram: alert_tiers (dec. 22. óta A+B+C)
     side: long
     desc: "kapitulációs visszateszt-long: ≥40% esés után ≥10% felpattanás, majd első visszatérés a mély +3%-áig"
     type: capit_retest

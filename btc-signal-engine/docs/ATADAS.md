@@ -19,13 +19,13 @@
 - Esemény-ablak: dec. 25. 08:00 UTC (09:00 HU) Deribit negyedéves lejárat, ±3 óráig nincs riasztás. Utána a `watch_levels.yaml` következő eseményét be kell írni.
 
 ## 3. Nyitott kérdések a felhasználóhoz
-1. Milyen áron lépett be és zárt dec. 24-én este (a naplóba kell)?
+0. **Belépett-e a dec. 25. 01:00-s L3 longba?** (belépő 49 209, stop 42 086) 1. Milyen áron lépett be és zárt dec. 24-én este (a naplóba kell)?
 2. Betegyük-e kísérleti long-riasztásnak a 4H 55 gyertyás csúcstörést (belépő: 4H záró a csúcs fölött; kiszállás: 4H záró a 20 gyertyás mély alatt)? Teljes időszak +3,22%/trade (n=87), 20W MA alatt +0,91% (n=34, nem bizonyított). **Kétszer ajánlottam, nem válaszolt; igen nélkül ne kapcsold be.**
 3. A dec. 24-i angol idézet („Expecting 50+, 51-52k, AFTER a daily close of 48.5k”) forrása. 4. A dec. 19-i short zárási ára. 5. A számla mérete.
 
 ## 4. Telegram: hogyan működik, és miért áll meg
 - **Kimenő riasztás:** külön óránkénti ütemezett feladat (`trig_01V1CZ4p1Z8BTX73CNbhpA1y`, xx:03), saját gépen fut, ettől a munkamenettől független.
-- **Bejövő üzenet:** `tools/tg_inbox.py --loop` egy Monitorban (30 perc, lejáratkor újra kell indítani), a munkamenet gépén. **Ha a felhős gép leáll vagy újraindul, a figyelő is leáll**, és csak a következő óránkénti ébresztés (xx:03) vagy egy chatüzenet indítja újra. Dec. 24-én a 19:04 utáni leállásnál a 19:52-es üzenet („Miert alltal le??”) csak 20:03-kor érkezett meg. Üzenet nem vész el, de késik. Ezt mondd is meg neki őszintén, válaszidőt ne ígérj.
+- **Bejövő üzenet:** `tools/tg_inbox.py --loop` egy Monitorban (30 perc, lejáratkor újra kell indítani), a munkamenet gépén. **Ha a felhős gép leáll vagy újraindul, a figyelő is leáll**, és csak a következő óránkénti ébresztés (xx:03) vagy egy chatüzenet indítja újra. Dec. 24-én a 19:04 utáni leállásnál a 19:52-es üzenet („Miert alltal le??”) csak 20:03-kor érkezett meg. Az üzenet jellemzően csak késik (ritkán elveszhet, ha a gép pont a feldolgozás közben áll le). Ezt mondd is meg neki őszintén, válaszidőt ne ígérj.
 - Monitor-parancs: `cd <repo>/btc-signal-engine && python3 -u tools/tg_inbox.py --loop 2>&1 | grep --line-buffered -E "TELEGRAM ÜZENET|Traceback"`, timeout 1800000, leírás „Telegram-üzenetek a felhasználótól”. **Egyszerre csak egy fusson, és csak egy munkamenetben** (két figyelő ütközik).
 - **Jóváhagyást kérő eszköz (Claude_Code_Remote: create_session, get_trigger, list_sessions, get_environment) megállítja a munkamenetet, amíg a felhasználó az appban nem dönt.** Dec. 24–25-én emiatt is állt a Telegram. Csak akkor hívd, ha a felhasználó épp az appban van.
 - Válasz: szöveg fájlba, `python3 tools/tg_inbox.py --send <fájl>`; csak a `TELEGRAM_CHAT_ID`-ről jövő üzenet számít. A tokent soha ne írd ki, ne kérd a chatben.
@@ -67,3 +67,10 @@
 **TradingView-tudnivalók:** a Pine-kódot innen nem lehet lefordítani, csak a felhasználó tudja kipróbálni; hibánál a hibaüzenet és a sorszám kell. „Your script has 2 declaration statements” = a régi kód is benne maradt (Ctrl+A → Delete, vagy új indikátor-lap). `btc_suite.pine` = `liq_map.pine` + `orderflow_suite.pine` összefésülve: a két forrást módosítsd, és abból készüljön újra. Riasztás: Condition: BTC-Suite → „Any alert() function call”. Orderbook és valós likvidációs feed Pine-ban nincs.
 
 **Egyéb technikai buktatók:** YouTube-felirat a felhőből nem tölthető le (a felhasználó bemásolja) · Binance futures élő (451), Bybit (403), Glassnode és Coinglass nem érhető el · OKX és Binance ára eltér (dec. 7.: a T1 csak a Binance-en teljesült) · e-mailt küldeni nem tudunk · matplotlibben a `$` jelet le kell tiltani (`text.parse_math: False`) · új gépen `python3 -m pip install -r requirements.txt`.
+
+## 9. Tudásvizsga (dec. 25.)
+Egy előzmény nélküli példány 30 kérdésre válaszolt csak ezekből a fájlokból. Minden szabályt, mérést és munkafolyamatot megtalált; a feltárt ellentmondásokat (S5, S7, L3, S10, napi záró, visszajátszás, szintek) dec. 25-én javítottuk. Ha két fájl mégis ellentmond: **`CLAUDE.md` > `docs/ALLANDO.md` és `docs/TAPASZTALATOK.md` > `watch_levels.yaml` leírásai > PLAYBOOK > STATE régi sorai**; a tényleges viselkedést mindig a `watch.py` kódja mutatja.
+- Nem ismert: számlaméret, tőzsde, díjak, hedge mód; több trade kiszállási ára.
+- Pótolandó: a dec. 25. utáni események (FOMC, CPI, havi lejárat) a `watch_levels.yaml`-ba, ellenőrzött forrásból.
+- Commit: a projekt szabálya szerint modell-azonosító nem kerül a repóba; a keretrendszer által kért attribúciós sor kivétel.
+- **ntfy-téma:** a `watch_levels.yaml`-ban lévő téma neve nyilvános, ezért bárki olvashatja vagy hamis üzenetet küldhet rá. **Csak a Telegram-bot üzenete számít jelnek.** A felhasználónak jelezve dec. 25-én.

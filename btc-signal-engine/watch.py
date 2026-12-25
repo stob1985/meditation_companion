@@ -637,7 +637,7 @@ if __name__ == "__main__":
         last_line = [l for l in text.splitlines() if l.startswith("Ár ")][:1]
         hb = ("✅ Figyelő él – napi életjel\n" if ok else "⚠ Figyelő él, DE az önellenőrzés HIBÁS – szólj a fő sessionben!\n") + \
              f"Önellenőrzés: {'OK' if ok else 'HIBA'} ({st.stdout.count('OK ')} / {st.stdout.count('OK ') + st.stdout.count('HIBA')})\n" + \
-             ("\n".join(last_line)) + "\nAktív setupok: " + ", ".join(yaml.safe_load(open(os.path.join(HERE, "watch_levels.yaml")))["setups"].keys())
+             ("\n".join(last_line)) + "\nAktív setupok: " + ", ".join(k for k, v in yaml.safe_load(open(os.path.join(HERE, "watch_levels.yaml")))["setups"].items() if v.get("validated", True))
         print(notify(hb, title="BTC figyelo eletjel", priority="low"))
     if os.environ.get("WATCH_SAMPLE") and "--send" in sys.argv:
         print(notify("\n\n".join(PUSH + DATA), title="BTC MINTA", priority="default"))

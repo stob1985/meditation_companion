@@ -10,7 +10,7 @@
 
 ## Lépések
 1. Határozd meg a figyelt eseményeket a watch.py logikájával (pl. S10: Hh = a lezárt 1H [-54:-6] csúcsa; söprés: 1m csúcs > Hh × 1,001; érvénytelenítés: 4H záró a szint fölött).
-2. Indítás: `python3 tools/level_watch.py --mode sweep --invalid-4h-above <szint>` (háttérben, max 2 óra). A futás az első eseménynél kilép.
+2. Indítás: `python3 tools/level_watch.py --mode sweep --invalid-4h-above <szint>` (háttérben, időkorlátot te adj, pl. `timeout 7200`). A futás az első eseménynél kilép.
 3. Mondd meg a felhasználónak: mit figyel, melyik szintet, meddig, és hogy a Telegram-routine is fut.
 4. Esemény esetén:
    - **söprés** → jelezd, hogy ez még NEM belépő; a belépőhöz az 1H záró kell vissza a szint alá. Indítsd újra `--mode close`-zal (csak a RIASZTÁS-t és az érvénytelenítést figyeli).

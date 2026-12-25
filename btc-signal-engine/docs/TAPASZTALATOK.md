@@ -56,7 +56,7 @@
 | Limit-belépő „kicsivel a likvidációs csomó alá” (dec. 19., `tools/bt_liq_limit.py`, PROXY-térkép, OKX 4H 2020-05–2026-12; a legerősebb live csomó 1–6%-ra, stop csomó ± ATR, T1 1R + BE, T2 2R) | SHORT medve >12%: +0,13 / +0,14 / +0,13R (n=91–97, eltolás 0,2 / 0,5 / 1%) → stabil, de gyenge, nem jobb az S10-nél (+0,18R) és az S7-nél (+0,32R); medve 5–12%: −0,13 / −0,12 / +0,07R. LONG medve: −0,03 / +0,17 / +0,10R → az eltolástól függ (instabil), 0–5%: −0,10 / +0,13 / −0,26R. Összesen short −0,05…+0,04R, long +0,05…+0,13R. A FlowX-hőtérképnek csak ~17 napos előzménye van, valódi FlowX-szel nem mérhető. **Nem validált → Telegram-jel nincs.** |
 | Limit short +2,2%-kal az ár fölött (a felhasználó 48,1k-s ötlete, dec. 19., `tools/bt_short_analog.py`; OKX 4H 2021–2026, medve, >12%, 24h ≥ +3%, stop +1,7%) | +CHoCH↑ 24 órán belül: n=51, a limit 51%-ban teljesült, akkor +0,13R, 50% stop · CHoCH-feltétel nélkül: n=153, 54% teljesült, +0,14R, 45% stop. Azonnali short ugyanott: −0,08 / −0,14R. Ilyen helyzetben 3 napon belül az ár 71%-ban +2,2%-ot, 43–46%-ban +4%-ot is emelkedett. **Gyenge → nem validált.** |
 | Chento 47,8k-s shortja: stop-távolság (dec. 19., `tools/bt_short_analog.py 0.018 <stop>`, ugyanazok a helyzetek) | CHoCH↑ után (n=30 teljesült): stop +1,7% → +0,17R · +2,5% → +0,27R · +3,5% → +0,12R · +5% → +0,20R. CHoCH nélkül (n=95): +0,05 / +0,32 / +0,19 / +0,09R. A +2,5% a legjobb mindkettőben (47,8k-ról ≈ 48 990: a 48 715-ös 7 napos csúcs és a 48,5k-s csomó mögött), de a sor nem monoton → zajos, kis n. **Nem validált.** |
-| S10 távoli második céllal (Chento dec. 20-i ~6R-es célja; OKX 1H 2024-10–2026-12, ár < 20W MA, >12%, n=66, T1 1R-nél fele + BE) | T2 2R/72h +0,37R (29% éri el) · 3R/120h +0,39R (17%) · 4R/240h +0,32R (11%) · 6R/240h +0,30R (3%). A stop mindegyiknél ~30%. **A távoli cél nem javít → marad az 1R/2R.** |
+| *(rövidebb, költség nélküli minta, mint az érvényes +0,08…+0,17R)* S10 távoli második céllal (Chento dec. 20-i ~6R-es célja; OKX 1H 2024-10–2026-12, ár < 20W MA, >12%, n=66, T1 1R-nél fele + BE) | T2 2R/72h +0,37R (29% éri el) · 3R/120h +0,39R (17%) · 4R/240h +0,32R (11%) · 6R/240h +0,30R (3%). A stop mindegyiknél ~30%. **A távoli cél nem javít → marad az 1R/2R.** |
 | Likviditás-aszimmetria mint irány („fent több → oda megy”) | 38% fel vs 51% alapráta |
 | Tömeg L/S (OKX) mint kapu | újramérve gyenge, instabil → csak info / fél méret |
 | Coinbase-prémium | nem monoton, a félidők ellentmondanak |
@@ -76,7 +76,7 @@
 
 1. **Stop a legközelebbi nagy likvidációs csomó MÖGÉ** a fix % helyett (dec. 16: a 44 109-es S5-stop közvetlenül a 44,0k-s, 195M$-os short-csomó alatt volt → kiütötte). Adat: proxy-likviditás (engine/liquidity.py) a múltra, FlowX-napló előre.
 2. **Runner / trailing stop** S4/S5/S6-ra (R:R 1:4 felé; most minden fix 2R).
-3. ~~„LIMIT SHORT előkészítés” riasztás~~ **dec. 17.: a felhasználó döntése – NEM kell, marad csak az S10.** (a 2 napos csúcson előre, >12%-os sávban: +0,21R, n=44 vs S10 +0,16R, n=33; az 5–12%-os sávban mindkettő negatív). A különbség kicsi → **a felhasználó döntésére vár** (dec. 16-án felajánlva).
+3. ~~„LIMIT SHORT előkészítés” riasztás~~ **dec. 17.: a felhasználó döntése – NEM kell, marad csak az S10.** (a 2 napos csúcson előre, >12%-os sávban: +0,21R, n=44 vs S10 +0,16R, n=33; az 5–12%-os sávban mindkettő negatív).
 4. Smart money + FlowX-napló validálás (~2027 jan. közepe).
 5. Likviditás-gyűrűk a hőtérkép-naplóból.
 6. Sáv közepe, követés hiánya, szűk sáv kitörése, Nasdaq-kapcsolat (B pont).
@@ -85,6 +85,9 @@
 9. Footprint/order-flow naplózása a flowx_snap-ba (csak néhány óra érhető el visszamenőleg).
 
 10. **Chento-átiratokból (dec. 25.):** túllövés/előreelőzés a szinteknél, dwell vs véletlen szint, áttörés likvidáció-méret szerint, kisbefektető/bálna eltérés, orderszám → `docs/CHENTO_TELJES.md` 10. pont.
+
+11. **S6, S8, S9 újramérése** hosszú idősoron, költséggel, véletlen-kontrollal (az S8 A-szinten riaszt!).
+12. **S10 a 0–5%-os sávban:** a kód átengedi, külön nincs mérve. 13. S10-, S8- és L4-eset a `watch_selftest.py`-ba.
 
 ## E) SAJÁT HIBÁIM → SZABÁLY (hibanapló)
 
@@ -106,7 +109,7 @@
 | dec. 19. | A szintmeghatározásnál a FlowX-hőtérképből csak a legközelebbi 8 sávot (47–50k / 43–46,5k) közöltem, a távoli csomókat (fent 53,5–54,5k 499M$, 58,5k 118M$; lent 41–42,5k, 36–36,5k 464M$) és az ürességeket (38–41k 0M$, 50–53k 135M$) nem. A felhasználó szólt. A FlowX nyilvános API 35 950–58 800 között ad adatot (a modell legkisebb tőkeáttétele 5x), 28k-s szint nincs benne | a flowx_deep heatmap() csak a 8 legközelebbit írta ki | #4: a flowx_deep 5) mostantól a teljes tartományt is kiírja (≥40M$ sávok + 3000$-os zónák + a lefedett ártartomány) |
 | dec. 23. | A Telegram-válasz késett: a 06:15-ös (HU) üzenetre 06:42-kor indult a munka, pedig „percen belüli” választ ígértem. Az ok nem ismert (a munkamenet ébredése késett) | nem mért válaszidőt ígértem | #6: a tg_inbox.py azonnal visszaigazol; válaszidőre nincs ígéret |
 | dec. 23. | A dec. 22-i „a likviditás 24 óra alatt megháromszorozódott” állítás hibás alapú volt: a flowx_deep 5) „±5% (24h előtt)” sora az ár túloldali sávjait is beszámolta, és a régi keretet a mostani árhoz mérte | nem ellenőriztem a sor számítását | #5: a sor javítva, az összevetés kivéve |
-| dec. 23. | Az S7-et és az S5 >12%-ot „validáltként” és A/B-szintként közöltem, pedig rövid, költség nélküli mintán nyugodtak | nem volt hosszabb idősoros, költséges ellenőrzés | WF4: a setupot a teljes elérhető idősoron, költséggel, több definícióval is le kell mérni (`tools/bt_audit.py`). S8, S9, L3 még nincs így újramérve |
+| dec. 23. | Az S7-et és az S5 >12%-ot „validáltként” és A/B-szintként közöltem, pedig rövid, költség nélküli mintán nyugodtak | nem volt hosszabb idősoros, költséges ellenőrzés | WF4: a setupot a teljes elérhető idősoron, költséggel, több definícióval is le kell mérni (`tools/bt_audit.py`). S6, S8, S9 még nincs így újramérve (az L3 dec. 23-án megvolt) |
 | folyamatos | Kontextusvesztés a hosszú beszélgetésben; a felhasználónak kellett emlékeztetnie | a szabályok a beszélgetésben éltek, nem a repóban | ez a dokumentumrendszer + WF8 |
 | dec. 24. | Az S10-jelnél a Telegramon saját számítású belépő-határt írtam (49 120), a rendszeré 49 422 volt, és az ár (49 398) már alatta volt; kb. 10 másodperc múlva javítottam | a kézi `watch.py --no-notify` nem írta ki a határt, fejből pótoltam | a határ mostantól a kimenetben van (`BELÉPŐ-HATÁR` sor); csak onnan másolható, és az árat ehhez kell mérni a TEENDŐ előtt |
 

@@ -62,7 +62,7 @@ def main():
     print(f"=== TELJES ELEMZÉS (Chento-ellenőrzőlista) · {now.astimezone(ZoneInfo('Europe/Budapest')):%Y-%m-%d %H:%M} HU ===\n")
     d1, h4 = df_of("1Dutc", 300), df_of("4H", 300)
     px = float(h4.close.iloc[-1])
-    print("1) DWELL-ZÓNÁK (flip = long, reject = short – NEM validált)")
+    print("1) DWELL-ZÓNÁK (napin a short oldal = S8/S9; a long oldal és a 4H NEM validált)")
     print(dwell_view("Napi", d1)); print(dwell_view("4H", h4)); print()
 
     print("2) LIKVIDÁCIÓS CSOMÓK (FlowX, minden tőzsde)")

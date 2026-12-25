@@ -7,7 +7,7 @@
 **Eszközök:** `watch.py --no-notify`, `WATCH_NOW` visszajátszás, `flowx_deep.py` (hőtérkép), `hedge_calc.py` (csak hedge esetén).
 
 ## Lépések
-1. Ellenőrizd, valóban volt-e jel: `python3 watch.py --no-notify` most, és visszajátszás a jelzett órára: `WATCH_NOW="<UTC idő>" python3 watch.py --no-notify`.
+1. Ellenőrizd, valóban volt-e jel: `python3 watch.py --no-notify` most, és visszajátszás a jelzett órára: `WATCH_NOW="<UTC idő>" WATCH_UNTIL="<utolsó lezárt 1H gyertya nyitása, UTC>" python3 watch.py --no-notify` (a WATCH_UNTIL az 1H-s S10-hez kell).
 2. Ha volt: az ár még a „ne lépj be X alatt/fölött” határon belül van? Ha nincs → TEENDŐ: semmi (lemaradtunk, nem kergetjük).
 3. Méret: teljes vagy FÉL (20W MA, S10, kísérleti setup, L/S ellene). Max tőkeáttétel = 100 ÷ (2 × napi ATR%).
 4. Nyitott pozíciónál: a likvidációs ár a stop előtt vagy után van? Ha előtte: méretet csökkenteni vagy tőkeáttételt csökkenteni, hogy a stop üssön előbb.
