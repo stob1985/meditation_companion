@@ -12,6 +12,9 @@ events:                  # esemény-ablak: ±window_h órán belül nincs "tök�
   - {t: "2026-12-04 08:00", window_h: 2, name: "Deribit lejárat (58k put 6,4k BTC)"}
   - {t: "2026-12-09 19:00", window_h: 3, name: "FOMC kamatdöntés (19:00 UTC) + Powell-sajtótájékoztató"}
   - {t: "2026-12-25 08:00", window_h: 3, name: "Deribit negyedéves lejárat (~163k BTC)"}
+  - {t: "2027-01-13 13:30", window_h: 2, name: "USA-infláció (CPI, decemberi adat)"}  # bls.gov naptár (keresőből); a ±2 óra szokásos érték, nincs mérve
+  - {t: "2027-01-27 19:00", window_h: 3, name: "FOMC kamatdöntés (19:00 UTC) + sajtótájékoztató"}  # federalreserve.gov, dec. 25-én ellenőrizve
+  - {t: "2027-01-29 08:00", window_h: 2, name: "Deribit havi lejárat (~83k BTC opció, dec. 25-i OI)"}  # Deribit API
 alert_tiers: [A, B, C]   # dec. 22.: a felhasználó kérése – „minden szintről jöjjön riasztás” (dec. 21–22. között csak A volt)
 lookback_bars: 6         # ennyi lezárt 1H gyertyán belül kell a zónaérintésnek lennie
 

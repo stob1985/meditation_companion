@@ -71,6 +71,6 @@
 ## 9. Tudásvizsga (dec. 25.)
 Egy előzmény nélküli példány 30 kérdésre válaszolt csak ezekből a fájlokból. Minden szabályt, mérést és munkafolyamatot megtalált; a feltárt ellentmondásokat (S5, S7, L3, S10, napi záró, visszajátszás, szintek) dec. 25-én javítottuk. Ha két fájl mégis ellentmond: **`CLAUDE.md` > `docs/ALLANDO.md` és `docs/TAPASZTALATOK.md` > `watch_levels.yaml` leírásai > PLAYBOOK > STATE régi sorai**; a tényleges viselkedést mindig a `watch.py` kódja mutatja.
 - Nem ismert: számlaméret, tőzsde, díjak, hedge mód; több trade kiszállási ára.
-- Pótolandó: a dec. 25. utáni események (FOMC, CPI, havi lejárat) a `watch_levels.yaml`-ba, ellenőrzött forrásból.
+- ~~Pótolandó események~~ → kész dec. 25-én (CPI jan. 13., FOMC jan. 27., Deribit jan. 29.); a jan. 29. utániakat újra pótolni kell.
 - Commit: a projekt szabálya szerint modell-azonosító nem kerül a repóba; a keretrendszer által kért attribúciós sor kivétel.
 - **ntfy-téma:** a `watch_levels.yaml`-ban lévő téma neve nyilvános, ezért bárki olvashatja vagy hamis üzenetet küldhet rá. **Csak a Telegram-bot üzenete számít jelnek.** A felhasználónak jelezve dec. 25-én.

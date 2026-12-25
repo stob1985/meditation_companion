@@ -16,7 +16,7 @@
 - **Dec. 21.: a régi statikus szintek törölve** (S1 62,3k, S3 65,5k, L2 61,7k kikapcsolva a watch_levels.yaml-ban; a 47,8k/48,1k ötletek lejártak). Selftest OK. Új, FlowX-alapú zónatérkép: lásd a dec. 21-i választ (a zónák csak HOL-t mutatnak; belépőt csak validált trigger ad).
 - *(felülírva dec. 22-én)* **Dec. 21. – a felhasználó döntése: Telegram CSAK A-szintű setupra (S4, S5, S8).** B (S7, L3) és C (S6, S9, S10, L4) árfeltétele csak a kézi futásban látszik („NEM tökéletes: …-szintű”). `tier` mező a watch_levels.yaml-ban, kapu a watch.py checklistjében. Selftest 10/10 OK.
 - **Dec. 22. 06:27 HU – a felhasználó (Telegramon): „minden szintről jöjjön riasztás”** → `alert_tiers: [A, B, C]`; a szint az üzenetben. Selftest OK, S7-visszajátszás (2026-08-07) ✅ TÖKÉLETES, B-szint.
-- Óránkénti Telegram-routine él. Esemény-ablak: Deribit negyedéves lejárat dec. 25. 08:00 UTC ±3 óra.
+- Óránkénti Telegram-routine él. Esemény-ablakok (dec. 25-én pótolva, UTC): CPI 2027-01-13 13:30 ±2h · FOMC 2027-01-27 19:00 ±3h · Deribit havi lejárat 2027-01-29 08:00 ±2h. Selftest 10/10 OK.
 - Nyitott munkák: TAPASZTALATOK D) lista.
 
 ## 1. Mit validáltunk (ami működik és ami NEM)
