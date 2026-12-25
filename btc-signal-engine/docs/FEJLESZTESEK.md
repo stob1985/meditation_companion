@@ -8,6 +8,7 @@
 | `watch.py` + `watch_levels.yaml` | óránkénti belépő-figyelő: S4–S10, L3, L4; regime, esemény-ablak, szintek (A/B/C), Telegram-riasztás, duplikáció-szűrő, `BELÉPŐ-HATÁR` sor | `python3 watch.py --no-notify` (kézi) |
 | `tools/szintek.py` | az élő setupok pontos triggerszintjei most | `python3 tools/szintek.py` |
 | `elemzes.py` | teljes elemzés a Chento-ellenőrzőlista szerint: dwell, likviditás, valós likvidáció, ETF, smart money, FlowX-mélyelemzés, SMC, Chento szintjei, időzítés, makró, setupok | `python3 elemzes.py` (kb. 2 perc; a TELJES kimenetet kell elolvasni) |
+| `tools/szerkezet.py` | piaci szerkezet (BOS/CHoCH) 15m, 1H, 4H gyertyán, a következő töréspontokkal; az `elemzes.py` 4b2) blokkja is ezt írja ki (dec. 25., info) | `python3 tools/szerkezet.py` |
 | `flowx_deep.py` | 12 FlowX-blokk: ár és forgalom, funding, CVD, valós likvidáció, hőtérkép, orderbook-falak, ETF, Hyperliquid, volumenprofil és VWAP, order-flow 15 perc, footprint, 24h vs 7 nap | az elemzes.py hívja |
 | `tools/tg_inbox.py` | kétirányú Telegram | `--loop` / `--once` / `--send FÁJL` / `--send-text` |
 | `tools/level_watch.py` | percenkénti élő szintfigyelő (WF3) | lásd WF3 |

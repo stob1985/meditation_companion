@@ -183,6 +183,14 @@ def main():
         print(f"   CHoCH↑-hoz 4H záró kell {fmt(d.h[lastH])} fölött (utolsó swing-csúcs)")
     print()
 
+    print("4b2) SZERKEZET 15m / 1H / 4H (tools/szerkezet.py; a záró ideje HU; NEM validált)")
+    try:
+        import subprocess
+        r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools", "szerkezet.py")], capture_output=True, text=True, timeout=60)
+        print(r.stdout if r.returncode == 0 else "   HIBA: a szerkezet nem jött le")
+    except Exception as ex:
+        print("   szerkezet: HIBA", type(ex).__name__)
+
     print("4c) CHENTO SZINTJEI ÉS POZÍCIÓI (stream, az ő diszkrecionális szintjei, NEM validált – info)")
     print("   dec. 22. 23:31 (kép): tervezett short 50 652, stop 51 702, cél 43 381 · szintek fent 47 860 / 50 647 / 52 411 / 53 911 / 56 951, lent 46 362 / 44 275 / 41 967 / 40 700 · mérve: nincs él (n=52, +0,04R)")
     print("   dec. 22. (a kilövés előtt): short 45,6k-ról (a nagyobb láb), long 44,2k-ról · kulcsszint 44,2k · „max pain” 57k, utána új mélyek · V-alakú fordulatot nem vár")
