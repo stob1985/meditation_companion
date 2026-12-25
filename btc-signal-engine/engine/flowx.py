@@ -78,3 +78,13 @@ def book_binance(symbol="BTCUSDT"):
     d = _j("/api/proxy?url=" + up.quote(f"https://fapi.binance.com/fapi/v1/depth?symbol={symbol}&limit=1000", safe=""))
     b = [(float(p), float(q)) for p, q in d["bids"]]; a = [(float(p), float(q)) for p, q in d["asks"]]
     return {"bid_usd": sum(p * q for p, q in b), "ask_usd": sum(p * q for p, q in a), "lo": b[-1][0], "hi": a[-1][0]}
+
+
+def oi_history(symbol="BTCUSDT"):
+    """Nyitott kötésállomány tőzsdénként, percenként, 24h (nyilvános tRPC-végpont; openInterest = BTC, openInterestUsd = $)."""
+    r = requests.post(B + "/trpc/openInterest.history?batch=1", json={"0": {"symbol": symbol}}, timeout=60)
+    r.raise_for_status()
+    d = r.json()[0]["result"]["data"]; out = {"Bybit": d["bybit"], "BloFin": d["blofin"], **d["byExchange"]}
+    # a 24 órával korábbi kiinduló mérés külön mezőben jön
+    seed = {k.lower(): v for k, v in (d.get("seedByExchange") or {}).items()}
+    return {k: ([seed[k.lower()]] if k.lower() in seed else []) + v for k, v in out.items() if v}

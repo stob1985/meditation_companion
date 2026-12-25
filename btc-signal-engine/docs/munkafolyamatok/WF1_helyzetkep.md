@@ -25,7 +25,10 @@
    - order-flow az utolsó 15 percben tőzsdénként + nagy tételek (flowx_deep 10)
    - footprint: elnyelés/volumen a kulcsszinteken (flowx_deep 11)
    - hőtérkép 24h vs 7 nap (flowx_deep 12)
+   - **nyitott kötésállomány 11 tőzsdén (flowx_deep 13), bázis és agresszív vételi arány (14), Hyperliquid-tárcák 11 szegmensben (15), order blockok (16)** – dec. 25., a felhasználó kérése: „hogy mindig nézze meg őket”
+   - 15m/1H/4H szerkezet: BOS/CHoCH (elemzes 4b2)
    - Chento legutóbbi szintjei és pozíciói (elemzes 4c, info)
+3a. **Ha a felhasználó FlowX-képernyőképet vagy PDF-et küld:** minden képet és oldalt nagyítva, végig olvass el; vesd össze a saját számokkal; ami nálunk nincs meg, azt mondd ki, keresd meg a nyilvános végpontját, és építsd be. Eltérésnél előbb az időablakot nézd (kezdő gyertya, lezárt/futó óra).
 3b. **Menj végig a `docs/CHENTO_FLOWX.md` mesterlistán** (4. pont ellenőrzőlista). Ha a 0b) sor új FlowX-elemet jelez: vizsgáld meg (WF6), és ha hasznos, építsd be még ebben a munkamenetben.
 4. Vesd össze: a validált setup mit mond (döntés), a kontextus mit mond (info). Ha ellentmondanak, a setup dönt, az ellentmondást megemlíted.
 5. Írd meg a választ a KOMMUNIKACIO.md szerint.

@@ -71,6 +71,8 @@ Kötelező a „tökéletes” jelhez: R:R ≥ 2, nincs ellentétes nyitott poz�
 - `/api/proxy`: csak Binance depth limit=1000.
 - `/api/order-flow/history?symbol=BTCUSDT&exchanges=binance,bybit,okx,coinbase,hyperliquid,bitget&from=<unix s>&to=<unix s>`: **legfeljebb 15 perc**, sorozat tőzsdénként és piactípusonként, másodperces vödrök `[t, vétel$, eladás$, db]` (flowx_deep 10).
 - `/api/footprint/history?symbol=BTCUSDT&interval=3600&marketType=perp&exchanges=binance,bybit,okx&step=0.5&end=<unix s, órára kerekítve>&limit=N`: csak `step=0.5` jó; szint `[i, vétel BTC, eladás BTC, vétel$, eladás$]`, ár = i × step; csak néhány óra visszamenőleg (`coverageStart`) (flowx_deep 11).
+- `POST /trpc/openInterest.history?batch=1`: OI 11 tőzsdén, percenként, 24h (`openInterest` = BTC, `openInterestUsd` = $). Hyperliquid-szegmensek: `/api/hyperliquid/cohorts/<id>/positioning`, id: pnl-exceptional, -strong, -positive, -drawdown, -deep-drawdown, -severe-drawdown, equity-apex, -whale, -large, -medium, -small.
+- A Market Data „Kumulatív volumendelta” száma az ELSŐ félórás gyertyát nem számolja bele (0-ról indul), ezért eltér a sima 24 órás összegtől (dec. 25.: 226,8 vs 181,8M$; az első gyertya −45,0M$).
 - legacy.flowx.trade: ugyanazok + `/api/prices`, `/api/liquidations?symbol=BTCUSDT&limit=&recentLimit=` (perces vödrök).
 - Gazdasági naptár: bejelentkezés kell → nem használjuk.
 - Új funkciók keresése: `python3 tools/flowx_discover.py [--force]`, ismert lista: `docs/flowx_api_ismert.txt`.

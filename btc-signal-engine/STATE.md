@@ -8,6 +8,8 @@
 
 **Frissítve: 2026-12-24 21:05 HU (20:05 UTC) – új munkamenetnek: `docs/ATADAS.md`.** **Dec. 25. 15:00 HU: S10 SHORT jel (3. pont);** a 01:00-s L3 long lejárt, a felhasználó nem lépett be. Dec. 24.: a 19:00-s S10 short határon belül nem volt elérhető (3. pont).
 
+**Dec. 25. 20:30 HU:** a felhasználó állandó kérése: a FlowX minden oldalát mindig nézd át (Terminál, Market Data, Bálnaelemzések, Likvidálások). Beépítve: `flowx_deep.py` 13–16 (OI 11 tőzsdén, bázis, Hyperliquid-szegmensek, order block közelítés), CVD-ablak idő szerint javítva, a felderítő minden nyilvános oldalt néz. A „hozam órák/napok szerint” dobozt lemértük: nincs éle. Riasztás nem volt; ár 49 380 (OKX).
+
 *Előző bejegyzés, 2026-12-23 07:05 HU* – a korábbi szintek és jelek elengedve (a felhasználó kérése), újraszámolva: `python3 tools/szintek.py`
 - Ár 47 114 (OKX perp). Regime: BEAR; 60n mély 40 787 → +15,5%; short-tiltósáv 42 826–45 682. A felhasználó pozíciója: nem ismert.
 - **S10** söprés > 49 627, majd 1H záró < 49 578 (előző ≥ 49 479); kb. dec. 25. 05:00 HU-ig, ha nincs új csúcs · **L3** napi záró > ~48 613, stop 42 086 · **S4** 4H záró < 41 134 · **S5** 4H záró < 40 787 · **L4** ≤ 42 011, stop 38 748 · S8/S9 59k fölött.

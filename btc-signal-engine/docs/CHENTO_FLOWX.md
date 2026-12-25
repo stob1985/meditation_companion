@@ -21,12 +21,18 @@
 | 11 | Elnyelés és volumen a kulcsszinten (footprint) | flowx_deep 11) (Binance+Bybit+OKX perp, 1H árszintenként) + elnyelés-detektor | ℹ️ 🔎 (dec. 17-től; csak néhány óra visszamenőleg) |
 | 12 | Orderbook-falak | flowx_deep 6) | ℹ️ |
 | 13 | Funding tőzsdénként (spot vs futures különbség) | flowx_deep 2) | ℹ️ |
-| 14 | Tőzsdeminőség: OI/forgalom < 20% → B-book / wash | flowx_deep 1) (forgalom-megoszlás) | ℹ️ részben (tőzsdénkénti OI nincs a nyilvános végpontokban) |
+| 14 | Tőzsdeminőség: OI/forgalom < 20% → B-book / wash | flowx_deep 1) (forgalom) + 13) (OI 11 tőzsdén) | ℹ️ (dec. 25-től teljes; a korábbi „nincs nyilvános OI-végpont” TÉVES volt) |
 | 15 | ETF-áramlás (alaponként is) | flowx_deep 7), watch.py info-sor | ✅ 5 nap < −1 Mrd$ → +10 nap −6,7% (trendfüggő) |
 | 16 | Hyperliquid smart money (pnl-exceptional) | flowx_deep 8), hl_log napló | ℹ️ 🔎 validálás ~2027 jan. közepe |
 | 17 | Volumenprofil (POC/VAH/VAL), VWAP, előző nap/hét H/L | flowx_deep 9) | ℹ️ |
 | 18 | Gazdasági naptár (FlowX menüpont) | ⛔ bejelentkezés kell → az eseményeket kézzel vesszük fel (`watch_levels.yaml: events`) | ⛔ |
 | 19 | Legacy felület (legacy.flowx.trade) | ugyanazok a végpontok (+ /api/prices, /api/liquidations) | ℹ️ |
+| 47 | Market Data: nyitott kötésállomány, 11 tőzsde (összes + tőzsdénként, 1/4/12/24h) | flowx_deep 13) – BTC-ben nézd, a $-változásban az ár is benne van | ℹ️ 🔎 (dec. 25-től) |
+| 48 | Market Data: bázis (Binance perp–spot), agresszív vétel aránya | flowx_deep 14) | ℹ️ 🔎 (dec. 25-től) |
+| 49 | Bálnaelemzések: 11 tárcaszegmens long/short (nyereség és számlaméret szerint), összes érme | flowx_deep 15) | ℹ️ 🔎 (dec. 25-től) |
+| 50 | Terminál-grafikon SMC (order block, Weak High) | flowx_deep 16) közelítés + elemzes 4b2) szerkezet; a pontos FlowX-rajz csak képernyőképről | ℹ️ NEM validált (dec. 25-től) |
+| 51 | Market Data: átlagos hozam órák / hétnapok szerint (1M) | `tools/bt_orak_napok.py` | ❌ n=79 hónap: az előző havi legjobb és legrosszabb óra/nap között a következő hónapban 0,00% a különbség |
+| 52 | Market Data: kereskedési időszak hozama (USA / Európa / Ázsia) | a felületen; az irány-állítás a 39. sorban lemérve | ❌ irányként |
 
 ## 2. Időzítés és makró
 
@@ -73,6 +79,6 @@
 ## 4. Teendő minden helyzetképnél (WF1 3. lépés)
 
 - [ ] Az `elemzes.py` lefutott, és a 0b) FlowX-újdonság sor rendben van (vagy az új elemet megvizsgáltam).
-- [ ] Az 1–19. sor adatai benne vannak a válaszban (vagy jelölve, mi hiányzik).
+- [ ] Az 1–19. és a 47–50. sor adatai benne vannak a válaszban (vagy jelölve, mi hiányzik).
 - [ ] A 20–23. sor: van-e esemény vagy NY-nyitás a következő órákban (és hogy ezek ❌ / ✅).
 - [ ] A 🔎-sorokhoz megfigyelés (pl. elnyelés a footprintben a kulcsszinten) → csak „info / NEM validált” címkével.

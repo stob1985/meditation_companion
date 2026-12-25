@@ -15,6 +15,8 @@
 11) Footprint (Binance+Bybit+OKX perp, 1H, árszintenként vétel/eladás): POC, delta, hol volt a legtöbb eladás/vétel
     (Chento: „a kulcsszinten elnyelést és volument akarok látni”) – csak az utolsó néhány óra érhető el
 12) Likvidációs hőtérkép 24h vs 7 nap nézet ±5/8/10% (Chento mindkettőt nézi)
+13) Nyitott kötésállomány 11 tőzsdén (tRPC, dec. 25.)   14) Bázis perp–spot, agresszív vételi arány
+15) Hyperliquid-tárcák 11 szegmensben (BTC)   16) FlowX-SMC order blockok közelítése (1H)
 FONTOS (mérve, STATE.md): a pénzáramlás / CVD önmagában NEM jelez előre (dec. 16.). Ezek leíró adatok:
 megmutatják, mi történik és hol vannak a szintek – a belépőt a validált setupok adják.
 """
@@ -65,20 +67,28 @@ def ohlc(ex, iv=3600, n=24, mt="perp"):
     return pd.DataFrame(fx._j(f"/api/ohlc?symbol=BTCUSDT&interval={iv}&exchange={ex}&limit={n}&marketType={mt}", 60))
 
 
+def lezart(d, iv=3600):
+    """Csak a tényleg lezárt gyertyák, idő alapján. Dec. 25.: az iloc[:-1] egy LEZÁRT órát dobott el, ha a FlowX még nem adta
+    az új órát, így a 24 órás ablak 1 órával elcsúszott (egyetlen óra 100+ M$ CVD-t is jelenthet)."""
+    return d[d.time + iv <= time.time()]
+
+
 def cvd():
-    a = ohlc("average", 3600, 25).iloc[:-1]   # csak lezárt órák
+    a = lezart(ohlc("average", 3600, 26)).tail(24)
+    v = a.time.iloc[-1] + 3600
+    print(f"   24h ablak: {time.strftime('%m-%d %H:%M', time.gmtime(a.time.iloc[0] + 3600))} – {time.strftime('%m-%d %H:%M', time.gmtime(v + 3600))} magyar idő, csak lezárt órák (az ablak eleje sokat számít)")
     # FIGYELEM: a cvd/cvdPerps/cvdSpot mező HALMOZOTT (a lekérés elejétől) → óránkénti delta = vétel − eladás
     ap, asp = a.buyVolumePerp - a.sellVolumePerp, a.buyVolumeSpot - a.sellVolumeSpot
     print("   összesített (minden tőzsde):  " + " · ".join(
         f"{h}h perp {M(ap.tail(h).sum())} / spot {M(asp.tail(h).sum())} (ár {(a.close.iloc[-1] / a.open.iloc[-h] - 1) * 100:+.1f}%)" for h in (1, 4, 12, 24)))
     for ex in ("Binance", "Bybit", "OKX", "Bitget", "Hyperliquid", "Coinbase"):
         try:
-            d = ohlc(ex, 3600, 25).iloc[:-1]
+            d = lezart(ohlc(ex, 3600, 26)).tail(24)
             p = (d.buyVolumePerp - d.sellVolumePerp); s = (d.buyVolumeSpot - d.sellVolumeSpot)
             print(f"   {ex:8s} 4h perp {M(p.tail(4).sum())} spot {M(s.tail(4).sum())} · 24h perp {M(p.sum())} spot {M(s.sum())}")
         except Exception as e:
             print(f"   {ex}: nincs adat ({str(e)[:40]})")
-    b = ohlc("Binance", 3600, 25).iloc[:-1]
+    b = lezart(ohlc("Binance", 3600, 26)).tail(24)
     print("   Binance méretosztályok 24h (nettó): " + " · ".join(f"{c} {M((b[c + 'Buy'] - b[c + 'Sell']).sum())}" for c in ("whale", "mid", "retail"))
           + f" · likvidáció vétel/eladás {M(b.liqBuy.sum())}/{M(b.liqSell.sum())}")
 
@@ -160,7 +170,7 @@ def hl():
 
 
 def profile():
-    d = ohlc("average", 3600, 24 * 7 + 1).iloc[:-1]
+    d = lezart(ohlc("average", 3600, 24 * 7 + 2)).tail(24 * 7)
     lo, hi = d.low.min(), d.high.max(); bins = pd.interval_range(lo, hi, periods=60)
     vol = collections.Counter()
     for _, r in d.iterrows():
@@ -231,13 +241,97 @@ def heat7d():
     print("   (mindkét nézet a hőtérkép LEGUTOLSÓ keretéből számol; ha egyformák, a FlowX most ugyanazt adja – a felület 7 napos nézete másképp is összesíthet, ezt nem tudtam ellenőrizni)")
 
 
+def oi():
+    """Nyitott kötésállomány 11 tőzsdén (a Market Data oldal „Nyitott kötésállomány” doboza). Nyilvános, belépés nélkül."""
+    j = fx.oi_history()
+    now = {k: r[-1] for k, r in j.items()}; t1 = max(x["timestamp"] for x in now.values())
+
+    def at(r, h):   # a h órával korábbi mérés; None, ha a sorozat nem ér vissza odáig (±20 perc)
+        t = t1 - h * 3600e3
+        x = min(r, key=lambda z: abs(z["timestamp"] - t))
+        return x if abs(x["timestamp"] - t) <= 20 * 60e3 else None
+    print(f"   összesen {sum(x['openInterestUsd'] for x in now.values()) / 1e9:.1f} Mrd$ · {len(now)} tőzsde · {time.strftime('%m-%d %H:%M', time.gmtime(t1 / 1000 + 3600))} magyar idő")
+    print("   változás (BTC-ben = valódi új/zárt pozíció; $-ban az ármozgás is benne van): " + " · ".join(
+        (lambda k: f"{h}h {(sum(now[e]['openInterest'] for e in k) / sum(at(j[e], h)['openInterest'] for e in k) - 1) * 100:+.1f}% BTC / "
+                   f"{(sum(now[e]['openInterestUsd'] for e in k) / sum(at(j[e], h)['openInterestUsd'] for e in k) - 1) * 100:+.1f}% $ ({len(k)} tőzsde)")(
+            [e for e in j if at(j[e], h)]) for h in (1, 4, 12, 23.9)))
+    rows = sorted(j, key=lambda e: -now[e]["openInterestUsd"])
+    print("   tőzsdénként (Mrd$, 24h BTC-ben): " + " · ".join(
+        f"{e} {now[e]['openInterestUsd'] / 1e9:.2f}" + (f" ({(now[e]['openInterest'] / at(j[e], 23.9)['openInterest'] - 1) * 100:+.1f}%)" if at(j[e], 23.9) else " (nincs 24h adat)") for e in rows))
+
+
+def basis():
+    """Bázis = Binance perp / spot − 1, 30 perces gyertyák (a Market Data oldal „Bázis” doboza)."""
+    a, s = ohlc("Binance", 1800, 48), ohlc("Binance", 1800, 48, "spot")
+    m = a[["time", "close"]].merge(s[["time", "close"]], on="time", suffixes=("", "_s")); b = (m.close / m.close_s - 1) * 100
+    print(f"   Binance perp–spot most {b.iloc[-1]:+.3f}% (perp a spot {'alatt' if b.iloc[-1] < 0 else 'fölött'}) · 24h átlag {b.mean():+.3f}% · sáv {b.min():+.3f}…{b.max():+.3f}%")
+    print(f"   agresszív vétel aránya 24h (Binance perp): {a.buyVolume.sum() / (a.buyVolume.sum() + a.sellVolume.sum()) * 100:.1f}%")
+
+
+HL_SZEGMENS = (("Exceptional Gains", "pnl-exceptional"), ("Strong Gains", "pnl-strong"), ("Profitable", "pnl-positive"), ("Drawdown", "pnl-drawdown"),
+               ("Deep Drawdown", "pnl-deep-drawdown"), ("Severe Drawdown", "pnl-severe-drawdown"),
+               ("Apex (legnagyobb)", "equity-apex"), ("Whale 1–5M$", "equity-whale"), ("Large", "equity-large"), ("Medium", "equity-medium"), ("Small", "equity-small"))
+
+
+def hl_szegmens():
+    """A „Bálnaelemzések” oldal pozicionáltsági térképe BTC-re: ki long, ki short (nyereség és számlaméret szerint)."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    def g(x):
+        try:
+            return x[0], [a for a in fx._j(f"/api/hyperliquid/cohorts/{x[1]}/positioning")["assets"] if a["coin"] == "BTC"][0]
+        except Exception as e:
+            return x[0], str(e)[:60]
+    with ThreadPoolExecutor(4) as ex:
+        for n, a in ex.map(g, HL_SZEGMENS):
+            if isinstance(a, str):
+                print(f"   {n}: nincs adat ({a})"); continue
+            L, S = a["grossLongNotional"], a["grossShortNotional"]; sh = L / (L + S) * 100 if L + S else 0
+            print(f"   {n:18s} {max(sh, 100 - sh):.0f}% {'LONG ' if sh >= 50 else 'SHORT'} · nettó {M(L - S)} · {a['longWalletCount']}/{a['shortWalletCount']} tárca · uPnL {M(a['netUnrealizedPnl'])}")
+    A = fx._j("/api/hyperliquid/market-positioning")["assets"]; L, S = sum(a["grossLongNotional"] for a in A), sum(a["grossShortNotional"] for a in A)
+    print(f"   minden érme: {(L + S) / 1e9:.2f} Mrd$ nyitva, {L / (L + S) * 100:.0f}% long, uPnL {M(sum(a['netUnrealizedPnl'] for a in A))} · legnagyobb nettó: "
+          + ", ".join(f"{a['coin']} {M(a['netNotional'])}" for a in sorted(A, key=lambda a: -abs(a["netNotional"]))[:4]))
+
+
+def smc():
+    """A FlowX-grafikon SMC order blockjainak KÖZELÍTÉSE (a FlowX a böngészőben számolja, végpontja nincs).
+    1H átlagár, 5 gyertyás belső szerkezet: áttörésnél a doboz a pivot óta a legszélső gyertya. Dec. 25-én a képernyőképpel összevetve:
+    a felső doboz egyezett (48 177–48 618), az alsó 40–60 $-ral eltért."""
+    d = lezart(ohlc("average", 3600, 700)).reset_index(drop=True); L = 5
+    H, Lo, C, T = d.high.values, d.low.values, d.close.values, d.time.values
+    tr = pd.concat([d.high - d.low, (d.high - d.close.shift()).abs(), (d.low - d.close.shift()).abs()], axis=1).max(axis=1)
+    atr = tr.ewm(alpha=1 / 200).mean().values
+    ph = [Lo[i] if H[i] - Lo[i] >= 2 * atr[i] else H[i] for i in range(len(d))]
+    pl = [H[i] if H[i] - Lo[i] >= 2 * atr[i] else Lo[i] for i in range(len(d))]
+    leg, sh, sl, obs = 0, None, None, []
+    for i in range(L, len(d)):
+        o = leg
+        if H[i - L] > max(H[i - L + 1:i + 1]): leg = 0
+        elif Lo[i - L] < min(Lo[i - L + 1:i + 1]): leg = 1
+        if leg != o:
+            if leg: sl = [Lo[i - L], i - L]
+            else: sh = [H[i - L], i - L]
+        if sh and C[i] > sh[0]:
+            j = min(range(sh[1], i), key=lambda k: pl[k]); obs.append(("vételi", Lo[j], H[j], T[i])); sh = None
+        if sl and C[i] < sl[0]:
+            j = max(range(sl[1], i), key=lambda k: ph[k]); obs.append(("eladási", Lo[j], H[j], T[i])); sl = None
+        obs = [x for x in obs if not (x[0] == "vételi" and Lo[i] < x[1] or x[0] == "eladási" and H[i] > x[2])]
+    for n in ("eladási", "vételi"):
+        r = [x for x in obs if x[0] == n][-3:][::-1]
+        print(f"   {n} order blockok (legfrissebb elöl): " + (" · ".join(f"{K(a)}–{K(b)} ({time.strftime('%m-%d %H:%M', time.gmtime(t + 7200))} HU óta)" for _, a, b, t in r) or "nincs érintetlen a 700 órás ablakban"))
+    print("   (saját közelítés, a FlowX rajzától eltérhet; az SMC-nek nincs mért éle, belépőt nem ad)")
+
+
 def main():
     print(f"=== FLOWX MÉLYELEMZÉS · {time.strftime('%Y-%m-%d %H:%M', time.localtime())} ===")
     for t, f in (("1) ÁR, FORGALOM, KI VEZET", header), ("2) FUNDING TŐZSDÉNKÉNT", funding), ("3) CVD – AGRESSZÍV VÉTEL/ELADÁS (leíró, nincs előrejelző éle)", cvd),
                  ("4) VALÓS LIKVIDÁCIÓK", liqs), ("5) LIKVIDÁCIÓS HŐTÉRKÉP + 24 ÓRÁS VÁLTOZÁS", heatmap), ("6) ORDERBOOK-FALAK (Binance)", orderbook),
                  ("7) ETF ALAPONKÉNT", etf), ("8) HYPERLIQUID", hl), ("9) VOLUMENPROFIL / VWAP / SZINTEK", profile),
                  ("10) ORDER-FLOW AZ UTOLSÓ 15 PERCBEN (ki nyomja most)", orderflow15), ("11) FOOTPRINT – ÁRSZINTENKÉNTI VÉTEL/ELADÁS (1H)", footprint),
-                 ("12) LIKVIDÁCIÓ 24h vs 7 NAP NÉZET (Chento)", heat7d)):
+                 ("12) LIKVIDÁCIÓ 24h vs 7 NAP NÉZET (Chento)", heat7d),
+                 ("13) NYITOTT KÖTÉSÁLLOMÁNY, 11 TŐZSDE (info, NEM validált)", oi), ("14) BÁZIS PERP–SPOT (info, NEM validált)", basis),
+                 ("15) HYPERLIQUID-TÁRCÁK SZEGMENSENKÉNT, BTC (info, NEM validált)", hl_szegmens),
+                 ("16) FLOWX-SMC ORDER BLOCKOK, 1H (közelítés, NEM validált)", smc)):
         sec(t); safe(f)
 
 

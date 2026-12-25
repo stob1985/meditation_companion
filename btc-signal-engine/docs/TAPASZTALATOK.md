@@ -72,6 +72,7 @@
 | Dwell 4H-n | ~0 él |
 | Cipher B / WaveTrend pontok, pénzáramlás | 0 él |
 | Hét napja (Chento, dec. 17.: szerda = fordulat, H/P kerülendő) | OKX napi 2018–26: a szerda 50%-ban fordul (n=466), Sze+Cs vs H+K 50%, fade −0,18% (t −0,75); 2025-10 óta a szerda 33% (inkább folytat); a hatékonyság H–P 0,42–0,46 |
+- **Átlagos hozam órák / hétnapok szerint** (FlowX Market Data, 1M): az előző 30 nap legjobb vs. legrosszabb órája/napja a következő 30 napban 0,00% különbség, n=79, t≈0 (`tools/bt_orak_napok.py`, OKX 1H, 2020–2026).
 
 ## D) TESZTELENDŐ (sorrend = prioritás)
 
@@ -114,6 +115,8 @@
 | folyamatos | Kontextusvesztés a hosszú beszélgetésben; a felhasználónak kellett emlékeztetnie | a szabályok a beszélgetésben éltek, nem a repóban | ez a dokumentumrendszer + WF8 |
 | dec. 24. | Az S10-jelnél a Telegramon saját számítású belépő-határt írtam (49 120), a rendszeré 49 422 volt, és az ár (49 398) már alatta volt; kb. 10 másodperc múlva javítottam | a kézi `watch.py --no-notify` nem írta ki a határt, fejből pótoltam | a határ mostantól a kimenetben van (`BELÉPŐ-HATÁR` sor); csak onnan másolható, és az árat ehhez kell mérni a TEENDŐ előtt |
 | dec. 25. | Telegramon az L3 longra azt írtam, „már érvénytelen”; a felhasználó ezután írta, hogy a longját eldobta. Nem tudtam, hogy van longja (reggel azt írta, lemaradt), és nem kérdeztem rá | a lejárt BELÉPŐ és a nyitott POZÍCIÓ sorsát nem választottam szét | lejárt jelnél mindig ki kell írni: „új belépő nincs; ha már nyitva van, a saját stopja és kiszállási szabálya él” |
+| dec. 25. | A „minden adatot átnézek” állítás nem volt igaz: a FlowX Market Data és Bálnaelemzések oldalából hiányzott a 11 tőzsdés OI, a bázis, 10 tárcaszegmens és az SMC-rajz; tévesen azt is írtam, hogy tőzsdénkénti OI nem elérhető | a felderítő csak a terminál `/api/` hívásait nézte, a többi oldalt és a `/trpc/` útvonalat nem | beépítve (flowx_deep 13–16); a `flowx_discover.js` minden nyilvános oldalt és a `/trpc/`-t is nézi; WF1 3a |
+| dec. 25. | A 24h CVD-ablak elcsúszhatott 1 órával (`iloc[:-1]` egy lezárt órát dobott el, ha az új óra még hiányzott) | nem idő alapján szűrtem a lezárt gyertyát | `lezart()` a flowx_deep-ben; a kimenet kiírja az ablakot |
 
 ## F) A FELHASZNÁLÓ TRADE-JEINEK TANULSÁGAI (részletek: STATE.md 3. pont)
 

@@ -38,3 +38,6 @@ nav:top-traders                  # 404 („Whales” → Hyperliquid, már bent 
 nav:privacy
 nav:terms
 /api/terminal/presence   # dec. 22.: nyilvánosan HTML-t ad (SPA), nincs piaci adat – valószínűleg a terminál online-jelenléte; nem hasznos a döntéshez
+/trpc/openInterest.history   # dec. 25.: flowx_deep 13) – POST ?batch=1, törzs {"0":{"symbol":"BTCUSDT"}}; percenkénti OI, 24h, 11 tőzsde; openInterest = BTC
+/api/users/me/follows        # bejelentkezéshez kötött (követett tárcák) – nem használjuk
+/api/users/me/preferences    # bejelentkezéshez kötött (beállítások) – nem használjuk
