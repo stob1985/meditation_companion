@@ -40,3 +40,9 @@
 - Kézi futás: `python3 watch.py --no-notify`; a belépő-határt mindig a `BELÉPŐ-HATÁR` sorból vedd, soha ne fejből, és az árat ehhez mérd, mielőtt SHORT/LONG-ot írsz.
 - A selftest egymás után futtatva 100 mp-nél tovább tart: adj neki legalább 250 mp-et, vagy futtasd az eseteket 3 szálon.
 - Mindent commitolj és pusholj; push előtt fetch + merge (a naplózó `trig_01MDt5RwRjovixUS2imShLDc` 4 óránként pushol).
+
+## 7. Az átköltözés (dec. 25. 07:40 HU)
+- Az új munkamenet kapta a Telegram-figyelést: óránkénti ébresztés `trig_01QusVdELmrDJTPimVnhEa16`; a régi (`trig_017x4AQtSfkvUQd3AnUf79gB`) kikapcsolva, a régi munkamenet figyelője leállítva.
+- **Mi van meg Chentótól:** minden bemásolt stream kivonata és mérése: PLAYBOOK.md (dec. 3., 7., 8., 10–11-i videók, 14., 17., képek) és `docs/CHENTO_FLOWX.md` (46 pont, benne a dec. 22-i stream).
+- **Mi nincs meg:** a beszélgetés és a stream-átiratok szó szerinti szövege. Ez csak a régi beszélgetésben van („BTC signal engine MVP setup”). Ha szó szerinti idézet kell, ezt mondd meg, és ne találd ki.
+- **A repó nyilvános (public).** Szó szerinti stream-átirat, személyes adat, számlaméret ne kerüljön bele. A felhasználónak jelezve dec. 25-én, a döntés nála van.

@@ -101,6 +101,8 @@ Dec. 11.: 20W MA 72 692, az ár −35% → shortnál fél méret. (50W 73 045 ·
 
 ## 2. Eszközök – mit néznek ők, és mit mond az adat
 
+> ⚠ Dec. 23-i újramérés felülírja a táblázatot: **S7-nek nincs éle (kikapcsolva)**, S5 csak a 60n mély alatt, L3 +0,25R (nem jobb a véletlennél), S4 +0,3…+0,8R; S6/S8/S9 újramérése hátravan. Érvényes számok: `docs/TAPASZTALATOK.md`, `docs/ALLANDO.md`.
+
 | Eszköz | Profi használat | Mért eredmény | Szerep |
 |---|---|---|---|
 | **Dwell-vonalak (napi)** | „Flip = long, reject = short.” | **flip↓ +0,58R (n=23), reject↓ +0,18R (n=136)**; long-oldal ~0 | ✅ **S8 / S9 short** |
