@@ -186,7 +186,7 @@ def main():
     print("4c) CHENTO SZINTJEI ÉS POZÍCIÓI (stream, az ő diszkrecionális szintjei, NEM validált – info)")
     print("   dec. 22. 23:31 (kép): tervezett short 50 652, stop 51 702, cél 43 381 · szintek fent 47 860 / 50 647 / 52 411 / 53 911 / 56 951, lent 46 362 / 44 275 / 41 967 / 40 700 · mérve: nincs él (n=52, +0,04R)")
     print("   dec. 22. (a kilövés előtt): short 45,6k-ról (a nagyobb láb), long 44,2k-ról · kulcsszint 44,2k · „max pain” 57k, utána új mélyek · V-alakú fordulatot nem vár")
-    print("   dec. 17. (szerda): kulcsszint 44,2–44,3k – long csak elfogadás (záró) fölötte + elnyelés/volumen esetén · hedge-long limit 42,9k (Coinbase-en teljesült, utána BE-zárást javasolt)")
+    print("   dec. 16. (szerda): kulcsszint 44,2–44,3k – long csak elfogadás (záró) fölötte + elnyelés/volumen esetén · hedge-long limit 42,9k (Coinbase-en teljesült, utána BE-zárást javasolt)")
     print("   lent: 43k („zóna”), 40,7k a következő, ha nem fordul gyorsan · 30,8k „a végső kulcsszint” · max pain forgatókönyve felfelé: 57k")
     print("   pozíciói: fő long 41,6–41,8k · fő short-hedge 50,6k · nézete: hosszabb, kínzó oldalazás a sávban, mielőtt fordul")
     print("   dec. 7.: lent 45k / 40,7k, fent 50k / 52,4k / 53k · módszere: dwell-szintek + likviditás; hedge kulcsszinten, stop break-evenre")

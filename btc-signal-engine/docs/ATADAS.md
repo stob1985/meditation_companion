@@ -43,7 +43,7 @@
 
 ## 7. Az átköltözés (dec. 25. 07:40 HU)
 - Az új munkamenet kapta a Telegram-figyelést: óránkénti ébresztés `trig_01QusVdELmrDJTPimVnhEa16`; a régi (`trig_017x4AQtSfkvUQd3AnUf79gB`) kikapcsolva, a régi munkamenet figyelője leállítva.
-- **Mi van meg Chentótól:** minden bemásolt stream kivonata és mérése: PLAYBOOK.md (dec. 3., 7., 8., 10–11-i videók, 14., 17., képek) és `docs/CHENTO_FLOWX.md` (46 pont, benne a dec. 22-i stream).
+- **Mi van meg Chentótól:** minden bemásolt stream kivonata és mérése: PLAYBOOK.md (dec. 3., 7., 8., 10–11-i videók, 14., 17., képek) és `docs/CHENTO_FLOWX.md` (46 pont, benne a dec. 22-i stream), kiegészítés és javítások mind a 7 átiratból: `docs/CHENTO_TELJES.md`.
 - **Mi nincs meg:** a beszélgetés és a stream-átiratok szó szerinti szövege. Ez csak a régi beszélgetésben van („BTC signal engine MVP setup”). Ha szó szerinti idézet kell, ezt mondd meg, és ne találd ki.
 - **A repó nyilvános (public).** Szó szerinti stream-átirat, személyes adat, számlaméret ne kerüljön bele. A felhasználónak jelezve dec. 25-én, a döntés nála van.
 

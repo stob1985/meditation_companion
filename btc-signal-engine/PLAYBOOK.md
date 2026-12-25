@@ -3,6 +3,8 @@
 > Forrás: Chento (FlowX-készítő) és Cryptophase streamjei (2026. dec. 3., 7. és 8.) + a saját validálásaink (STATE.md 1. pont).
 > Szabály: amit egy profi mond, az **hipotézis**. Döntés csak akkor lesz belőle, ha az adataink igazolják.
 
+> **Kiegészítés és javítások mind a 7 átiratból: `docs/CHENTO_TELJES.md` (kötelező olvasmány a Chento-kérdésekhez).**
+
 ## 1. Gondolkodásmód (a profiktól – ezt mind átvesszük)
 
 | Elv | Profi mondás | Nálunk |
@@ -15,7 +17,7 @@
 | **Túlkereskedés** | „Jó nap után az »egy utolsó« trade a csapda.” | Csak jelre; egy irányban egy pozíció. |
 | **Hedge kulcsszinten** | „Long a mélyről + kisebb short a szinten, a stop break-evenre.” | Ritkán, csak validált lábbal, összkockázat ≤ 2R. |
 | **Tőzsdeminőség** | „Ha az OI a forgalom < 20%-a → B-book / wash.” | A forgalom-alapú (taker) jel gyengébb, az OI-alapú erősebb. |
-| **Bizonyosság = gyanús** | „Ha a szavazás 90%-ban egy irányba megy → ellentétes.” | Tömeg-L/S: újramérve gyenge → csak info, méretet feleződik. |
+| **Bizonyosság = gyanús** | ~54%-os többség rendben, minél magasabb, annál óvatosabb (dec. 25-én javítva). | Tömeg-L/S: újramérve gyenge → csak info, méretet feleződik. |
 | **A mélypont nem esemény, hanem folyamat** | „Még nem láttam elég embert kiszállni.” | Mélypont-vételnek nincs mért éle; az L4 kísérleti. |
 
 ### Dec. 8-i stream – új tanulságok
@@ -23,7 +25,7 @@
 |---|---|---|
 | **Tőkeáttétel a volatilitáshoz** | „A pozíciónak a napi mozgás 2×-ét kell bírnia. 10%-os napi mozgásnál max 5x.” | ✅ beépítve: minden riasztásban „Max tőkeáttétel = 100 ÷ (2 × napi ATR%)”. Dec. 9-én ATR 8,1% → max 6x. |
 | **Kockázat → stop → tőkeáttétel** | „Előbb: mennyit vesztek a stopnál. Abból jön a tőkeáttétel és a méret.” | már szabály (méret = számla × 1–2% ÷ stop%) |
-| **Domináns pozíció + kisebb hedge-létra** | Long 48,5k (domináns, 100) + short-hedge 70%-os méretben a szinteken: 50,6k → 52,4k → 53,9k → 56,7k; flip-szint 56k. A hedge célja NEM a profit, hanem a domináns pozíció és a nyereség védelme. Mindkét láb BE-stoppal. | Csak akkor értelmes, ha VAN egy nyerő domináns pozíció. Validált long-lábunk most nincs → nincs hedge. A szintjei diszkrecionálisak (nem mért). |
+| **Domináns pozíció + kisebb hedge-létra** | Long **41 723** (domináns, 100; dec. 25-én javítva, korábban tévesen 48,5k) + short-hedge 70%-os méretben a szinteken: 50,6k → 52,4k → 53,9k → 56,7k; flip-szint 56k. A hedge célja NEM a profit, hanem a domináns pozíció és a nyereség védelme. Mindkét láb BE-stoppal. | Csak akkor értelmes, ha VAN egy nyerő domináns pozíció. Validált long-lábunk most nincs → nincs hedge. A szintjei diszkrecionálisak (nem mért). |
 | **Lefelé skálázás** | Ha lefelé megy: long-újrapróbák 40,6k / 36k / 32k / 28k, a short-nyereség terhére; 40k alatti szintek: ~33k („exponenciális gyertya”) | L4 (40,8–42,0k) kísérleti; a mélyebb szintek nem mértek |
 | **Rövid távú szintek (dec. 8.)** | 47 859 tartott szint; lent 45,8k / 44,2k (long 44,2k-n, ha nincs pozíció) | info |
 | **Draw-blokkok 4H-n** | „4H-n működik a legjobban” | ❌ nálunk a 4H dwell ~0 él (n=52–313); napin validált (S8/S9) |
@@ -80,7 +82,7 @@ Dec. 11.: 20W MA 72 692, az ár −35% → shortnál fél méret. (50W 73 045 ·
 | **Stop vs. profit** | „A stopot hagyom ütni – a rossz az rossz. A profitot viselkedés alapján részletekben veszem ki.” | ✅ nálunk: T1-nél 50% + stop break-evenre, T2-nél a maradék |
 | **Elveszíthető pénz** | „Csak olyan pénzzel kereskedj, amit nyugodtan elveszíthetsz – különben a stressz rossz döntésekhez vezet” | ✅ kockázat/trade a számla 0,5–2%-a |
 
-### Dec. 17-i stream (szerda) – új tanulságok
+### Dec. 16-i stream (szerda; korábbi jegyzetekben „dec. 17-i”) – új tanulságok
 | Elv | Chento | Nálunk |
 |---|---|---|
 | **Három számla** | 2–3% „elveszíthető” (hetente feltölti), 5–10% aktív/intraday („challenge”), a többi a fő swing-számla 1–3x-os tőkeáttétellel, DCA-val és hedge-dzsel. A kis számla nyereségét hetente átteszi a főbe. Spotot nem tart, 99%-ban stablecoinban van | ℹ️ gondolkodásmód, nem mérhető; a felhasználó döntése. Nálunk: fix kockázat/trade, a validált jelek a fő döntés |
@@ -112,7 +114,7 @@ Dec. 11.: 20W MA 72 692, az ár −35% → shortnál fél méret. (50W 73 045 ·
 | **7 napos mély letörése / visszateszt** | – | +0,60R / +0,44R (5%-on belül) | ✅ S5 / S6 |
 | **7 napos csúcs söprése** | „Söprés után short” | >12%: +0,32R; 5–12%: −0,62R | ✅ S7 (regime-szűrővel) |
 | **Felpattanás-long (napi EMA20)** | – | +0,34R (n=26), 1–2x | ✅ L3 |
-| **Kapitulációs visszateszt-long** | Chento 40 850-en vett | +0,8R, de n=5 | 🧪 L4 kísérleti |
+| **Kapitulációs visszateszt-long** | Chento 40 850-en vett (a felhasználó közlése, dec. 7.) | +0,8R, de n=5 | 🧪 L4 kísérleti |
 | **NY-nyitás: első 10–15 perc után ellentétes** | „Press the opposite button” | **0 él** (n=138; nagy nyitómozgásnál a fade 38% nyerő) | ❌ |
 | **Money Flow (bálna/közép/retail)** | 1H/4H/24H nyomás | nincs múltbeli adat (FlowX csak élőben) | info |
 | **ETF-áramlás** | „7,8 Mrd$ kiáramlás” | 5n < −1 Mrd$ → +10n −6,7% (trendfüggő) | info + napló |

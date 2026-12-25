@@ -61,7 +61,7 @@
 
 | # | Állítás | Mérés / hol | Státusz |
 |---|---|---|---|
-| 39 | Ázsia adja az irányt, London ellene megy, NY folytatja Ázsiát | n=629 nap (2020–26): +0,05%, 50% | ❌ |
+| 39 | Ázsia adja az irányt, London többnyire folytatja, NY-nyitás előtt ellentétes hamis mozgás, utána NY Ázsia irányában folytat (a mérés a régi, „London ellene” olvasatot tesztelte) | n=629 nap (2020–26): +0,05%, 50% | ❌ |
 | 40 | Csúcs → visszaesés → alacsonyabb csúcs, nincs folytatás → short | n=890: −0,06R; 20W MA alatt >12%: +0,02R (n=207) | ❌ (ebben a formában) |
 | 41 | „Ha a Nasdaq esik és a BTC nem hajlandó esni, kilő” | NQ ≤ −0,5% (14–17 UTC) és BTC ≥ 0: n=23, +24h +0,48% (61% fel, t 1,5); minden nap −0,06% | 🔎 az irány stimmel, kevés eset |
 | 42 | A „fent/lent több a likviditás” nem irány („market doesn't care”) | egyezik a mérésünkkel (2. sor) | ❌ mint irány |

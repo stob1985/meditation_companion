@@ -84,6 +84,8 @@
 8. Lassú odaérés → áttörés; 2. visszateszt mint megerősítés (Chento, dec. 17.).
 9. Footprint/order-flow naplózása a flowx_snap-ba (csak néhány óra érhető el visszamenőleg).
 
+10. **Chento-átiratokból (dec. 25.):** túllövés/előreelőzés a szinteknél, dwell vs véletlen szint, áttörés likvidáció-méret szerint, kisbefektető/bálna eltérés, orderszám → `docs/CHENTO_TELJES.md` 10. pont.
+
 ## E) SAJÁT HIBÁIM → SZABÁLY (hibanapló)
 
 | Dátum | Mi történt | Ok | Szabály (CLAUDE.md 3. pont) |
