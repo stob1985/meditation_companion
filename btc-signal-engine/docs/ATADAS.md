@@ -14,7 +14,8 @@
 ## 2. Állapot (dec. 24. 21:03 HU, OKX perp)
 - Ár 48 334, nincs riasztás. Medve, 60n mély 40 787 (+18,5%), short-tiltósáv 42 826–45 682. Szintek mindig frissen: `python3 tools/szintek.py`.
 - **S10 short-jel ma 19:00-kor (HU):** 1H záró 49 571, belépő-határ 49 422, stop 50 464, T1 48 678, T2 47 785. 19:03–20:00 között a legmagasabb ár 49 398 volt (OKX 1 perces), tehát **a határon belül nem lehetett belépni**. T1-et 19:23-kor érte el. Az első Telegram-üzenetemben hibás határ állt (49 120), kb. 10 másodperc múlva javítottam 49 422-re. A felhasználó 22:01-kor írta: „Mar zartam” → **most nincs nyitott pozíciója** (dec. 24. 22:01 HU; belépő, kiszállás, méret nem közölt, megkérdezve).
-- **L3 long:** napi záró (01:00 HU) kb. 48 465 fölött, stop 42 086, max 1–2x; gyenge (+0,25R, n=35, nem jobb a véletlennél).
+- **Dec. 25. 01:00 HU: az L3 long jel MEGJÖTT** (belépő 49 209, ne lépj be 49 356 fölött, stop 42 086, T1 56 331, T2 63 453, érvényes 13:00 HU-ig).
+- **L3 long, általában:** napi záró (01:00 HU) kb. 48 465 fölött, stop 42 086, max 1–2x; gyenge (+0,25R, n=35, nem jobb a véletlennél).
 - Esemény-ablak: dec. 25. 08:00 UTC (09:00 HU) Deribit negyedéves lejárat, ±3 óráig nincs riasztás. Utána a `watch_levels.yaml` következő eseményét be kell írni.
 
 ## 3. Nyitott kérdések a felhasználóhoz
@@ -26,6 +27,7 @@
 - **Kimenő riasztás:** külön óránkénti ütemezett feladat (`trig_01V1CZ4p1Z8BTX73CNbhpA1y`, xx:03), saját gépen fut, ettől a munkamenettől független.
 - **Bejövő üzenet:** `tools/tg_inbox.py --loop` egy Monitorban (30 perc, lejáratkor újra kell indítani), a munkamenet gépén. **Ha a felhős gép leáll vagy újraindul, a figyelő is leáll**, és csak a következő óránkénti ébresztés (xx:03) vagy egy chatüzenet indítja újra. Dec. 24-én a 19:04 utáni leállásnál a 19:52-es üzenet („Miert alltal le??”) csak 20:03-kor érkezett meg. Üzenet nem vész el, de késik. Ezt mondd is meg neki őszintén, válaszidőt ne ígérj.
 - Monitor-parancs: `cd <repo>/btc-signal-engine && python3 -u tools/tg_inbox.py --loop 2>&1 | grep --line-buffered -E "TELEGRAM ÜZENET|Traceback"`, timeout 1800000, leírás „Telegram-üzenetek a felhasználótól”. **Egyszerre csak egy fusson, és csak egy munkamenetben** (két figyelő ütközik).
+- **Jóváhagyást kérő eszköz (Claude_Code_Remote: create_session, get_trigger, list_sessions, get_environment) megállítja a munkamenetet, amíg a felhasználó az appban nem dönt.** Dec. 24–25-én emiatt is állt a Telegram. Csak akkor hívd, ha a felhasználó épp az appban van.
 - Válasz: szöveg fájlba, `python3 tools/tg_inbox.py --send <fájl>`; csak a `TELEGRAM_CHAT_ID`-ről jövő üzenet számít. A tokent soha ne írd ki, ne kérd a chatben.
 
 ## 5. Mit mértünk (részletek: `docs/TAPASZTALATOK.md`)
