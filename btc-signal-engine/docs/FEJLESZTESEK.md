@@ -28,6 +28,7 @@
 | `tools/bt_audit.py` | S4/S5/S7/S10 hosszú idősoron, költséggel |
 | `tools/bt_l3.py` | L3 újramérés és véletlen-kontroll |
 | `tools/bt_s10_ablak.py` | S10 ablak- és célváltozatok |
+| `tools/bt_szintek_s10.py` | S10 után milyen eséllyel ér el az ár egy adott távolságot; stop-változatok; long-limit lejjebb |
 | `tools/bt_kimaradt.py` | mely mozgásokból maradtunk ki; a dec. 22-i stream állításai |
 | `tools/bt_liq_limit.py`, `bt_chento_limit.py`, `bt_short_analog.py` | limit short likviditási csomónál, Chento limitjei, hasonló helyzetek |
 | `tools/bt_trendkoveto.py` | trendkövető belépők követő kiszállással |
