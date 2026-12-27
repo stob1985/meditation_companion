@@ -73,6 +73,7 @@
 | Cipher B / WaveTrend pontok, pénzáramlás | 0 él |
 | Hét napja (Chento, dec. 17.: szerda = fordulat, H/P kerülendő) | OKX napi 2018–26: a szerda 50%-ban fordul (n=466), Sze+Cs vs H+K 50%, fade −0,18% (t −0,75); 2025-10 óta a szerda 33% (inkább folytat); a hatékonyság H–P 0,42–0,46 |
 - **Átlagos hozam órák / hétnapok szerint** (FlowX Market Data, 1M): az előző 30 nap legjobb vs. legrosszabb órája/napja a következő 30 napban 0,00% különbség, n=79, t≈0 (`tools/bt_orak_napok.py`, OKX 1H, 2020–2026).
+- **Tiszta lap / a beállítások cseréje** (dec. 27., `tools/bt_friss_szem.py`): 60 egyszerű szabály közül 9 pozitív, t>2 egy sincs; negyedévente az addigi legjobbra váltva mintán kívül n=203 +0,015R → nincs él. Analógia a dec. 27-i helyzetre: enyhén lefelé (55/36%), de instabil.
 
 ## D) TESZTELENDŐ (sorrend = prioritás)
 
