@@ -35,7 +35,8 @@
 | `tools/bt_trendkoveto.py` | trendkövető belépők követő kiszállással |
 | `tools/bt_uj_csucs.py`, `bt_zaro_cel.py` | új 7 napos csúcs; napi záró utáni célok |
 | `tools/bt_napok.py` | hét napja |
-| `tools/fetch1h.py <mappa>` | hosszú OKX 1H idősor letöltése (`<mappa>/okx1h_full.csv`), a fenti scriptekhez |
+| `tools/bt_s10_elozo_zaro.py`, `tools/bt_tobb_lehetoseg.py` | S10 lazább feltétellel; S10 más érméken és limit short a 2 napos csúcson |
+| `tools/fetch1h.py <mappa> [ÉRME]` | hosszú OKX 1H idősor letöltése (`<mappa>/okx1h_full.csv`, más érménél `<mappa>/ETH.csv`), a fenti scriptekhez |
 
 ## 4. Az eredeti motor (`engine/`, `run.py`) – háttérmodulok
 `data` (gyertyák több tőzsdéről) · `dwell` (idő az áron, blokkok) · `liquidity` (becsült likviditás-térkép) · `oimap` (OI-alapú likvidáció) · `realflow`, `flow` (valós likvidáció, CVD) · `flowx`, `hlwhales`, `etfflow` (FlowX, Hyperliquid, ETF) · `options` (Deribit, max pain) · `macro` (Nasdaq, S&P, DXY) · `sessions`, `events`, `astro`, `vdb`, `signal` (esemény-statisztika és összetett jel) · `reversal`, `swing`, `volregime` (söprés-visszavétel, swing, volatilitás) · `trade`, `position` (terv, állapot) · `backtest` · `mining` · `dashboard`.

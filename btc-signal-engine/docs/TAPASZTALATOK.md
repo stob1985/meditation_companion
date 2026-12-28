@@ -75,6 +75,7 @@
 - **Átlagos hozam órák / hétnapok szerint** (FlowX Market Data, 1M): az előző 30 nap legjobb vs. legrosszabb órája/napja a következő 30 napban 0,00% különbség, n=79, t≈0 (`tools/bt_orak_napok.py`, OKX 1H, 2020–2026).
 - **Tiszta lap / a beállítások cseréje** (dec. 27., `tools/bt_friss_szem.py`): 60 egyszerű szabály közül 9 pozitív, t>2 egy sincs; negyedévente az addigi legjobbra váltva mintán kívül n=203 +0,015R → nincs él. Analógia a dec. 27-i helyzetre: enyhén lefelé (55/36%), de instabil.
 - **S10 lazább „előző záró” feltétellel** (dec. 28., `tools/bt_s10_elozo_zaro.py`): 0,998 (élő) n=135 +0,14R; 0,996 n=151 +0,07R; feltétel nélkül n=179 −0,02R → a lazítás rontja. A dec. 27-i, pár dollárral lemaradt jel 2R-t futott volna, de ez n=1.
+- **Több lehetőség** (dec. 28., `tools/bt_tobb_lehetoseg.py`): limit short a 2 napos csúcson, záró nélkül: BTC n=204 −0,06R, ETH −0,13R → **nincs él, a záró megvárása adja az S10 élét** (a D) 3. pont régi +0,21R-ját felülírja). S10 ETH-n n=166 +0,10R (gyenge, felajánlva kísérletinek), a többi 7 érmén −0,06…+0,02R → nincs él.
 
 ## D) TESZTELENDŐ (sorrend = prioritás)
 
