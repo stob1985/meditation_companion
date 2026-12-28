@@ -36,6 +36,7 @@
 | `tools/bt_uj_csucs.py`, `bt_zaro_cel.py` | új 7 napos csúcs; napi záró utáni célok |
 | `tools/bt_napok.py` | hét napja |
 | `tools/bt_s10_elozo_zaro.py`, `tools/bt_tobb_lehetoseg.py` | S10 lazább feltétellel; S10 más érméken és limit short a 2 napos csúcson |
+| `tools/bt_50_visszateszt.py` | Chento: heves mozgás → 50% visszahúzás → folytatás |
 | `tools/fetch1h.py <mappa> [ÉRME]` | hosszú OKX 1H idősor letöltése (`<mappa>/okx1h_full.csv`, más érménél `<mappa>/ETH.csv`), a fenti scriptekhez |
 
 ## 4. Az eredeti motor (`engine/`, `run.py`) – háttérmodulok

@@ -75,6 +75,7 @@
 | 44 | OI esik az árral együtt = zárás/profitkivétel, nem gyengeség | nem mértük | 🔎 |
 | 45 | Hedge csak nyereséges első lábra; ha az első láb veszít, ne hedge-elj | kockázati elv | ℹ️ |
 | 46 | FlowX-ben először: pénzáramlás, CVD, forgalom, és ezek eltérése | flowx_deep 3), 9) | ❌ előrejelzőként · ℹ️ |
+| 53 | Konszolidáció → heves mozgás → 50% visszahúzás → folytatás; belépés csak megerősítés után (dec. 28., kép) | `tools/bt_50_visszateszt.py`, 1H: long n=757 −0,03R, short n=841 −0,13R; 5 percesen nincs mérve | ❌ |
 
 ## 4. Teendő minden helyzetképnél (WF1 3. lépés)
 
