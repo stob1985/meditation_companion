@@ -192,6 +192,7 @@ def main():
         print("   szerkezet: HIBA", type(ex).__name__)
 
     print("4c) CHENTO SZINTJEI ÉS POZÍCIÓI (stream, az ő diszkrecionális szintjei, NEM validált – info)")
+    print("   dec. 28. 05:31 (kép): a dec. 22-i short (50 652) részleges zárása, „Take 15%”; mérése 50 647 → kb. 48 245 (−4,74%); következő vonala lent 47 860")
     print("   dec. 22. 23:31 (kép): tervezett short 50 652, stop 51 702, cél 43 381 · szintek fent 47 860 / 50 647 / 52 411 / 53 911 / 56 951, lent 46 362 / 44 275 / 41 967 / 40 700 · mérve: nincs él (n=52, +0,04R)")
     print("   dec. 22. (a kilövés előtt): short 45,6k-ról (a nagyobb láb), long 44,2k-ról · kulcsszint 44,2k · „max pain” 57k, utána új mélyek · V-alakú fordulatot nem vár")
     print("   dec. 16. (szerda): kulcsszint 44,2–44,3k – long csak elfogadás (záró) fölötte + elnyelés/volumen esetén · hedge-long limit 42,9k (Coinbase-en teljesült, utána BE-zárást javasolt)")
