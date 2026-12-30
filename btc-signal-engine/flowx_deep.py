@@ -97,7 +97,7 @@ def liqs():
     ex = sorted(fx._j("/api/liquidations/exchange?symbol=BTCUSDT&interval=86400"), key=lambda x: -(x["buyVolume"] + x["sellVolume"]))
     tb, ts = sum(x["buyVolume"] for x in ex), sum(x["sellVolume"] for x in ex)
     print(f"   24h összesen: short {M(tb)} · long {M(ts)} · " + ", ".join(f"{x['exchange'].replace(' futures', '')} {x['buyVolume'] / 1e6:.0f}/{x['sellVolume'] / 1e6:.0f}" for x in ex[:6]))
-    pts = fx._j("/api/liquidations/series")["points"][-12:]
+    pts = fx._j("/api/liquidations/series?symbol=BTCUSDT")["points"][-12:]
     print("   óránként 12h, magyar idő (short/long M$): " + " · ".join(f"{time.strftime('%H', time.gmtime(p['time'] / 1000 + 3600))}h {p['buyVolume'] / 1e6:.0f}/{p['sellVolume'] / 1e6:.0f}" for p in pts))
     ev = fx.liq_events(n=6)
     print("   legnagyobb egyedi: " + " · ".join(f"{e['p']:.0f} {e['v'] / 1e6:.1f}M$ {'SHORT' if e['side'] == 'buy' else 'long'} ({time.strftime('%m-%d %H:%M', time.gmtime(e['ts'] / 1000 + 3600))})" for e in ev))

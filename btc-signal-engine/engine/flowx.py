@@ -68,8 +68,8 @@ def liq_events(symbol="BTCUSD", n=5):
 
 
 def liq_series(hours=6):
-    """Óránkénti likvidáció (minden szimbólum): buyVolume = short, sellVolume = long."""
-    return _j("/api/liquidations/series")["points"][-hours:]
+    """Óránkénti likvidáció (csak BTCUSDT; symbol nélkül MINDEN érmét összead): buyVolume = short, sellVolume = long."""
+    return _j("/api/liquidations/series?symbol=BTCUSDT")["points"][-hours:]
 
 
 def book_binance(symbol="BTCUSDT"):

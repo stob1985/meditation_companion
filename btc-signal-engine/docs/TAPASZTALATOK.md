@@ -127,3 +127,5 @@
 - Jelre, határon belül, fix stoppal: dec. 13. S10 → +0,8R (a maradék); dec. 16. S5 → −1R (a jel a terv része volt, a szabályt utána szigorítottuk).
 - Jel nélkül, nagy tőkeáttétellel: dec. 9. (10x, CHoCH↑ ellen) → veszteség. Nov. 26.: belépés, miután a feltétel megszűnt → stop.
 - Idő hiánya (dec. 3.: „nem volt időm”) → a jó jelek egy része kimarad. Erre a D3 (előre kihelyezett limit) lehet válasz, ha mérve megéri.
+
+- **Saját hiba, dec. 30.:** a FlowX `/api/liquidations/series` symbol nélkül MINDEN érmét összead; BTC-ként közöltük (06h: 38M$ helyett 11M$ short). Javítva `?symbol=BTCUSDT`-vel. Tanulság: az óránkénti sorok összegének egyeznie kell a 24 órás összeggel, különben más a hatókör.
