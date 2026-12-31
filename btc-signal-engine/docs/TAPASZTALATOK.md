@@ -79,6 +79,8 @@
 
 > **Dec. 31., `tools/bt_szuk_sav.py` (OKX 1H 2020-05–2026-12-28, 0,1% költség):** szűk sáv (48 óra ≤4%) kitörésének követése: fel +0,04% / 24h, +0,29% / 72h (t 1,0, n=288); le −0,19 / −0,45% (n=232) → **nincs él**. S10 short szűk sávból jött felfelé kitörés után 24 órán belül: n=55 +0,01R; egyéb S10: n=164 +0,14R (t 1,7). A különbség nem szignifikáns → szabály nem változik, de info: ilyenkor az S10 éle nem látszik.
 
+> **Dec. 31. (kérdés: „ha lesöpörjük a 47k-t, akkor long?”; OKX 1H 2020-10–2026-12-28, költséggel):** `tools/bt_kimaradt.py` H1, 20W MA alatt, >12%-kal a 60n mély fölött: mély-söprés long n=136 −0,18R (t −2,0). Külön a 7 napos mély söprése + 1H záró vissza fölé (stop mély − ATR, 1R fele + BE, 2R, 72 óra; egyszeri script): n=45 −0,14R, véletlen long −0,11R → **nincs long 47k-ról.**
+
 ## D) TESZTELENDŐ (sorrend = prioritás)
 
 1. **Stop a legközelebbi nagy likvidációs csomó MÖGÉ** a fix % helyett (dec. 16: a 44 109-es S5-stop közvetlenül a 44,0k-s, 195M$-os short-csomó alatt volt → kiütötte). Adat: proxy-likviditás (engine/liquidity.py) a múltra, FlowX-napló előre.
