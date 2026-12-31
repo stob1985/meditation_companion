@@ -33,7 +33,6 @@
 | Sáv közepe = nincs belépés (Chento) | részben fedi a regime-szűrő | backteszt kell |
 | Követés hiánya egy elutasító gyertya után = elnyelés | Chento, dec. 14. | backteszt kell |
 | Nasdaq/S&P emelkedése alatt a BTC nem esik tovább | dec. 14–15-én NEM jött be (n=1) | Yahoo-adattal mérhető |
-| Szűk sáv → nagy kitörés, ellene ne | Chento | backteszt kell |
 | Order-flow 15 perc + nagy tételek, footprint (elnyelés a szinten) | Chento: „elnyelést és volument akarok látni” | dec. 17-től látjuk; a footprint csak pár órára visszamenőleg → előre naplózni kell |
 | Lassú odaérés a szinthez → áttörés valószínűbb, fél kockázat | Chento, dec. 17. | mérhető OKX 1H-n |
 | Megerősített áttörés = 2. visszateszt | Chento, dec. 17. | mérhető (S6-variáns) |
@@ -78,6 +77,8 @@
 - **Több lehetőség** (dec. 28., `tools/bt_tobb_lehetoseg.py`): limit short a 2 napos csúcson, záró nélkül: BTC n=204 −0,06R, ETH −0,13R → **nincs él, a záró megvárása adja az S10 élét** (a D) 3. pont régi +0,21R-ját felülírja). S10 ETH-n n=166 +0,10R (gyenge, felajánlva kísérletinek), a többi 7 érmén −0,06…+0,02R → nincs él.
 - **Heves mozgás → 50% visszahúzás → folytatás** (Chento, dec. 28., `tools/bt_50_visszateszt.py`, OKX 1H): long n=757 −0,03R, short n=841 −0,13R → nincs él (5 percesen nincs mérve).
 
+> **Dec. 31., `tools/bt_szuk_sav.py` (OKX 1H 2020-05–2026-12-28, 0,1% költség):** szűk sáv (48 óra ≤4%) kitörésének követése: fel +0,04% / 24h, +0,29% / 72h (t 1,0, n=288); le −0,19 / −0,45% (n=232) → **nincs él**. S10 short szűk sávból jött felfelé kitörés után 24 órán belül: n=55 +0,01R; egyéb S10: n=164 +0,14R (t 1,7). A különbség nem szignifikáns → szabály nem változik, de info: ilyenkor az S10 éle nem látszik.
+
 ## D) TESZTELENDŐ (sorrend = prioritás)
 
 1. **Stop a legközelebbi nagy likvidációs csomó MÖGÉ** a fix % helyett (dec. 16: a 44 109-es S5-stop közvetlenül a 44,0k-s, 195M$-os short-csomó alatt volt → kiütötte). Adat: proxy-likviditás (engine/liquidity.py) a múltra, FlowX-napló előre.
@@ -85,7 +86,7 @@
 3. ~~„LIMIT SHORT előkészítés” riasztás~~ **dec. 17.: a felhasználó döntése – NEM kell, marad csak az S10.** (a 2 napos csúcson előre, >12%-os sávban: +0,21R, n=44 vs S10 +0,16R, n=33; az 5–12%-os sávban mindkettő negatív).
 4. Smart money + FlowX-napló validálás (~2027 jan. közepe).
 5. Likviditás-gyűrűk a hőtérkép-naplóból.
-6. Sáv közepe, követés hiánya, szűk sáv kitörése, Nasdaq-kapcsolat (B pont).
+6. Sáv közepe, követés hiánya, Nasdaq-kapcsolat (B pont). ~~Szűk sáv kitörése~~ kész (dec. 31.). S10 szűk sáv után: több esetnél újramérni.
 7. ~~FlowX `order-flow/history`, `footprint/history` paraméterei~~ → kész (dec. 17.), flowx_deep 10–11.
 8. Lassú odaérés → áttörés; 2. visszateszt mint megerősítés (Chento, dec. 17.).
 9. Footprint/order-flow naplózása a flowx_snap-ba (csak néhány óra érhető el visszamenőleg).

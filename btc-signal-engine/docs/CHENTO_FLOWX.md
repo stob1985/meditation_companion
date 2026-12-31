@@ -58,7 +58,7 @@
 | 32 | A mélypont folyamat; a mély közelében hedge-elt long, hogy ne maradjon ki | L4 kísérleti; medvében a long-belépőknek nincs mért éle | 🔎 |
 | 33 | A sáv közepe no-trade | részben a regime-szűrő | 🔎 |
 | 34 | Követés hiánya egy elutasító gyertya után = elnyelés | – | 🔎 |
-| 35 | Szűk sáv → nagy kitörés, ellene ne | – | 🔎 |
+| 35 | Szűk sáv → nagy kitörés, ellene ne | `tools/bt_szuk_sav.py` (dec. 31.): felfelé 24h +0,04%, 72h +0,29% (n=288); lefelé −0,19 / −0,45% (n=232) → a követés nem él; az ellene-short (S10) ilyenkor +0,01R (n=55), máskor +0,14R (n=164), a különbség nem szignifikáns | ❌ követésként · 🔎 S10-szűrőként |
 | 36 | Egy setupot ne egy hívás alapján ítélj meg, hanem elég adat és backteszt alapján (dec. 17.) | ez a módszerünk (WF4) | ✅ |
 | 37 | Bosszú-kereskedés: ha „muszáj” érzés van → ki | CLAUDE.md: jel nélkül nincs belépés | ✅ szabály |
 | 38 | Kockázatkezelés > minden („ha ezt tudod, már nyereséges vagy”) | fix kockázat/trade | ✅ |
@@ -76,6 +76,13 @@
 | 45 | Hedge csak nyereséges első lábra; ha az első láb veszít, ne hedge-elj | kockázati elv | ℹ️ |
 | 46 | FlowX-ben először: pénzáramlás, CVD, forgalom, és ezek eltérése | flowx_deep 3), 9) | ❌ előrejelzőként · ℹ️ |
 | 53 | Konszolidáció → heves mozgás → 50% visszahúzás → folytatás; belépés csak megerősítés után (dec. 28., kép) | `tools/bt_50_visszateszt.py`, 1H: long n=757 −0,03R, short n=841 −0,13R; 5 percesen nincs mérve | ❌ |
+| 54 | „Ha nem hajlandó lemenni, felmegy” (dec. 29-i stream) | `tools/bt_szuk_sav.py` 3): ±2%-os kilépés 72 órán belül; ha az ár a sáv felső harmadában van és ≥2 próba volt lent: fel 52% / le 37% (n=321), kontroll 45 / 46% (n=378); alsó és középső harmadban nincs különbség | 🔎 gyenge, 12 bontásból 1 |
+| 55 | 50,6k áttörése → 57k (dec. 29., feltételes; a saját tippje akkor lefelé szólt) | szint-előrejelzés, nem mérhető | ℹ️ az 50,6k dec. 31-én áttört |
+| 56 | „Január hozza a mélypontot” | előrejelzés, később ellenőrizhető | ℹ️ |
+| 57 | Az algoritmusok évente 4-szer változnak (ünnepek körül); most a likvidációk állnak a középpontban | nem mérhető, nincs forrás | ℹ️ |
+| 58 | A díj a TELJES pozícióra számolódik: a skalpolást a díj viszi el, nem a rossz irány | számtan; a méréseink 0,1% oda-vissza költséggel futnak | ✅ szabály |
+| 59 | NY-nyitáskor hír nélküli nagy gyertya = nem megbízható, nyitáskor nem kereskedik | a 15/30 perces fordulat ❌ (20. sor); az 5 perces gyertya mérése 5m adatot kér | 🔎 |
+| 60 | A tőzsdék ára között több tíz dollár az eltérés (példája: egy tőzsde kb. 60–70 $-ral a többi fölött) | a stop és a belépő a SAJÁT tőzsdéd árán teljesül; a jelünk OKX-ár | ✅ szabály |
 
 ## 4. Teendő minden helyzetképnél (WF1 3. lépés)
 

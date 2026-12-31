@@ -81,6 +81,14 @@ Spider lines: heti charton nagy esés után a legfelső záró gyertyából egy 
 
 **Hitelesség:** a biztosnak érzett trade-jeit teszi ki, a veszteségesek többnyire a nem közöltek (ő mondja) → a közölt eredményei túlélési torzítást hordoznak. A P&L% a tőkeáttétel-csúszkával bármekkorára állítható. A 3 napos másolószámla (30 trade, 28 nyerő) nem bizonyíték. Az AI szerinte adatfeldolgozásra jó, stratégiát nem talál ki.
 
+## 8b. Dec. 29-i stream (a dátum a szövegből következtetve: „tegnap, hétfőn” kijelölt sáv)
+- **Piaci kép akkor:** 4%-os, két napja tartó, szűkülő sáv; „sem long, sem short nem jó, csak nézni kell”. A sáv alján (48k alatt) még egy söprést várt; a tippje lefelé szólt, de 50,6k fölött 57k-t (56,9k) mondott. **Ami lett:** dec. 30-án 47 660-ig söpört, majd dec. 31-én 51 724-ig tört ki (OKX) → mindkét irány megjött, a sorrend is az övé.
+- **Piacszerkezet-magyarázata:** minden vétellel szemben eladó áll; az árjegyző a vételi–eladási résből, a likvidációkból és a veszteségesen zárókból él, és veszít, ha mások nyereséggel zárnak. A-book = a megbízás kimegy a piacra; B-book = a tőzsde a partner, ott többet tudnak rólad, és könnyebben céloznak meg.
+- **„Nem vadásznak rád”:** kiskereskedői méretnél a kiütött stop oka szerinte az, hogy mindenki ugyanoda tesz belépőt és stopot (pl. kerek 50k). Egybevág a „stop a csomó mögött” szabályunkkal.
+- **Okt. 10-i összeomlás:** szerinte a legnagyobb árjegyzői API-hozzáférés állt le, és eltűnt a likviditás. Nem ellenőriztük.
+- **Fő hiba:** magas nyerési arány mellett is veszteség, mert a nyerők kicsik, a vesztők nagyok.
+- **Érdekeltség:** az A-/B-book besorolásait és a tőzsdeajánlásait ajánlói linkekkel és forgalomhoz kötött sorsolással együtt adja → reklámként kezeljük. A sorsolás nagyobb forgalomra ösztönöz, ami a mi szabályunkkal (kevés, jó belépő) ellentétes.
+
 ## 9. FlowX, amit említett
 Likvidációk mérete, négyes nézet, spot és perp külön: most is látható. Tervben: likviditás-indikátora VIP-eknek, session-sávok, saját indikátorkészítő, mobilapp → a `tools/flowx_discover.py` jelezheti.
 
