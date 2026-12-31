@@ -12,6 +12,8 @@
 
 **Dec. 30. 07:12 HU:** teljes újraszámolás a felhasználó kérésére, nincs jel. S10 Hh 08:00 HU után 49 300 (szúrás > 49 349, előző záró ≥ 49 201), kb. dec. 31. 08:00 HU-ig. S4 41 134, S5 40 787, L4 42 011. L3 nem jöhet: 5/10 nap volt az EMA20 alatt (≥8 kell). Javítva: `flowx_deep.py` 4) és `engine/flowx.py` óránkénti likvidáció minden érmét összeadott → `?symbol=BTCUSDT`. A `flowx_snap.py` naplója (liq_series) továbbra is minden érmés, szándékosan nem változott (idősor folytonossága).
 
+**Dec. 31. 07:35 HU:** teljes FlowX-átnézés a felhasználó kérésére („nehogy lemaradjunk valamelyik irányról”). Ár 51 191. Nincs élő jel. S10 08:00-s zárás: < 51 198 (előző záró 51 385 megvan, szúrás 51 724); 09:00-tól Hh 51 724. **A nem bekapcsolt 4H 55/20 csúcstörés-long 05:00 HU-kor jelzett** (záró 51 106 > 50 686, kiszállás: 4H záró < 47 650); az előző jele (dec. 25. 13:00, 50 317) dec. 28. 09:00-kor −4,74%-kal zárt. Mérés 20W MA alatt n=34 +0,91% (t 0,6), 2025-10 óta n=14 −0,26% → továbbra sincs bekapcsolva, a felhasználó igenje kell. FlowX: fent 51,5k 316M / 52k 267M / 54k 197M, lent 50k 252M / 47,5k 892M / 47k 630M.
+
 *Előző bejegyzés, 2026-12-23 07:05 HU* – a korábbi szintek és jelek elengedve (a felhasználó kérése), újraszámolva: `python3 tools/szintek.py`
 - Ár 47 114 (OKX perp). Regime: BEAR; 60n mély 40 787 → +15,5%; short-tiltósáv 42 826–45 682. A felhasználó pozíciója: nem ismert.
 - **S10** söprés > 49 627, majd 1H záró < 49 578 (előző ≥ 49 479); kb. dec. 25. 05:00 HU-ig, ha nincs új csúcs · **L3** napi záró > ~48 613, stop 42 086 · **S4** 4H záró < 41 134 · **S5** 4H záró < 40 787 · **L4** ≤ 42 011, stop 38 748 · S8/S9 59k fölött.
