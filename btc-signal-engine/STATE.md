@@ -16,6 +16,8 @@
 
 **Dec. 31. 08:00 HU: S10 SHORT jel (C-szint).** 1H záró 50 955 (OKX), Hh 51 198, szúrás 51 724; stop 52 314, T1 49 595, T2 48 236; érvényes volt 09:00-ig, 50 802 fölött. 08:00–09:03 sáv 50 830–51 335 (sem stop, sem T1). **A felhasználó belépett: short 50 937 (határon belül), lezárva 50 200-on (+0,54R)**; 1R = 1 377 $. 08:03-kor kézzel ment ki Telegramra (a routine 08:03-as futása akkor még csak esedékes volt; hogy az automatikus riasztás és az életjel megérkezett-e, nincs megerősítve → ellenőrizni).
 
+**Dec. 31. 16:43 HU:** teljes átnézés a zárás után, nincs jel (ár 50 157). FlowX: fent 50,5k 357M / 51,5k 564M / 52,5k 489M, lent 49k 467M / 47,5k 840M / 47k 555M; 4 óra bálna −72M$, közép −179M$; ETF 5 nap +490M$; Nasdaq −1,1%. S10: Hh 51 724 (szúrás > 51 776). Chento a felhasználó szerint 16:42 körül 30%-ot zárt (ár és irány nem közölt).
+
 *Előző bejegyzés, 2026-12-23 07:05 HU* – a korábbi szintek és jelek elengedve (a felhasználó kérése), újraszámolva: `python3 tools/szintek.py`
 - Ár 47 114 (OKX perp). Regime: BEAR; 60n mély 40 787 → +15,5%; short-tiltósáv 42 826–45 682. A felhasználó pozíciója: nem ismert.
 - **S10** söprés > 49 627, majd 1H záró < 49 578 (előző ≥ 49 479); kb. dec. 25. 05:00 HU-ig, ha nincs új csúcs · **L3** napi záró > ~48 613, stop 42 086 · **S4** 4H záró < 41 134 · **S5** 4H záró < 40 787 · **L4** ≤ 42 011, stop 38 748 · S8/S9 59k fölött.
