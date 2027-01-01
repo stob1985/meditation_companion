@@ -192,6 +192,7 @@ def main():
         print("   szerkezet: HIBA", type(ex).__name__)
 
     print("4c) CHENTO SZINTJEI ÉS POZÍCIÓI (stream, az ő diszkrecionális szintjei, NEM validált – info)")
+    print("   jan. 1. 11:08 (kép): short-terv 51 278, stop 54 396, cél 40 703 (R:R 3,4); a képből nem derül ki, hogy teljesült-e; mérése −4,73% (kb. 51 240 → 48 810); vonalai változatlanok")
     print("   dec. 29. (stream): 50,6k fölött 57k-t (56,9k) várt, de a tippje lefelé szólt (48k alatti söprés); szerinte januárban lesz a mélypont")
     print("   dec. 28. 05:31 (kép): a dec. 22-i short (50 652) részleges zárása, „Take 15%”; mérése 50 647 → kb. 48 245 (−4,74%); következő vonala lent 47 860")
     print("   dec. 22. 23:31 (kép): tervezett short 50 652, stop 51 702, cél 43 381 · szintek fent 47 860 / 50 647 / 52 411 / 53 911 / 56 951, lent 46 362 / 44 275 / 41 967 / 40 700 · mérve: nincs él (n=52, +0,04R)")

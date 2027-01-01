@@ -89,6 +89,9 @@ Spider lines: heti charton nagy esés után a legfelső záró gyertyából egy 
 - **Fő hiba:** magas nyerési arány mellett is veszteség, mert a nyerők kicsik, a vesztők nagyok.
 - **Érdekeltség:** az A-/B-book besorolásait és a tőzsdeajánlásait ajánlói linkekkel és forgalomhoz kötött sorsolással együtt adja → reklámként kezeljük. A sorsolás nagyobb forgalomra ösztönöz, ami a mi szabályunkkal (kevés, jó belépő) ellentétes.
 
+## 8c. Jan. 1-i kép (11:08, ár 49 532)
+Short-terv: belépő 51 278, stop 54 396 (6,1%), cél 40 703, R:R 3,4. Hogy teljesült-e, a képből nem látszik. Mérése −4,73% (kb. 51 240 → 48 810, a dec. 31-i mély). Vonalak: 53 911 / 52 411 / 50 647 / 47 860 / 46 362 / 44 275 / 41 967 / 40 700. A felhasználó szerint dec. 31. 16:42 körül 30%-ot zárt. Info, NEM validált.
+
 ## 9. FlowX, amit említett
 Likvidációk mérete, négyes nézet, spot és perp külön: most is látható. Tervben: likviditás-indikátora VIP-eknek, session-sávok, saját indikátorkészítő, mobilapp → a `tools/flowx_discover.py` jelezheti.
 
