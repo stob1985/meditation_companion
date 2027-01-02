@@ -2,6 +2,7 @@
 A definíciók az eredmény ELŐTT rögzítve (egy paraméterkészlet, nincs hangolás). OKX perp 1H, lezárt gyertya, belépő a záron.
 H1 mély-söprés LONG (S10 tükre): az előző 48 óra mélye (rögzített) alá szúr >0,1%-kal, 6 órán belül az első záró fölötte. Stop: esemény-mély − ATR14.
 H2 kitörés LONG: első 1H záró az előző 48 óra csúcsa fölött, forgalom >= 2x a 24 órás átlag. Stop: záró − 2 ATR.
+H2s letörés SHORT (2027. jan. 2.): a H2 tükre, az előző 48 óra mélye alatt.
 H3 impulzus LONG: egy gyertya teste >= 2,5 ATR felfelé, forgalom >= 3x átlag. Stop: a gyertya mélye.  H3s: ugyanez lefelé, SHORT.
 H4 Chento „alacsonyabb csúcs, nincs folytatás” SHORT: 3 gyertyás pivot-csúcs P2, 24 órán belüli korábbi P1 alatt 0–1,5%-kal. Stop: P1 + ATR.
 Kezelés: T1 1R (fele + BE), T2 2R, max 72 óra; egyszerre egy trade; levonva 0,1% oda-vissza költség. Bontás: 20 hetes MA alatt/fölött, 60 napos mélytől mért sáv.
@@ -39,6 +40,7 @@ def h4():
             p1 = max(c, key=lambda p: H[p])
             if H[p1] * .985 <= H[p2] < H[p1] and C[p2+3] < H[p2]: yield p2 + 3, H[p1] + atr[p2+3], -1
 G = {"H1 mély-söprés LONG": h1(), "H2 kitörés LONG": ((i, C[i] - 2*atr[i], 1) for i in range(3360, n) if C[i] > hh[i] and C[i-1] <= hh[i-1] and V[i] >= 2*va[i]),
+     "H2s letörés SHORT": ((i, C[i] + 2*atr[i], -1) for i in range(3360, n) if C[i] < ll[i] and C[i-1] >= ll[i-1] and V[i] >= 2*va[i]),
      "H3 impulzus LONG": ((i, L[i], 1) for i in range(3360, n) if C[i] - O[i] >= 2.5*atr[i-1] and V[i] >= 3*va[i]),
      "H3s impulzus SHORT": ((i, H[i], -1) for i in range(3360, n) if O[i] - C[i] >= 2.5*atr[i-1] and V[i] >= 3*va[i]), "H4 alacsonyabb csúcs SHORT": h4()}
 f = lambda x: f"n={len(x)} {x.mean():+.2f}R (t {x.mean()/(x.std(ddof=1)/len(x)**.5):+.1f})" if len(x) > 2 else f"n={len(x)}"

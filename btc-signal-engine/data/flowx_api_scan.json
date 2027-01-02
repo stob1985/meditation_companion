@@ -4,7 +4,6 @@
   "/api/etf-flows",
   "/api/exchange-oauth/bitget",
   "/api/exchange-oauth/bybit",
-  "/api/exchange-oauth/weex",
   "/api/footprint/history",
   "/api/funding/history",
   "/api/funding/snapshots",
@@ -132,6 +131,7 @@
   "app.flowx.trade/api/hyperliquid/cohorts/equity-apex/positioning",
   "app.flowx.trade/api/hyperliquid/cohorts/equity-large/positioning",
   "app.flowx.trade/api/hyperliquid/cohorts/equity-medium/positioning",
+  "app.flowx.trade/api/hyperliquid/cohorts/equity-small/positioning",
   "app.flowx.trade/api/hyperliquid/cohorts/equity-whale/positioning",
   "app.flowx.trade/api/hyperliquid/cohorts/pnl-deep-drawdown/positioning",
   "app.flowx.trade/api/hyperliquid/cohorts/pnl-drawdown/positioning",
@@ -179,5 +179,5 @@
   "terms",
   "top-traders"
  ],
- "ts": "2027-01-01 07:15 UTC"
+ "ts": "2027-01-02 05:41 UTC"
 }
