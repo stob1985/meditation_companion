@@ -28,6 +28,17 @@ def _off():
         return 0
 
 
+NEV = {"sticker": "matrica", "voice": "hangüzenet", "video_note": "videóüzenet", "animation": "GIF", "video": "videó", "audio": "hangfájl", "document": "fájl"}
+
+
+def kind(m):
+    """Nem szöveges üzenet típusa (2027. jan. 2.: korábban csak „nem szöveges üzenet” látszott, a tartalom elveszett)."""
+    for k, n in NEV.items():
+        if m.get(k):
+            return f"[{n}{' ' + m[k]['emoji'] if m[k].get('emoji') else ''}]"
+    return "[nem szöveges üzenet]"
+
+
 def poll(timeout=25):
     try:
         r = requests.get(f"{API}/getUpdates", params={"offset": _off() + 1, "timeout": timeout}, timeout=timeout + 10).json()
@@ -41,7 +52,7 @@ def poll(timeout=25):
         m = u.get("message") or u.get("edited_message") or {}
         if str(m.get("chat", {}).get("id")) != str(CID):
             continue                                  # idegen chat → eldobjuk
-        txt = m.get("text") or m.get("caption") or ("[kép]" if m.get("photo") else "[nem szöveges üzenet]")
+        txt = m.get("text") or m.get("caption") or ("[kép]" if m.get("photo") else kind(m))
         if m.get("photo") or (m.get("document") or {}).get("mime_type", "").startswith("image/"):
             fid = m["photo"][-1]["file_id"] if m.get("photo") else m["document"]["file_id"]
             try:   # a képet letöltjük, hogy a munkamenet megnézhesse (az URL-ben a token van → nem írjuk ki)
