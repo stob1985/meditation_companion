@@ -73,10 +73,20 @@ def main():
     if os.environ.get("WATCH_NOW"):   # visszajátszás: "2026-12-04 20:03" (UTC)
         now = pd.Timestamp(os.environ["WATCH_NOW"]).tz_localize("UTC").to_pydatetime()
 
-    perp = candles("BTC-USDT-SWAP", "1H", 100)
+    perp3 = candles("BTC-USDT-SWAP", "1H", 300)
+    perp = perp3.tail(100).reset_index(drop=True)
+    c11 = perp3[perp3.confirm == 1]                       # S11: hosszabb 1H ablak (72 órás korábbi jelek + ATR/forgalom-átlag)
+    if os.environ.get("WATCH_NOW"):
+        wn1 = pd.Timestamp(os.environ["WATCH_NOW"])
+        if perp3.t.iloc[0] > wn1 - pd.Timedelta(hours=130):
+            c11 = candles_before("BTC-USDT-SWAP", "1H", wn1, 2)
+        c11 = c11[c11.t + pd.Timedelta(hours=1) <= wn1]
     closed = perp[perp.confirm == 1].reset_index(drop=True)
     if until:
         closed = closed[closed.t <= pd.Timestamp(until)].reset_index(drop=True)
+    if until:
+        c11 = c11[c11.t <= pd.Timestamp(until)]
+    c11 = c11.tail(150).reset_index(drop=True)
     last = closed.iloc[-1]
     price = float(perp.iloc[-1].c)
     spot = candles("BTC-USDT", "1H", 300)
@@ -136,7 +146,7 @@ def main():
         extra["err"] = str(e)
 
     # ---- önellenőrzés: ha egy setupnak nincs elég adata, HANGOS hiba (nem csendes kimaradás) ----
-    need = {"sweep_hi2d_1h": ("1H", len(closed), 61), "break_lo7_4h": ("4H", len(p4), 44), "sweep_hi7_4h": ("4H", len(p4), 50), "retest_lo7_4h": ("4H", len(p4), 62),
+    need = {"sweep_hi2d_1h": ("1H", len(closed), 61), "impulse_dn_1h": ("1H", len(c11), 98), "break_lo7_4h": ("4H", len(p4), 44), "sweep_hi7_4h": ("4H", len(p4), 50), "retest_lo7_4h": ("4H", len(p4), 62),
             "break_low_4h": ("4H", len(p4), 2), "reclaim_up": ("1H", len(closed), 7),
             "reject_down": ("1H", len(closed), 7)}
     errs = [f"{n}: {need[st['type']][0]} adat {need[st['type']][1]} < {need[st['type']][2]}"
@@ -184,6 +194,7 @@ def main():
                      "ema20_reclaim_1d": float(day.c.ewm(span=20).mean().iloc[-1]),
                      "sweep_hi7_4h": float(p4.h.iloc[-43:-1].max()) - 100,
                      "sweep_hi2d_1h": float(closed.h.iloc[-54:-6].max()) - 100,
+                     "impulse_dn_1h": float(last.c),
                      "dwell_flip_dn_1d": float(day.c.iloc[-1]), "dwell_reject_dn_1d": float(day.c.iloc[-1]),
                      "capit_retest": float(day.l.iloc[-60:].min()) * 1.03,
                      "break_lo7_4h": (p4.l.iloc[-43:-1].min() if len(p4) > 43 else 0) - 100,
@@ -191,6 +202,8 @@ def main():
                      "break_low_4h": low60 * (1 + st.get("above_low_pct", 0.85) / 100) - 100}[st["type"]]
         elif st["type"] in ("break_low_4h", "break_lo7_4h", "retest_lo7_4h", "sweep_hi7_4h") and len(p4):
             entry = float(p4.c.iloc[-1])          # a setup saját 4H záró ára
+        elif st["type"] == "impulse_dn_1h":
+            entry = float(c11.c.iloc[-1])
         elif st["type"] == "capit_retest" and "entries" in st:
             entry = float(st["entries"][0])
         elif st["type"] in ("ema20_reclaim_1d", "dwell_flip_dn_1d", "dwell_reject_dn_1d") and len(day):
@@ -202,7 +215,7 @@ def main():
             st = dict(st, stop=Lm * 0.95, targets=[entry + (entry - Lm * 0.95), entry + 2 * (entry - Lm * 0.95)])
         if sample == name and st["type"] in ("dwell_flip_dn_1d", "dwell_reject_dn_1d"):
             st = dict(st, stop=entry * 1.05, targets=[entry * 0.95, entry * 0.90])
-        if sample == name and st["type"] == "sweep_hi2d_1h":
+        if sample == name and st["type"] in ("sweep_hi2d_1h", "impulse_dn_1h"):
             st = dict(st, stop=entry * 1.02, targets=[entry * 0.98, entry * 0.96])
         if sample == name and st["type"] == "sweep_hi7_4h":
             st = dict(st, stop=entry * 1.025, targets=[entry * 0.975, entry * 0.95])
@@ -241,7 +254,7 @@ def main():
                     "C": "C-szint (≤ +0,2R vagy kísérleti – leggyengébb él)"}.get(tier, tier)
         K.append((tier in at, tier_txt if tier in at else f"{tier_txt} – Telegram kikapcsolva (alert_tiers: {', '.join(at)})"))
         if st.get("experimental"):
-            K.append((True, "🧪 KÍSÉRLETI setup (kis minta) – fél méret, 1x"))
+            K.append((True, f"🧪 KÍSÉRLETI setup – {st.get('leverage', 'fél méret, 1x')}"))
         else:
             K.append((st.get("validated", True), "validált setup-típus" if st.get("validated", True)
                       else "NEM validált setup-típus"))
@@ -269,6 +282,8 @@ def main():
         half = []
         if not crowd_ok:
             half.append("a tömeg ellene")
+        if st.get("experimental"):
+            half.append("kísérleti setup")
         if side == "short" and w20_dist < -20:
             half.append(f"az ár {w20_dist:.0f}%-kal a 20 hetes MA alatt: shortnál +0,11R vs +0,29R, 14 napon belül átl. +13% felfelé kitérés")
         risk_pct = "0,5–1%" if half else "1–2%"
@@ -462,6 +477,39 @@ def main():
                     rk = stp - last.c
                     s = dict(s, stop=stp, targets=[last.c - rk, last.c - 2 * rk])
                     fired, why = True, f"söprés a 2 napos csúcs ({fmt(Hh)}) fölé: csúcs {fmt(w6.h.max())}, 1H záró vissza alá {fmt(last.c)}"
+        elif typ == "impulse_dn_1h":
+            # S11 (2027. jan. 2., KÍSÉRLETI; tools/bt_kimaradt.py H3s): 1H gyertyatest lefelé >= 2,5× az ELŐZŐ óráig számolt ATR14,
+            # forgalom >= 3× az előző 24 óra átlaga. Stop a gyertya csúcsa, célok 1R/2R. Mint a mérésben: amíg egy korábbi
+            # S11 elvben még fut (max 72 óra; stop / T1 után BE / T2 nem jött), nincs új jel.
+            if len(c11) >= 98:
+                x = c11.iloc[-1]
+                a14 = (c11.h - c11.l).rolling(14).mean().shift(1)
+                v24 = c11.vq.rolling(24).mean().shift(1)
+                sig = ((c11.o - c11.c) >= 2.5 * a14) & (c11.vq >= 3 * v24)
+                n1, free, live = len(c11), 0, None
+                for i in range(24, n1):
+                    if not sig.iloc[i] or i <= free:
+                        continue
+                    if i == n1 - 1:
+                        live = i
+                        break
+                    e, st_, got, free = c11.c.iloc[i], c11.h.iloc[i], False, i + 72
+                    r1 = st_ - e
+                    for j in range(i + 1, min(i + 73, n1)):
+                        if c11.h.iloc[j] >= (e if got else st_):
+                            free = j
+                            break
+                        got = got or c11.l.iloc[j] <= e - r1
+                        if c11.l.iloc[j] <= e - 2 * r1:
+                            free = j
+                            break
+                if live is not None:
+                    rk = x.h - x.c
+                    s = dict(s, stop=x.h, targets=[x.c - rk, x.c - 2 * rk])
+                    fired, why = True, (f"nagy zuhanó gyertya: 1H test {fmt(x.o - x.c)}$ = {(x.o - x.c) / a14.iloc[-1]:.1f}× ATR (≥2,5), "
+                                        f"forgalom {x.vq / v24.iloc[-1]:.1f}× átlag (≥3), záró {fmt(x.c)}")
+                elif sig.iloc[-1]:
+                    notes.append(f"{name}: árfeltétel teljesült, de egy korábbi S11 elvben még fut → a tesztelt definíción kívül")
         elif typ == "ema20_reclaim_1d":
             # medvében az első NAPI záró az EMA20 fölött, miután az előző 10 napból ≥8 alatta zárt
             if len(day) >= 40:

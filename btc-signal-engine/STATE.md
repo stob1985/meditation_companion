@@ -22,7 +22,7 @@
 
 **2027. jan. 2. 01:03 HU:** a 7 napos mély (47 650) letört: 4H záró 47 355 (jan. 2. 01:00), mély 46 947. S5 a regime miatt nem jelez (16%-kal a 60n mély fölött). **S6 (C) élesedett:** kb. jan. 5. 01:00-ig, ha egy 4H gyertya csúcsa ≥ 47 555 és a záró < 47 650 (az első ilyen) → short fél méret, stop max(csúcs, 47 650) +1%.
 
-**2027. jan. 2. 06:42 HU, teljes elemzés:** ár 46 842, éjszakai mély 46 367, nincs riasztás. S6 vár (≥47 555 és 4H záró <47 650). Fent 49,5k 632M, lent 46,5k 364M. Impulzus-short mérve (TAPASZTALATOK), bekapcsolása a felhasználó válaszára vár.
+**2027. jan. 2. 06:42 HU, teljes elemzés:** ár 46 842, éjszakai mély 46 367, nincs riasztás. S6 vár (≥47 555 és 4H záró <47 650). Fent 49,5k 632M, lent 46,5k 364M. Impulzus-short mérve (TAPASZTALATOK), a felhasználó igenjével (06:47) **S11 néven bekapcsolva** (watch.py, kísérleti C, fél méret); selftest 11/11 OK, visszajátszva csak jan. 1. 23:00 HU-kor jelzett (47 807, stop 48 837).
 
 *Előző bejegyzés, 2026-12-23 07:05 HU* – a korábbi szintek és jelek elengedve (a felhasználó kérése), újraszámolva: `python3 tools/szintek.py`
 - Ár 47 114 (OKX perp). Regime: BEAR; 60n mély 40 787 → +15,5%; short-tiltósáv 42 826–45 682. A felhasználó pozíciója: nem ismert.

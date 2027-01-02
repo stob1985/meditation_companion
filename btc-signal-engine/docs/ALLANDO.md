@@ -26,7 +26,7 @@
 
 ## 3. Validált setupok (a watch.py csak ezekre küld „tökéletes” riasztást)
 
-> **Szintek:** A: S4, S5, S8 (mért átlag ≥ +0,5R) · B: jelenleg nincs · C: S6, S9, S10, L3, L4 (S7 kikapcsolva) (≤ +0,2R vagy kísérleti). **Dec. 22.-től Telegram mindhárom szintről** (`alert_tiers: [A, B, C]`); a szint az üzenetben látszik.
+> **Szintek:** A: S4, S5, S8 (mért átlag ≥ +0,5R) · B: jelenleg nincs · C: S6, S9, S10, S11, L3, L4 (S7 kikapcsolva) (≤ +0,2R vagy kísérleti). **Dec. 22.-től Telegram mindhárom szintről** (`alert_tiers: [A, B, C]`); a szint az üzenetben látszik.
 >
 > **⚠ Dec. 23-i újramérés (hosszabb idősor, költséggel) felülírja a táblázatot:** S7: nincs él → **kikapcsolva** · S5: csak a 60n mély alatt jelez (n=6–7) · S4: +0,3…+0,8R, gyengül · S10: +0,08…+0,17R. L3: +0,25R (n=35), nem jobb a véletlen medve-longnál. S6, S8, S9 még nincs újramérve.
 
@@ -39,6 +39,7 @@
 | **S8** | short | napi záró egy dwell-blokk alá billen (flip↓) | blokk túloldala / 2R | n=23 **+0,58R** | regime-szűrő nélkül, 2–3x; **nincs újramérve** |
 | **S9** | short | napi gyertya alulról belekap egy dwell-blokkba és alatta zár (reject↓) | ~7% / 2R | n=136 +0,18R | regime-szűrő nélkül, 2–3x; **nincs újramérve** |
 | **S10** | short | Hh = a lezárt 1H gyertyák [-54:-6] csúcsa; az utolsó 6 gyertya valamelyike > Hh × 1,001; az utolsó záró < Hh, az előző ≥ Hh × 0,998; csak az első ilyen gyertyán jelez | söprés csúcsa + ATR(1H) / 1R, 2R | újramérve n=144–162, **+0,08…+0,17R** (gyenge; a minta a 0–5%-os sávot is tartalmazza) | 5x, FÉL méret; a kód medvében az 5–12%-os sávot tiltja |
+| **S11** (kísérleti, 2027. jan. 2.) | short | 1H gyertyatest lefelé ≥ 2,5× ATR14 (előző óráig), forgalom ≥ 3× az előző 24 óra átlaga; amíg egy korábbi S11 elvben fut (max 72 óra), nincs új | a gyertya csúcsa / 1R (fele + BE), 2R | BTC n=234 +0,11R (t 1,6), ETH n=232 +0,18R (t 2,6); nem bizonyított | 5–12% tiltva medvében; fél méret, max 5x |
 | **L3** | long | első napi záró az EMA20 fölött (előtte ≥8/10 nap alatta) | 10 napos mély × 0,99 / 2R vagy EMA10-trail | újramérve n=35 +0,25R, a véletlen long +0,27R | 1–2x, a stop ~12% |
 | L4 | long | ≥40% esés, ≥10% felpattanás, majd első visszatérés a mély +3%-áig | ~7,8% | **KÍSÉRLETI**, n=5, +0,8R | 1x, fél méret |
 | ~~S1, S3, L1~~ | – | régi statikus szintek | – | – | **KIKAPCSOLVA** (dec. 3. és 21.) |
