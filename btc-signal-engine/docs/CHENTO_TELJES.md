@@ -92,6 +92,9 @@ Spider lines: heti charton nagy esés után a legfelső záró gyertyából egy 
 ## 8c. Jan. 1-i kép (11:08, ár 49 532)
 Short-terv: belépő 51 278, stop 54 396 (6,1%), cél 40 703, R:R 3,4. Hogy teljesült-e, a képből nem látszik. Mérése −4,73% (kb. 51 240 → 48 810, a dec. 31-i mély). Vonalak: 53 911 / 52 411 / 50 647 / 47 860 / 46 362 / 44 275 / 41 967 / 40 700. A felhasználó szerint dec. 31. 16:42 körül 30%-ot zárt. Info, NEM validált.
 
+## 8d. Jan. 2-i Discord-üzenet (16:57-kor továbbítva; a szerző nincs megnevezve, feltehetően Chento)
+Amíg 46,4k alatt konszolidál, 44,3k a cél; előtte short squeeze-t vár 47,5k-ig. Akkor az ár 46 830 volt (mély 46 055, visszapattanás 47 200). A 47,5k egybeesik az S6-zónánkkal (47 555–47 650). Info, NEM validált.
+
 ## 9. FlowX, amit említett
 Likvidációk mérete, négyes nézet, spot és perp külön: most is látható. Tervben: likviditás-indikátora VIP-eknek, session-sávok, saját indikátorkészítő, mobilapp → a `tools/flowx_discover.py` jelezheti.
 
