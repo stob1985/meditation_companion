@@ -20,6 +20,8 @@
 
 **2027. jan. 1. 08:15 HU:** teljes elemzés, nincs jel (ár 49 343). FlowX fent 50,0k 452M / 51,0k 437M, lent 47,5k 529M / 47,0k 511M; HL legnyereségesebbek nettó −457M$ (dec. 31. 16:42: −142M$); 24h bálna −92M$; ETF 5 nap +470M$ (dec. 31. hiányos); L/S 2,07. S10: Hh 51 724.
 
+**2027. jan. 2. 01:03 HU:** a 7 napos mély (47 650) letört: 4H záró 47 355 (jan. 2. 01:00), mély 46 947. S5 a regime miatt nem jelez (16%-kal a 60n mély fölött). **S6 (C) élesedett:** kb. jan. 5. 01:00-ig, ha egy 4H gyertya csúcsa ≥ 47 555 és a záró < 47 650 (az első ilyen) → short fél méret, stop max(csúcs, 47 650) +1%.
+
 *Előző bejegyzés, 2026-12-23 07:05 HU* – a korábbi szintek és jelek elengedve (a felhasználó kérése), újraszámolva: `python3 tools/szintek.py`
 - Ár 47 114 (OKX perp). Regime: BEAR; 60n mély 40 787 → +15,5%; short-tiltósáv 42 826–45 682. A felhasználó pozíciója: nem ismert.
 - **S10** söprés > 49 627, majd 1H záró < 49 578 (előző ≥ 49 479); kb. dec. 25. 05:00 HU-ig, ha nincs új csúcs · **L3** napi záró > ~48 613, stop 42 086 · **S4** 4H záró < 41 134 · **S5** 4H záró < 40 787 · **L4** ≤ 42 011, stop 38 748 · S8/S9 59k fölött.
